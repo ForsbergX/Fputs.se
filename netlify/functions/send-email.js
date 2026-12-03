@@ -53,6 +53,7 @@ function fieldPairs(fields) {
     ["Önskat datum 2", fields.onskat_datum_2],
     ["Helgjobb", fields.jobbhelg],
     ["E-post", fields.email],
+    ["Vill bli kontaktad via", fields.kontakt_via],
     ["Meddelande", fields.meddelande],
     ["Bilder", fields.antal_bilder],
   ];
