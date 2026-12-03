@@ -1783,7 +1783,7 @@ html body #snabb-offert .falt :is(input,textarea):focus{outline:3px solid #111;o
 <section id="snabb-offert">
   <div class="sf-in">
     <h2>Begär offert</h2>
-    <p class="sf-ingress">Fyll i dina uppgifter så ringer jag upp dig. Kostnadsfritt och inte bindande.</p>
+    <p class="sf-ingress">Fyll i så återkommer jag med en offert. Kostnadsfritt och inte bindande.</p>
     <div class="sf-kort ns-form-kort">
       <form data-enkel-form="Startsidan" action="/.netlify/functions/send-email" method="POST" novalidate>
         <input type="hidden" name="kalla" value="Startsidan – enkelt formulär" />
@@ -1791,22 +1791,21 @@ html body #snabb-offert .falt :is(input,textarea):focus{outline:3px solid #111;o
         <label class="falt"><span>Telefon</span><input type="tel" name="telefon" autocomplete="tel" inputmode="tel" required /></label>
         <label class="falt"><span>Adress</span><input type="text" name="adress" autocomplete="street-address" placeholder="Gata och ort" required /></label>
         <fieldset>
-          <legend>Vad gäller det?</legend>
-          <div class="val">
-            <label><input type="radio" name="bostadstyp" value="Villa / radhus" checked /> Villa eller radhus</label>
-            <label><input type="radio" name="bostadstyp" value="Lägenhet" /> Lägenhet</label>
-            <label><input type="radio" name="bostadstyp" value="Företag" /> Företag eller butik</label>
+          <legend>Tjänst</legend>
+          <div class="val sf-tva">
+            <label><input type="radio" name="bostadstyp" value="Fönsterputs" checked /> Fönsterputs</label>
+            <label><input type="radio" name="bostadstyp" value="Solcellstvätt" /> Solcellstvätt</label>
           </div>
         </fieldset>
-        <label class="falt"><span>Något mer? <em>(valfritt)</em></span><textarea name="meddelande" rows="3" placeholder="T.ex. ungefär hur många fönster"></textarea></label>
+        <label class="falt"><span>Information <em>(valfritt)</em></span><textarea name="meddelande" rows="3" placeholder="T.ex. villa med ca 15 fönster"></textarea></label>
         <p class="tom-fel" hidden role="alert"></p>
-        <button type="submit" class="ns-skicka">Skicka – jag ringer upp dig</button>
+        <button type="submit" class="ns-skicka">Skicka</button>
         <p class="sf-not">När du skickar sparar jag dina uppgifter för att kunna kontakta dig. Läs mer i min <a href="/integritetspolicy">integritetspolicy</a>.</p>
         <p class="ns-fel" hidden>Något gick fel. Försök igen, eller ring mig på <a href="tel:+46793463964">079-346 39 64</a>.</p>
       </form>
       <div class="ns-tack" hidden role="status">
         <strong>Tack!</strong>
-        <p>Jag ringer upp dig så snart jag kan.<br />Bråttom? Ring <a href="tel:+46793463964">079-346 39 64</a>.</p>
+        <p>Jag återkommer med en offert så snart jag kan.<br />Bråttom? Ring <a href="tel:+46793463964">079-346 39 64</a>.</p>
       </div>
     </div>
   </div>
