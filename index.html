@@ -1748,6 +1748,89 @@ html body #se-mig-jobba .case-kort p{font-size:14px;color:rgba(0,0,0,.55)!import
 (function(){var f=document.getElementById('topp');function satt(){f.style.marginTop='0px';var t=f.getBoundingClientRect().top+window.scrollY;f.style.marginTop=(-t)+'px';}satt();addEventListener('resize',satt);addEventListener('load',satt);})();
 </script>
 
+<!-- SNABBFORMULÄR direkt under toppen – enkelt för äldre kunder (Tommy 2026-12-03) -->
+<style>
+html body #snabb-offert{background:#F4F4F2!important;color:#111;padding:40px 20px 48px;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:19px;line-height:1.5}
+#snabb-offert .sf-in{max-width:640px;margin:0 auto}
+#snabb-offert h2{margin:0 0 6px;font-size:30px;line-height:1.2;font-weight:700;color:#111!important;font-family:Inter,system-ui,sans-serif}
+#snabb-offert .sf-ingress{margin:0 0 22px;font-size:19px;color:#333!important}
+#snabb-offert .sf-kort{background:#fff!important;border:1px solid #DDD;border-radius:14px;padding:24px 20px}
+#snabb-offert .falt{display:block;margin:0 0 20px}
+#snabb-offert .falt>span,#snabb-offert legend{display:block;margin:0 0 8px;font-size:19px;font-weight:700;color:#111}
+#snabb-offert .falt em{font-style:normal;font-weight:400;color:#555}
+html body #snabb-offert .falt :is(input,textarea){width:100%;height:60px;padding:0 16px;border:2px solid #8A8A8A!important;border-radius:10px;background:#fff!important;font:inherit;font-size:20px;color:#111!important;box-sizing:border-box}
+html body #snabb-offert .falt textarea{height:auto;min-height:110px;padding:14px 16px;resize:vertical}
+html body #snabb-offert .falt :is(input,textarea):focus{outline:3px solid #111;outline-offset:2px;border-color:#111!important}
+#snabb-offert fieldset{border:0;padding:0;margin:0 0 20px}
+#snabb-offert .val{display:grid;gap:10px}
+#snabb-offert .val label{display:flex;align-items:center;gap:14px;min-height:58px;padding:12px 16px;border:2px solid #8A8A8A;border-radius:10px;background:#fff;font-size:20px;color:#111;cursor:pointer}
+#snabb-offert .val input{width:26px;height:26px;margin:0;flex:none;accent-color:#D1101F}
+#snabb-offert .val label:has(input:checked){border-color:#D1101F;background:#FFF4F4;font-weight:700}
+#snabb-offert .ns-skicka{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;margin-top:4px;border:0;border-radius:12px;background:#D1101F;color:#fff;font:inherit;font-size:22px;font-weight:700;cursor:pointer}
+#snabb-offert .ns-skicka:hover{background:#B00D1A}
+#snabb-offert .ns-skicka:disabled{opacity:.6;cursor:default}
+#snabb-offert .sf-not{margin:14px 0 0;font-size:16px;color:#444}
+#snabb-offert .sf-not a,#snabb-offert .ns-fel a,#snabb-offert .ns-tack a{font-weight:700;color:#111}
+#snabb-offert .tom-fel,#snabb-offert .ns-fel{margin:0 0 16px;padding:14px 16px;border-radius:10px;background:#FDECEC;color:#8A0D16;font-size:18px;font-weight:600}
+#snabb-offert .ns-fel{margin:16px 0 0;font-weight:400}
+#snabb-offert .ns-tack{text-align:center;padding:20px 6px;color:#111}
+#snabb-offert .ns-tack strong{display:block;font-size:28px;margin-bottom:8px}
+#snabb-offert .ns-tack p{margin:0;font-size:20px}
+#snabb-offert [hidden]{display:none!important}
+@media(min-width:640px){#snabb-offert h2{font-size:36px}#snabb-offert .sf-kort{padding:32px}}
+</style>
+<section id="snabb-offert">
+  <div class="sf-in">
+    <h2>Begär offert</h2>
+    <p class="sf-ingress">Fyll i dina uppgifter så ringer jag upp dig. Kostnadsfritt och inte bindande.</p>
+    <div class="sf-kort ns-form-kort">
+      <form data-enkel-form="Startsidan" action="/.netlify/functions/send-email" method="POST" novalidate>
+        <input type="hidden" name="kalla" value="Startsidan – enkelt formulär" />
+        <label class="falt"><span>Namn</span><input type="text" name="namn" autocomplete="name" required /></label>
+        <label class="falt"><span>Telefon</span><input type="tel" name="telefon" autocomplete="tel" inputmode="tel" required /></label>
+        <label class="falt"><span>Adress</span><input type="text" name="adress" autocomplete="street-address" placeholder="Gata och ort" required /></label>
+        <fieldset>
+          <legend>Vad gäller det?</legend>
+          <div class="val">
+            <label><input type="radio" name="bostadstyp" value="Villa / radhus" checked /> Villa eller radhus</label>
+            <label><input type="radio" name="bostadstyp" value="Lägenhet" /> Lägenhet</label>
+            <label><input type="radio" name="bostadstyp" value="Företag" /> Företag eller butik</label>
+          </div>
+        </fieldset>
+        <label class="falt"><span>Något mer? <em>(valfritt)</em></span><textarea name="meddelande" rows="3" placeholder="T.ex. ungefär hur många fönster"></textarea></label>
+        <p class="tom-fel" hidden role="alert"></p>
+        <button type="submit" class="ns-skicka">Skicka – jag ringer upp dig</button>
+        <p class="sf-not">När du skickar sparar jag dina uppgifter för att kunna kontakta dig. Läs mer i min <a href="/integritetspolicy">integritetspolicy</a>.</p>
+        <p class="ns-fel" hidden>Något gick fel. Försök igen, eller ring mig på <a href="tel:+46793463964">079-346 39 64</a>.</p>
+      </form>
+      <div class="ns-tack" hidden role="status">
+        <strong>Tack!</strong>
+        <p>Jag ringer upp dig så snart jag kan.<br />Bråttom? Ring <a href="tel:+46793463964">079-346 39 64</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  // Tydliga felmeddelanden om något saknas (samma som /offert)
+  (function () {
+    var form = document.querySelector('#snabb-offert form');
+    if (!form) return;
+    var text = { namn: 'Skriv ditt namn.', telefon: 'Skriv ditt telefonnummer.', adress: 'Skriv din adress.' };
+    form.addEventListener('submit', function (e) {
+      var tom = ['namn', 'telefon', 'adress'].filter(function (n) { return !form.querySelector('[name="' + n + '"]').value.trim(); });
+      var fel = form.querySelector('.tom-fel');
+      fel.hidden = true;
+      if (tom.length) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        fel.textContent = text[tom[0]];
+        fel.hidden = false;
+        form.querySelector('[name="' + tom[0] + '"]').focus();
+      }
+    }, true);
+  })();
+</script>
+<script src="js/enkel-form.js"></script>
+
 
 <!-- SE MIG JOBBA (exakt som testsidan, Tommy 2026-11-26) -->
 <section id="se-mig-jobba">
@@ -2397,8 +2480,10 @@ html body #se-mig-jobba .case-kort p{font-size:14px;color:rgba(0,0,0,.55)!import
 (function(){
   var k=document.getElementById('flytOffert'),topp=document.querySelector('.fh-knapp'),ruta=document.getElementById('offertVal');
   if(!k)return;
-  var toppSyns=true;
-  function uppdatera(){k.classList.toggle('gomd',toppSyns||(ruta&&ruta.open));}
+  var toppSyns=true,formSyns=false,sf=document.getElementById('snabb-offert');
+  function uppdatera(){k.classList.toggle('gomd',toppSyns||formSyns||(ruta&&ruta.open));}
+  /* Göm knappen medan snabbformuläret syns (Tommy 2026-12-03) */
+  if(sf&&'IntersectionObserver' in window){new IntersectionObserver(function(e){formSyns=e[0].isIntersecting;uppdatera();}).observe(sf);}
   if(topp&&'IntersectionObserver' in window){new IntersectionObserver(function(e){toppSyns=e[0].isIntersecting;uppdatera();}).observe(topp);}else{toppSyns=false;uppdatera();}
   if(ruta){new MutationObserver(uppdatera).observe(ruta,{attributes:true,attributeFilter:['open']});}
 })();
