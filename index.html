@@ -1699,10 +1699,12 @@ html body #se-mig-jobba h2 .kursiv{font-family:"Instrument Serif",serif!importan
 #se-mig-jobba .case-pil svg{width:20px;height:20px}#se-mig-jobba .case-pil:active{transform:scale(.95)}
 #se-mig-jobba .case-spar{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px 5% 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #se-mig-jobba .case-spar::-webkit-scrollbar{display:none}
-#se-mig-jobba .case-kort{flex:0 0 90%;scroll-snap-align:center;margin:0;transition:transform .4s,opacity .4s;opacity:.45;transform:scale(.93)}
+#se-mig-jobba .case-kort{flex:0 0 90%;scroll-snap-align:center;margin:0;opacity:1;transform:none}
 #se-mig-jobba .case-kort.pa{opacity:1;transform:none}
 #se-mig-jobba .case-media{aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#0E0C0A;border:1px solid rgba(0,0,0,.1)}
-#se-mig-jobba .case-media video{width:100%;height:100%;object-fit:cover;display:block}
+#se-mig-jobba .case-media video{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .3s}
+#se-mig-jobba .case-media video.igang{opacity:1}
+#se-mig-jobba .case-media{background-size:cover;background-position:center;background-repeat:no-repeat}
 #se-mig-jobba .case-kort figcaption{display:flex;gap:14px;align-items:baseline;margin-top:20px;padding:0 4px;position:static;background:none}
 #se-mig-jobba .case-nr{font-family:"Inter Tight",Inter,sans-serif;font-size:12px;font-weight:600;letter-spacing:.14em;color:rgba(0,0,0,.4)}
 html body #se-mig-jobba .case-kort h3{font-family:"Inter Tight",Inter,sans-serif!important;font-size:18.4px!important;font-weight:600!important;letter-spacing:-.02em;color:#0A0A0B!important;margin:0;text-shadow:none!important}
@@ -1928,6 +1930,8 @@ html body #snabb-offert{-webkit-tap-highlight-color:transparent}
   var t;spar.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){var mitt=spar.scrollLeft+spar.clientWidth/2,b=0,bd=1e9;kort.forEach(function(k,j){var d=Math.abs(k.offsetLeft+k.offsetWidth/2-mitt);if(d<bd){bd=d;b=j}});satt(b)},80)},{passive:true});
   satt(0);
   var filmer=spar.querySelectorAll('video');
+  /* Bilden ligger alltid bakom, videon tonas in först när den spelar – inget grått på iPhone (Tommy 2026-12-03) */
+  filmer.forEach(function(v){var pb=v.getAttribute('poster');if(pb)v.parentNode.style.backgroundImage='url("'+pb+'")';v.addEventListener('playing',function(){v.classList.add('igang')});});
   if('IntersectionObserver' in window){
     var vo=new IntersectionObserver(function(e){e.forEach(function(x){var v=x.target;if(x.isIntersecting){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.25});
     filmer.forEach(function(v){vo.observe(v)});
