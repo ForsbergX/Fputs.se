@@ -1759,10 +1759,13 @@ html body #snabb-offert .sf-kort{opacity:1!important;transform:none!important;ma
 #snabb-offert .falt{display:block;margin:0 0 20px}
 #snabb-offert .falt>span,#snabb-offert legend{display:block;margin:0 0 8px;font-size:19px;font-weight:700;color:#111;padding:0}
 #snabb-offert .falt em,#snabb-offert legend em{font-style:normal;font-weight:400;color:#555}
-html body #snabb-offert :is(.falt input,.falt textarea,.falt select,.sf-adress input){width:100%;height:60px;padding:0 16px;border:2px solid #8A8A8A!important;border-radius:10px;background:#fff!important;font:inherit;font-size:20px;color:#111!important;box-sizing:border-box}
-html body #snabb-offert .falt select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center!important;padding-right:48px}
+html body #snabb-offert :is(.falt input,.falt textarea,.sf-adress input){width:100%;height:60px;padding:0 16px;border:2px solid #8A8A8A!important;border-radius:10px;background:#fff!important;font:inherit;font-size:20px;color:#111!important;box-sizing:border-box}
 html body #snabb-offert .falt textarea{height:auto;min-height:110px;padding:14px 16px;resize:vertical}
-html body #snabb-offert :is(input,textarea,select):focus{outline:3px solid #111;outline-offset:2px;border-color:#111!important}
+html body #snabb-offert :is(input,textarea):focus{outline:none!important;border-color:#111!important;box-shadow:0 0 0 3px rgba(17,17,17,.12)!important}
+#snabb-offert .sf-rad input:focus-visible{outline:2px solid #111;outline-offset:2px;box-shadow:none!important}
+#snabb-offert .sf-stapel{flex-direction:column}
+#snabb-offert .sf-stapel label{flex:none}
+html body #snabb-offert{-webkit-tap-highlight-color:transparent}
 #snabb-offert fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}
 #snabb-offert .sf-adress{display:grid;gap:10px}
 #snabb-offert .sf-rad{display:flex;gap:10px;flex-wrap:wrap}
@@ -1810,12 +1813,13 @@ html body #snabb-offert :is(input,textarea,select):focus{outline:3px solid #111;
             <label><input type="radio" name="kontakt_via" value="E-post" /> E-post</label>
           </div>
         </fieldset>
-        <label class="falt"><span>Tjänst</span>
-          <select name="bostadstyp">
-            <option value="Fönsterputs" selected>Fönsterputs</option>
-            <option value="Solcellstvätt">Solcellstvätt</option>
-          </select>
-        </label>
+        <fieldset>
+          <legend>Tjänst</legend>
+          <div class="sf-rad sf-stapel">
+            <label><input type="radio" name="bostadstyp" value="Fönsterputs" checked /> Fönsterputs</label>
+            <label><input type="radio" name="bostadstyp" value="Solcellstvätt" /> Solcellstvätt</label>
+          </div>
+        </fieldset>
         <fieldset>
           <legend>Adress *</legend>
           <div class="sf-adress">
