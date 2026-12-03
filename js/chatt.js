@@ -1649,6 +1649,7 @@
       var min = r.typ === 'S' ? K.SPROJS_MIN[r.rutor] * (fyra ? 2 : 1) : r.typ === 'P' ? K.PANORAMA[r.storlek].min : K.TYP[r.typ].min[fyra ? 1 : 0];
       antal += r.antal; minuter += r.antal * min;
     });
+    if (k.utat) minuter *= 1.15; // Öppnas utåt: +15 % per fönster ovanpå 4 sidor (Tommy 2026-12-03)
     var hus = 0;
     if (antal > 0) {
       var extra = antal > K.INGAR_FONSTER ? minuter * (antal - K.INGAR_FONSTER) / antal * K.TIMPRIS_15 / 90 : 0;

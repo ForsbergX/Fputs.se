@@ -111,6 +111,7 @@
       antal += v.antal;
       minuter += v.antal * minPerFonster(t, v, utat);
     });
+    if (utat) minuter *= 1.15; // Öppnas utåt: +15 % per fönster ovanpå 4 sidor (Tommy 2026-12-03)
     var hoga = st.special === 'Ja' && st.hoga;
     var hus = 0;
     if (antal > 0) {
