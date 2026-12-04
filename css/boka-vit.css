@@ -1,0 +1,34 @@
+/* Bokningen vit med svart text, som resten av sajten (Tommy 2026-12-05). Laddas efter boka-ny.css. */
+:root { --navy: #111; --navy2: #333; --valt: #111; --t: #111; --m: #666; }
+html, body { background: #fff !important; }
+.nf { background: #fff !important; color: #111; }
+.nf-topp { background: rgba(255, 255, 255, .95) !important; border-bottom: 1px solid #e3e3e3; }
+.nf-ikon { background: #f2f2f2 !important; color: #111 !important; }
+.nf-ikon:hover { background: #e6e6e6 !important; }
+.nf-progress { background: #e6e6e6 !important; }
+.nf-progress b { background: #d1101f !important; }
+.nf-steg { color: #666 !important; }
+.nf h1 { color: #111 !important; }
+.nf-under, .nf-liten { color: #555 !important; }
+.nf-lgh-rubrik, .nf-chips-rubrik { color: #111 !important; }
+.nf-lgh-rubrik em { color: #666 !important; }
+.nf-fel { border: 1px solid #f3c2c6; }
+
+/* Korten: vita med tunn kant */
+.nf-bild, .nf-val, .nf-typ, .nf .fpk-kal, .nf .fpk-tid, .nf-oversikt { border: 1px solid #e3e3e3; box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .25) !important; }
+.nf-val.vald, .nf-typ.aktiv { box-shadow: inset 0 0 0 2px #111, 0 10px 30px -18px rgba(0, 0, 0, .25) !important; border-color: #111; }
+.nf .fpk-tid.fpk-vald { box-shadow: inset 0 0 0 2px #111 !important; border-color: #111; }
+.nf-val:not(.vald)::after { box-shadow: inset 0 0 0 2px #ccc; }
+.nf-kortbild { background: #f2f2f2 !important; color: #111 !important; }
+.nf-raknare, .nf-chip, .nf-rutval { background: #f2f2f2 !important; }
+.nf .fpk-dag:not(.fpk-av):hover { background: #f2f2f2 !important; }
+
+/* Fält */
+.nf-falt span { color: #111 !important; }
+.nf-falt em { color: #666 !important; }
+.nf-falt input, .nf-falt textarea { border: 1px solid #bbb; }
+.nf-falt input:focus, .nf-falt textarea:focus { box-shadow: inset 0 0 0 2px #111 !important; }
+.nf .fpk-tider-titel, html body .nf .fpk-tider-titel { color: #111 !important; }
+.nf-bock { background: #f2f2f2 !important; }
+.nf-del-rubrik { color: #111 !important; }
+.nf a:not([class]) { color: #111; text-decoration-color: rgba(0, 0, 0, .35); }

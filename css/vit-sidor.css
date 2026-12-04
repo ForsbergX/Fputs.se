@@ -1,0 +1,175 @@
+/* Vita undersidor med svart text, precis som startsidan (Tommy 2026-12-05: "ta bort allt blått").
+   Laddas efter glas-sidor.css på alla undersidor. Ta bort länken för att få tillbaka det mörka. */
+:root {
+  --gl-navy: #111;
+  --gl-navy-2: #333;
+  --gl-mjuk: #444;
+  --gl-ink: #111;
+  --vit-kant: #e3e3e3;
+  --vit-skugga: 0 10px 30px -18px rgba(0, 0, 0, .25);
+}
+html, html body { background: #fff !important; color: #111 !important; }
+body::before, body::after { background: none !important; }
+
+/* ---------- Menyn: vit rad överst, svart text (som startsidan) ---------- */
+html body nav:not(.breadcrumb-nav) {
+  position: sticky !important; top: 0 !important; margin: 0 !important; width: 100% !important; max-width: none !important;
+  border: 0 !important; border-bottom: 1px solid var(--vit-kant) !important; border-radius: 0 !important;
+  background: #fff !important; box-shadow: 0 2px 12px -8px rgba(0, 0, 0, .25) !important;
+}
+html body nav:not(.breadcrumb-nav)::before { display: none !important; }
+html body nav:not(.breadcrumb-nav) .nav-tel { color: #111 !important; text-shadow: none !important; }
+html body .nav-toggle span, html body .nav-toggle.open span { background: #111 !important; }
+html body #hero { margin-top: 0 !important; padding-top: 60px !important; }
+@media (min-width: 769px) {
+  html body .nav-links > li > a:not(.nav-cta) { color: #111 !important; text-shadow: none !important; }
+  html body .nav-links > li.nav-dropdown > a::after { border-color: #111 !important; }
+  html body .nav-dropdown-menu { background: #fff !important; border: 1px solid var(--vit-kant) !important; box-shadow: var(--vit-skugga) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html body .nav-dropdown-menu a { color: #111 !important; }
+  html body .nav-dropdown-menu a:hover { color: #d1101f !important; }
+}
+@media (max-width: 768px) {
+  html body nav:not(.breadcrumb-nav) {
+    position: relative !important; display: grid !important; grid-template-columns: 1fr auto 1fr; align-items: center;
+    min-height: 95px; padding: 12px 16px !important;
+  }
+  html body nav:not(.breadcrumb-nav) .nav-logo { grid-column: 2; grid-row: 1; justify-self: center; padding: 0 !important; background: none !important; }
+  html body nav:not(.breadcrumb-nav) .nav-logo img { height: 38px !important; width: auto; }
+  html body nav:not(.breadcrumb-nav) .nav-tel { display: none !important; }
+  html body nav:not(.breadcrumb-nav) .nav-toggle { grid-column: 3; grid-row: 1; justify-self: end; margin: 0 !important; }
+  html body .nav-links { background: #fff !important; -webkit-backdrop-filter: none; backdrop-filter: none; border-left: 1px solid var(--vit-kant) !important; box-shadow: -20px 0 40px -20px rgba(0, 0, 0, .3) !important; }
+  html body .nav-links > li > a { text-shadow: none !important; }
+  html body .nav-links a, html body .nav-dropdown-menu a { color: #111 !important; }
+  html body .nav-links a.active { color: #d1101f !important; }
+  html body .nav-links > li { border-bottom-color: var(--vit-kant) !important; }
+  html body .nav-links > li.nav-dropdown > a::after { border-color: #111 !important; }
+}
+
+/* ---------- Text på vit botten ---------- */
+html body section { color: #333 !important; }
+html body .section-title, html body .section-label, html body h1, html body h2, html body h3, html body h4,
+html body .panel-title-green, html body .fordelar-title { color: #111 !important; text-shadow: none !important; }
+html body .section-sub, html body section > .container > p, html body section p.section-sub,
+html body .rut-note, html body .price-header p, html body section p[style*="var(--muted)"] { color: #444 !important; }
+html body section ul li, html body section ol li { color: #333 !important; }
+html body .section-label::before, html body .section-label::after { background: #111 !important; }
+
+/* ---------- Kort: vita med tunn kant ---------- */
+html:root body :is(.fordelar-card, .faq-item, .chooser-card, .comment-card, .om-text, .renvatten-info,
+  .price-panel, .metod-card, .media-caption, .info-card, .omrade-card, .book-left, .contact-card, .media-card,
+  .apt-calc, .calc-main, .karta-box, .ns-form-kort) {
+  background: #fff !important; border: 1px solid var(--vit-kant) !important; color: #111 !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: var(--vit-skugga) !important;
+}
+html:root body :is(.fordelar-card, .faq-item, .chooser-card, .comment-card, .om-text, .renvatten-info,
+  .price-panel, .metod-card, .media-caption, .info-card, .omrade-card, .book-left, .contact-card, .media-card)
+  :is(h2, h3, h4, strong, .section-title, .panel-title, .panel-title-green, .section-label, .fordelar-title, .hero-title, .chooser-title) {
+  color: #111 !important;
+}
+html:root body :is(.fordelar-card, .faq-item, .chooser-card, .comment-card, .om-text, .renvatten-info,
+  .price-panel, .metod-card, .media-caption, .info-card, .omrade-card, .book-left, .contact-card, .media-card)
+  :is(p, li, span, .section-sub, .panel-lead, .fordelar-text, .chooser-sub) {
+  color: #444 !important;
+}
+html:root body .om-text :is(blockquote, .om-citat, .om-highlight) { background: #f4f4f4 !important; color: #111 !important; }
+@media (hover: hover) {
+  html:root body :is(.fordelar-card, .chooser-card, .price-panel, .metod-card):hover { background: #fafafa !important; }
+}
+html:root body :is(.fordelar-icon, .chooser-icon, .contact-icon) {
+  background: #f2f2f2 !important; color: #111 !important; stroke: #111 !important; box-shadow: inset 0 0 0 1px var(--vit-kant) !important;
+}
+html:root body :is(.chooser-card, .fordelar-card) svg { color: #111 !important; }
+html:root body :is(.contact-label, .contact-value) { color: #111 !important; }
+html:root body .rut-badge { background: #f2f2f2 !important; border-color: var(--vit-kant) !important; color: #111 !important; }
+
+/* FAQ */
+html:root body .faq-toggle { border-color: #111 !important; }
+html:root body .faq-toggle::before, html:root body .faq-toggle::after { background: #111 !important; }
+
+/* ---------- Knappar ---------- */
+html body .btn-primary, html body .nav-cta, html body .panel-cta, html body .fp-book-go { background: #d1101f !important; color: #fff !important; border-color: #d1101f !important; }
+html body .btn-outline, html:root body :is(.faq-item, .om-text, .price-panel, .apt-calc) .btn-outline {
+  background: #fff !important; color: #111 !important; border: 1px solid #111 !important; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+
+/* ---------- Länkar: svarta med understrykning, röda vid hovring ---------- */
+html body section a:not([class]):not([style*="background"]),
+html:root body :is(.fordelar-card, .faq-item, .chooser-card, .om-text, .price-panel, .book-left, .contact-card) a:not([class]):not([style*="background"]) {
+  color: #111 !important; text-decoration-color: rgba(0, 0, 0, .35) !important;
+}
+html body section a:not([class]):not([style*="background"]):hover { color: #d1101f !important; text-decoration-color: #d1101f !important; }
+html body :is(section, div, header) .breadcrumb-nav a:not([class]) { color: #555 !important; }
+html body :is(section, div, header) .breadcrumb-nav a:not([class]):hover { color: #111 !important; }
+html body .breadcrumb-nav .sep { color: #aaa !important; }
+html body .breadcrumb-nav [aria-current="page"] { color: #111 !important; }
+
+/* ---------- Toppbilden: neutral mörk hinna (inte blå), vit text på bilden ---------- */
+html body .hero-overlay, html body .hero-bg-img + .hero-overlay { background: rgba(0, 0, 0, .42) !important; }
+html body #hero:has(img, video, .hero-bg-img) :is(h1, h2, p, span, li, .hero-title, .hero-title-line, .section-label, .hero-sub) { color: #fff !important; }
+html body #hero:has(img, video, .hero-bg-img) .breadcrumb-nav :is(a, span, .sep, [aria-current="page"]) { color: rgba(255, 255, 255, .85) !important; }
+
+/* ---------- Sidfoten: vit med svart text ---------- */
+html body footer.sidfot { background: #fff !important; color: #444 !important; border-top: 1px solid var(--vit-kant) !important; }
+footer.sidfot p, footer.sidfot a, footer.sidfot span, footer.sidfot div { color: #444 !important; }
+footer.sidfot .footer-col-title { color: #111 !important; }
+footer.sidfot a:hover { color: #111 !important; }
+.footer-social-link { background: #f2f2f2 !important; border-color: var(--vit-kant) !important; }
+
+/* ---------- Chattbubblan till vänster i rött, som startsidan ---------- */
+html body .fc-knapp { left: 18px; right: auto; background: #d1101f; border-color: #fff; box-shadow: 0 10px 24px -8px rgba(209, 16, 31, .55); }
+html body .fc-knapp:hover { background: #b00d1a; }
+@media (min-width: 769px) { html body .fc-panel { left: 18px; right: auto; } }
+@media (max-width: 768px) { html body .fc-knapp { left: 14px; right: auto; } }
+
+/* ---------- Rättelser för block med egna inbyggda färger ---------- */
+/* Trygghetsrutan (priser, om mig m.fl.) */
+html body #trygg :is(h2, h3, strong) { color: #111 !important; }
+html body #trygg :is(p, span) { color: #444 !important; }
+html body #trygg > div > div > div { background: #fff !important; border: 1px solid var(--vit-kant) !important; box-shadow: var(--vit-skugga) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html body #trygg a { color: #d1101f !important; }
+
+/* Kontaktsidan */
+html body .kt-kort { background: #fff !important; border: 1px solid var(--vit-kant) !important; box-shadow: var(--vit-skugga) !important; color: #111 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html body .kt-kort span { color: #666 !important; }
+html body .kt-kort strong { color: #111 !important; }
+html body .kt-kort .kt-ikon { background: #f2f2f2 !important; box-shadow: inset 0 0 0 1px var(--vit-kant) !important; }
+html body .kt-kort .kt-ikon svg { color: #111 !important; }
+html body .kt-knapp-bla { background: #d1101f !important; color: #fff !important; }
+html body .kt-knapp-glas { background: #fff !important; color: #111 !important; border: 1px solid #111 !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html body .fpk-dag:disabled, html body .fpk-dag[disabled] { color: #888 !important; }
+
+/* Recensionerna (recensioner.css) */
+html body :is(.rk-sektion, .rk-topp-block, #kommentarer) :is(q, strong, b, .rk-namn, .rk-tagg, .rk-avatar, .rk-raknare, .rk-alla) { color: #111 !important; }
+html body :is(.rk-sektion, .rk-topp-block, #kommentarer) :is(span:not(.rk-stj):not(.rk-topp-tecken), small, .rk-datum, .rk-oversatt) { color: #555 !important; }
+html body :is(.rk-sektion, .rk-topp-block, #kommentarer) .rk-namn { color: #111 !important; }
+html body .rk-stj, html body .rk-stj * { color: #FBBC04 !important; }
+html body .rk-kort { background: #fff !important; border: 1px solid var(--vit-kant) !important; box-shadow: var(--vit-skugga) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html body :is(.rk-tagg, .rk-avatar, .rk-pil) { background: #f2f2f2 !important; border-color: var(--vit-kant) !important; color: #111 !important; }
+html body .rk-fler, html body .rk-knapp-glas { background: #fff !important; border: 1px solid #111 !important; color: #111 !important; }
+html body .rk-knapp { background: #d1101f !important; color: #fff !important; }
+html body .rk-topp-citat { color: #111 !important; }
+html body .rk-topp-vem, html body .rk-topp-vem span:not(.rk-stj) { color: #555 !important; }
+html body .rk-topp { background: #fff !important; border: 1px solid var(--vit-kant) !important; box-shadow: var(--vit-skugga) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html body .rk-topp-tecken { background: #d1101f !important; color: #fff !important; }
+html body .rk-topp-pil { background: #fff !important; border-color: var(--vit-kant) !important; color: #111 !important; }
+html body .rk-topp-prickar button { background: #ccc !important; }
+html body .rk-topp-prickar button.aktiv { background: #111 !important; }
+
+/* Referenser och villkor */
+html body .ref-galleri .ns-ref figcaption, html body .ns-ref figcaption { color: #111 !important; }
+html body .ns-ref { background: #fff !important; border: 1px solid var(--vit-kant) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html body section p[style*="rgba(255"] { color: #666 !important; }
+
+/* Företagsformuläret och prislistan: inga blå kanter */
+html body #ft-sektion :is(input, select, textarea), html body .ft-sektion :is(input, select, textarea) { border-color: #bbb !important; }
+html body .ns-skicka { background: #d1101f !important; color: #fff !important; }
+html body #prislista p, html body .prislista p { border-top-color: var(--vit-kant) !important; }
+html body #formular .ns-falt :is(input, select, textarea) { border-color: #bbb !important; }
+@media (max-width: 768px) { html:root body nav .nav-links { background: #fff !important; } }
+html body .ft-hero :is(h1, h2, p, span) { color: #fff !important; }
+
+/* Mobil: menyraden följer med, göms vid scroll ner och syns vid scroll upp (js/meny-scroll.js, Tommy 2026-12-05) */
+@media (max-width: 768px) {
+  html body nav:not(.breadcrumb-nav) { position: sticky !important; top: 0 !important; z-index: 950 !important; transition: top .25s ease; }
+  html body nav:not(.breadcrumb-nav).meny-gomd { top: -110px !important; } /* top, inte transform: transform gör nav till ram för den fasta mobilpanelen och sidan blir bredare */
+}
