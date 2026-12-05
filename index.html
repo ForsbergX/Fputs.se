@@ -1803,6 +1803,8 @@ html body #priskoll .pk-lead{margin:0 0 28px;font-size:17.5px;line-height:1.7;co
       <div data-pk-del="lgh" hidden>
         <p class="pk-rubrik">Hur många rum?</p>
         <div class="pk-rum" id="pkRum"></div>
+        <p class="pk-rubrik" style="margin-top:22px">Inglasad balkong?</p>
+        <div class="pk-grid" id="pkBalkong"></div>
       </div>
       <div class="pk-summa" aria-live="polite">
         <small>Uppskattat pris efter RUT</small>
@@ -1825,8 +1827,9 @@ html body #priskoll .pk-lead{margin:0 0 28px;font-size:17.5px;line-height:1.7;co
     {k:'bd',namn:'Balkongdörr',under:'eller altandörr',kr:60}
   ];
   var LGH={'1:a':475,'2:a':500,'3:a':525,'4:a':550,'5:a':575};
-  var antal={l1:0,l2:0,sp:0,bd:0}, typ='villa', rum='';
-  var grid=document.getElementById('pkGrid'), rumEl=document.getElementById('pkRum');
+  var BALK=[{k:'golv',namn:'Golv till tak',under:'per glas',kr:40},{k:'tak',namn:'Räcke till tak',under:'per glas',kr:20}];
+  var antal={l1:0,l2:0,sp:0,bd:0,golv:0,tak:0}, typ='villa', rum='';
+  var grid=document.getElementById('pkGrid'), rumEl=document.getElementById('pkRum'), balkEl=document.getElementById('pkBalkong');
   var prisEl=document.getElementById('pkPris'), info=document.getElementById('pkInfo');
   function kr(n){return n.toLocaleString('sv-SE')+' kr';}
   function tidsPris(m){if(m<=0)return 0;m=Math.max(90,Math.ceil(Math.round(m)/5)*5);return Math.ceil(TIMPRIS_15*m/90/10)*10-1;}
@@ -1836,22 +1839,25 @@ html body #priskoll .pk-lead{margin:0 0 28px;font-size:17.5px;line-height:1.7;co
     var puts=hus+antal.bd*60; if(!puts)return 0;
     return Math.max(puts,MIN_PRIS)+AVGIFT;
   }
-  function total(){return typ==='lgh'?(rum?LGH[rum]+AVGIFT:0):villa();}
+  function total(){return typ==='lgh'?(rum?LGH[rum]+antal.golv*40+antal.tak*20+AVGIFT:0):villa();}
   function visa(){
     var t=total();
     prisEl.textContent=t?'ca '+kr(t):'Tryck + för att se pris';
     prisEl.classList.toggle('tom',!t);
     info.textContent=antal.sp&&typ==='villa'?'Spröjs räknar jag gärna på innan du får ett fast pris.':'In- och utsida ingår. Inställelseavgift 30 kr är med.';
-    RADER.forEach(function(r){var el=grid.querySelector('[data-k="'+r.k+'"]');el.classList.toggle('har',antal[r.k]>0);el.querySelector('.pk-antal').textContent=antal[r.k];});
+    RADER.concat(BALK).forEach(function(r){var el=document.querySelector('#priskoll [data-k="'+r.k+'"]');el.classList.toggle('har',antal[r.k]>0);el.querySelector('.pk-antal').textContent=antal[r.k];});
+    if(typ==='lgh'&&!rum&&(antal.golv||antal.tak)){prisEl.textContent='Välj antal rum';}
   }
-  grid.innerHTML=RADER.map(function(r){return '<div class="pk-rad" data-k="'+r.k+'"><span class="pk-namn">'+r.namn+'</span><span class="pk-under">'+r.under+'</span><div class="pk-steg"><button type="button" class="pk-knapp minus" data-d="-1" aria-label="En färre '+r.namn.toLowerCase()+'">−</button><span class="pk-antal">0</span><button type="button" class="pk-knapp" data-d="1" aria-label="En till '+r.namn.toLowerCase()+'">+</button></div></div>';}).join('');
+  function radHtml(r){return '<div class="pk-rad" data-k="'+r.k+'"><span class="pk-namn">'+r.namn+'</span><span class="pk-under">'+r.under+'</span><div class="pk-steg"><button type="button" class="pk-knapp minus" data-d="-1" aria-label="En färre '+r.namn.toLowerCase()+'">−</button><span class="pk-antal">0</span><button type="button" class="pk-knapp" data-d="1" aria-label="En till '+r.namn.toLowerCase()+'">+</button></div></div>';}
+  grid.innerHTML=RADER.map(radHtml).join(''); balkEl.innerHTML=BALK.map(radHtml).join('');
   rumEl.innerHTML=Object.keys(LGH).map(function(a){return '<button type="button" class="pk-rumknapp" data-rum="'+a+'" aria-pressed="false">'+a+'</button>';}).join('');
-  grid.addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;var k=b.closest('.pk-rad').getAttribute('data-k');antal[k]=Math.max(0,Math.min(99,antal[k]+Number(b.getAttribute('data-d'))));visa();});
+  function steg(e){var b=e.target.closest('[data-d]');if(!b)return;var k=b.closest('.pk-rad').getAttribute('data-k');antal[k]=Math.max(0,Math.min(99,antal[k]+Number(b.getAttribute('data-d'))));visa();}
+  grid.addEventListener('click',steg); balkEl.addEventListener('click',steg);
   rumEl.addEventListener('click',function(e){var b=e.target.closest('[data-rum]');if(!b)return;rum=b.getAttribute('data-rum');rumEl.querySelectorAll('[data-rum]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});visa();});
   document.querySelectorAll('[data-pk-typ]').forEach(function(f){f.addEventListener('click',function(){typ=f.getAttribute('data-pk-typ');document.querySelectorAll('[data-pk-typ]').forEach(function(x){x.setAttribute('aria-pressed',x===f?'true':'false');});document.querySelectorAll('[data-pk-del]').forEach(function(d){d.hidden=d.getAttribute('data-pk-del')!==typ;});visa();});});
   document.getElementById('pkGa').addEventListener('click',function(){
     var t=total(), rader=[];
-    if(typ==='lgh'){if(rum)rader.push('Lägenhet '+rum);}
+    if(typ==='lgh'){if(rum)rader.push('Lägenhet '+rum);BALK.forEach(function(r){if(antal[r.k])rader.push('balkong '+r.namn.toLowerCase()+' '+antal[r.k]+' glas');});}
     else RADER.forEach(function(r){if(antal[r.k])rader.push(antal[r.k]+' st '+r.namn.toLowerCase()+(r.under&&r.k!=='bd'?' ('+r.under+')':''));});
     var ta=document.querySelector('#sfForm textarea[name="meddelande"]');
     if(ta&&rader.length){var txt='Från priskollen: '+rader.join(', ')+(t?' – uppskattat ca '+kr(t)+' efter RUT':'')+'.';ta.value=ta.value?txt+'\n'+ta.value:txt;}
@@ -2689,25 +2695,5 @@ html body #snabb-offert .ns-skicka:hover{background:#3C584C!important}
 <script src="js/meny-scroll.js" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/bortlyft-stil.css?v=5" />
-<!-- Fast bottenrad på mobil: Räkna ut pris + telefon, Bortlyft-stil (Tommy 2026-12-05) -->
-<style>
-.fp-botten{display:none}
-@media(max-width:768px){
-  html body .fp-botten{display:flex!important;align-items:center;gap:8px;position:fixed!important;top:auto!important;left:12px!important;right:12px!important;width:auto!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;z-index:880;margin:0!important;padding:7px;border-radius:999px;background:#FFFDF9;border:1px solid #ECE6DE;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);font-family:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
-  .fp-botten a{display:flex;align-items:center;justify-content:center;height:54px;border-radius:999px;text-decoration:none;-webkit-tap-highlight-color:transparent}
-  .fp-botten-pris{flex:1;background:#4A6A5C;color:#fff!important;font-size:18px;font-weight:700}
-  .fp-botten-pris:active{background:#3C584C}
-  .fp-botten-tel{flex:0 0 54px;width:54px;background:#111;color:#fff!important}
-  .fp-botten-tel svg{width:24px;height:24px}
-  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-  html body .fc-knapp{bottom:calc(92px + env(safe-area-inset-bottom))!important}
-  html body .fc-puff{bottom:calc(160px + env(safe-area-inset-bottom))!important}
-  html body.fp-panel-open .fp-botten{display:none}
-}
-</style>
-<div class="fp-botten" role="navigation" aria-label="Snabbval">
-  <a class="fp-botten-pris" href="#priskoll">Räkna ut pris</a>
-  <a class="fp-botten-tel" href="tel:+46793463964" aria-label="Ring 079-346 39 64"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
-</div>
 </body>
 </html>
