@@ -1757,6 +1757,8 @@ html body #priskoll .pk-lead{margin:0 0 28px;font-size:17.5px;line-height:1.7;co
 #priskoll .pk-kort{background:#fff;border:1px solid #E8E1D8;border-radius:30px;padding:24px 17px 22px}
 #priskoll .pk-flikar{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin:0 0 22px;border-radius:999px;background:#ECE9E2}
 #priskoll .pk-flik{height:46px;border:0;border-radius:999px;background:transparent;font:600 16px Figtree,system-ui,sans-serif;color:#6E6662;cursor:pointer}
+#priskoll .pk-sidor .pk-flik{height:58px;line-height:1.15}
+#priskoll .pk-flik small{display:block;font-size:12.5px;font-weight:500;color:#8C8580}
 #priskoll .pk-flik[aria-pressed="true"]{background:#fff;color:#161210;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 #priskoll .pk-rubrik{margin:0 0 12px;font:700 18px Figtree,system-ui,sans-serif;letter-spacing:-.015em;color:#161210}
 #priskoll .pk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -1797,6 +1799,11 @@ html body #priskoll .pk-lead{margin:0 0 28px;font-size:17.5px;line-height:1.7;co
         <button type="button" class="pk-flik" data-pk-typ="lgh" aria-pressed="false">Lägenhet</button>
       </div>
       <div data-pk-del="villa">
+        <p class="pk-rubrik">Hur många sidor har fönstren?</p>
+        <div class="pk-flikar pk-sidor" role="group" aria-label="Sidor per fönster">
+          <button type="button" class="pk-flik" data-pk-sidor="2" aria-pressed="false">2 sidor<small>enkelsidiga</small></button>
+          <button type="button" class="pk-flik" data-pk-sidor="4" aria-pressed="true">4 sidor<small>dubbelsidiga</small></button>
+        </div>
         <p class="pk-rubrik">Hur många fönster?</p>
         <div class="pk-grid" id="pkGrid"></div>
       </div>
@@ -1821,22 +1828,22 @@ html body #priskoll .pk-lead{margin:0 0 28px;font-size:17.5px;line-height:1.7;co
 (function(){
   var MIN_PRIS=750, TIMPRIS_15=699, INGAR=14, AVGIFT=30;
   var RADER=[
-    {k:'l1',namn:'Vanliga fönster',under:'1-luft',min:4},
-    {k:'l2',namn:'Tvåluftsfönster',under:'2-luft',min:8},
-    {k:'sp',namn:'Spröjsade fönster',under:'4 rutor',min:16},
-    {k:'bd',namn:'Balkongdörr',under:'eller altandörr',kr:60}
+    {k:'l1',namn:'Vanliga fönster',under:'1-luft',min:[2,4]},
+    {k:'l2',namn:'Tvåluftsfönster',under:'2-luft',min:[4,8]},
+    {k:'sp',namn:'Spröjsade fönster',under:'4 rutor',min:[8,16]},
+    {k:'bd',namn:'Balkongdörr',under:'eller altandörr',kr:[40,60]}
   ];
   var LGH={'1:a':475,'2:a':500,'3:a':525,'4:a':550,'5:a':575};
   var BALK=[{k:'golv',namn:'Golv till tak',under:'per glas',kr:40},{k:'tak',namn:'Räcke till tak',under:'per glas',kr:20}];
-  var antal={l1:0,l2:0,sp:0,bd:0,golv:0,tak:0}, typ='villa', rum='';
+  var antal={l1:0,l2:0,sp:0,bd:0,golv:0,tak:0}, typ='villa', rum='', sidor=4;
   var grid=document.getElementById('pkGrid'), rumEl=document.getElementById('pkRum'), balkEl=document.getElementById('pkBalkong');
   var prisEl=document.getElementById('pkPris'), info=document.getElementById('pkInfo');
   function kr(n){return n.toLocaleString('sv-SE')+' kr';}
   function tidsPris(m){if(m<=0)return 0;m=Math.max(90,Math.ceil(Math.round(m)/5)*5);return Math.ceil(TIMPRIS_15*m/90/10)*10-1;}
   function villa(){
-    var n=antal.l1+antal.l2+antal.sp, min=antal.l1*4+antal.l2*8+antal.sp*16, hus=0;
+    var x=sidor===4?1:0, n=antal.l1+antal.l2+antal.sp, min=antal.l1*RADER[0].min[x]+antal.l2*RADER[1].min[x]+antal.sp*RADER[2].min[x], hus=0;
     if(n>0){var extra=n>INGAR?min*(n-INGAR)/n*TIMPRIS_15/90:0;var fp=extra>0?Math.ceil((TIMPRIS_15+extra)/10)*10-1:TIMPRIS_15;hus=Math.max(fp,tidsPris(min));}
-    var puts=hus+antal.bd*60; if(!puts)return 0;
+    var puts=hus+antal.bd*RADER[3].kr[x]; if(!puts)return 0;
     return Math.max(puts,MIN_PRIS)+AVGIFT;
   }
   function total(){return typ==='lgh'?(rum?LGH[rum]+antal.golv*40+antal.tak*20+AVGIFT:0):villa();}
@@ -1854,11 +1861,12 @@ html body #priskoll .pk-lead{margin:0 0 28px;font-size:17.5px;line-height:1.7;co
   function steg(e){var b=e.target.closest('[data-d]');if(!b)return;var k=b.closest('.pk-rad').getAttribute('data-k');antal[k]=Math.max(0,Math.min(99,antal[k]+Number(b.getAttribute('data-d'))));visa();}
   grid.addEventListener('click',steg); balkEl.addEventListener('click',steg);
   rumEl.addEventListener('click',function(e){var b=e.target.closest('[data-rum]');if(!b)return;rum=b.getAttribute('data-rum');rumEl.querySelectorAll('[data-rum]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});visa();});
+  document.querySelectorAll('[data-pk-sidor]').forEach(function(f){f.addEventListener('click',function(){sidor=Number(f.getAttribute('data-pk-sidor'));document.querySelectorAll('[data-pk-sidor]').forEach(function(x){x.setAttribute('aria-pressed',x===f?'true':'false');});visa();});});
   document.querySelectorAll('[data-pk-typ]').forEach(function(f){f.addEventListener('click',function(){typ=f.getAttribute('data-pk-typ');document.querySelectorAll('[data-pk-typ]').forEach(function(x){x.setAttribute('aria-pressed',x===f?'true':'false');});document.querySelectorAll('[data-pk-del]').forEach(function(d){d.hidden=d.getAttribute('data-pk-del')!==typ;});visa();});});
   document.getElementById('pkGa').addEventListener('click',function(){
     var t=total(), rader=[];
     if(typ==='lgh'){if(rum)rader.push('Lägenhet '+rum);BALK.forEach(function(r){if(antal[r.k])rader.push('balkong '+r.namn.toLowerCase()+' '+antal[r.k]+' glas');});}
-    else RADER.forEach(function(r){if(antal[r.k])rader.push(antal[r.k]+' st '+r.namn.toLowerCase()+(r.under&&r.k!=='bd'?' ('+r.under+')':''));});
+    else { rader.push(sidor+' sidor'); } if(typ!=='lgh')RADER.forEach(function(r){if(antal[r.k])rader.push(antal[r.k]+' st '+r.namn.toLowerCase()+(r.under&&r.k!=='bd'?' ('+r.under+')':''));});
     var ta=document.querySelector('#sfForm textarea[name="meddelande"]');
     if(ta&&rader.length){var txt='Från priskollen: '+rader.join(', ')+(t?' – uppskattat ca '+kr(t)+' efter RUT':'')+'.';ta.value=ta.value?txt+'\n'+ta.value:txt;}
     var sek=document.getElementById('snabb-offert');
