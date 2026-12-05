@@ -174,3 +174,15 @@ html body .fc-knapp:hover { background: #b00d1a; }
   html body nav:not(.breadcrumb-nav) { position: sticky !important; top: 0 !important; z-index: 950 !important; transition: top .25s ease; }
   html body nav:not(.breadcrumb-nav).meny-gomd { top: -110px !important; } /* top, inte transform: transform gör nav till ram för den fasta mobilpanelen och sidan blir bredare */
 }
+
+/* Dator: toppbilden i Klara Städs format (Tommy 2026-12-05): ca 60 % av skärmen, inte hela, rundad nederkant. Mobilen orörd. */
+@media (min-width: 768px) {
+  html body .fh-bild { height: clamp(480px, 60vh, 640px) !important; min-height: 0 !important; overflow: hidden; border-radius: 0 0 50% 50% / 0 0 48px 48px; }
+  html body .fh-bild picture { display: block; height: 100%; }
+  html body .fh-bild img { object-position: 50% 55% !important; filter: none !important; }
+  html body .fh-bild::after { background: none !important; } /* bilbilden ska vara skarp och klar, ingen mörk hinna (Tommy 2026-11-22) */
+}
+
+/* Få prisförslag i menyn: grön som Boka nu (Tommy 2026-12-05) */
+html body nav .nav-cta, html body .nav-cta { background: #4A6A5C !important; border-color: #4A6A5C !important; color: #fff !important; box-shadow: none !important; }
+html body nav .nav-cta:hover, html body .nav-cta:hover { background: #3C584C !important; border-color: #3C584C !important; }

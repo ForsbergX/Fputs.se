@@ -46,7 +46,7 @@ html body .rk-rubrik::before { content: "Omdömen"; }
 html body #vanliga-fragor .ns-rubrik::before { content: "Bra att veta"; }
 html body #om-mig .ns-rubrik::before { content: "Vem som kommer"; }
 html body #karta .ns-rubrik::before { content: "Lokalt i Jönköping"; }
-html body #fyra-bra .ns-inner::before { content: "Tryggt från start"; color: #FFE1DA; }
+html body #fyra-bra .ns-inner::before { content: "Tryggt från start"; }
 /* strecket */
 html body .ns-rubrik::before, html body .rk-rubrik::before, html body #fyra-bra .ns-inner::before {
   background: linear-gradient(currentColor, currentColor) left center / 34px 2px no-repeat; padding-left: 48px;
@@ -73,22 +73,22 @@ html body .fh p { color: var(--bl-gra) !important; font-size: 19px !important; l
 html body .fh-google { justify-self: start !important; margin: 18px 22px 0 !important; padding: 10px 16px; border-radius: 999px; background: var(--bl-tint); color: var(--bl-ink) !important; }
 
 /* ---------- Se mig jobba ---------- */
-html body #se-mig-jobba { background: var(--bl-ljus) !important; padding-top: 72px !important; }
+html body #se-mig-jobba { background: #ECE9E2 !important; padding-top: 72px !important; }
 html body #se-mig-jobba .etikett { font: 700 13px/1 var(--bl-font) !important; letter-spacing: .2em !important; text-transform: uppercase; color: var(--bl-tegel) !important; }
 html body #se-mig-jobba .etikett::before { background: var(--bl-tegel) !important; }
 html body #se-mig-jobba h2 .kursiv { color: #A63A3F !important; letter-spacing: -0.02em; }
 html body #se-mig-jobba .case-media { border-radius: 26px !important; border: 0 !important; }
 html body #se-mig-jobba .case-pil { background: #fff !important; border: 1px solid var(--bl-kant) !important; box-shadow: none !important; }
 
-/* ---------- Fyra bra saker: tegelröd sektion som Bortlyfts mörka ---------- */
-html body #fyra-bra { background: var(--bl-tegel) !important; }
+/* ---------- Fyra bra saker: ljus sektion som de andra (Tommy 2026-12-05: inga röda sektioner) ---------- */
+html body #fyra-bra { background: #F5F3EE !important; }
 html body #fyra-bra .ns-inner::before { max-width: 560px; margin-left: auto; margin-right: auto; }
 @media (min-width: 900px) { html body #fyra-bra .ns-inner::before { max-width: 1080px; } }
-html body #fyra-bra .fb-punkt { border-bottom-color: rgba(255,255,255,.18) !important; padding: 26px 0 !important; }
-html body #fyra-bra .fb-ikon { border-radius: 50% !important; background: transparent !important; border: 1.5px solid rgba(255,255,255,.45); }
-html body #fyra-bra .fb-ikon svg { stroke: #fff !important; }
-html body #fyra-bra .fb-punkt h3 { color: #fff !important; font-size: 22px !important; font-weight: 700 !important; letter-spacing: -0.02em; }
-html body #fyra-bra .fb-punkt p { color: rgba(255,255,255,.86) !important; font-size: 17px !important; line-height: 1.65 !important; }
+html body #fyra-bra .fb-punkt { border-bottom-color: rgba(0,0,0,.1) !important; padding: 26px 0 !important; }
+html body #fyra-bra .fb-ikon { border-radius: 50% !important; background: transparent !important; border: 1.5px solid rgba(0,0,0,.25); }
+html body #fyra-bra .fb-ikon svg { stroke: #111 !important; }
+html body #fyra-bra .fb-punkt h3 { color: #111 !important; font-size: 22px !important; font-weight: 700 !important; letter-spacing: -0.02em; }
+html body #fyra-bra .fb-punkt p { color: #555 !important; font-size: 17px !important; line-height: 1.65 !important; }
 
 /* ---------- Tjänster: vita kort ---------- */
 html body #tjanster { background: var(--bl-ljus) !important; }
@@ -167,3 +167,10 @@ html body #karta .karta-actions .karta-btn { border-radius: 999px !important; fo
 /* Mobil: bottenraden (Räkna ut pris + telefon) ersätter den flytande Boka nu-knappen */
 @media (max-width: 768px) { html body #flytOffert { display: none !important; } }
 html body #fyra-bra .fb-ikon svg, html body #fyra-bra .fb-ikon svg * { stroke: #fff !important; fill: none !important; }
+
+/* Tryggt från start: tydliga ikoner, grön cirkel med vit symbol som knapparna; sex punkter = tre per rad på dator (Tommy 2026-12-05) */
+html body #fyra-bra .fb-ikon { background: #4A6A5C !important; border: 0 !important; border-radius: 50% !important; box-shadow: 0 6px 16px -6px rgba(74,106,92,.55); }
+html body #fyra-bra .fb-ikon svg, html body #fyra-bra .fb-ikon svg * { stroke: #fff !important; fill: none !important; stroke-width: 2 !important; }
+@media (min-width: 900px) {
+  html body #fyra-bra .fb-lista { grid-template-columns: repeat(3, 1fr) !important; gap: 48px 56px !important; max-width: 1080px; }
+}
