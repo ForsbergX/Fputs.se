@@ -1,0 +1,169 @@
+/* Startsidan i Bortlyft-stil, tegelröd accent (Tommy 2026-12-05).
+   Laddas sist på index.html. Ändrar bara utseende – inget innehåll.
+   Ta bort <link> till den här filen för att få tillbaka förra stilen. */
+:root {
+  --bl-creme: #ECE9E2;
+  --bl-ljus: #F5F3EE;
+  --bl-ink: #161210;
+  --bl-gra: #6E6662;
+  --bl-kant: #E8E1D8;
+  --bl-tegel: #A63A3F;        /* röd: etiketter och röda sektioner (Stormtrivs-ton) */
+  --bl-tegel-mork: #8E3036;
+  --bl-gron: #4A6A5C;         /* grön: positiva knappar – boka, räkna pris, skicka */
+  --bl-gron-mork: #3C584C;
+  --bl-brun: #86665A;         /* brun: lugna knappar – läs mer */
+  --bl-tint: #E3DFD7;
+  --bl-font: Figtree, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ---------- Grund ---------- */
+html, html body { background: var(--bl-creme) !important; }
+html body, html body :is(h1, h2, h3, h4, p, a, li, span, small, strong, b, button, summary, figcaption, label, input, select, textarea):not(.kursiv) {
+  font-family: var(--bl-font) !important;
+}
+html body nav:not(.breadcrumb-nav) { background: var(--bl-ljus) !important; border-bottom-color: var(--bl-kant) !important; box-shadow: none !important; }
+
+/* Sektioner: luftigt, vänsterställt */
+html body .ns-sektion { background: var(--bl-creme) !important; padding: 72px 22px !important; }
+html body .ns-sektion .ns-inner { max-width: 1080px; margin: 0 auto; }
+
+/* Rubriker: stora och tajta */
+html body .ns-rubrik, html body .rk-rubrik, html body #se-mig-jobba h2 {
+  font-family: var(--bl-font) !important; font-weight: 700 !important; letter-spacing: -0.045em !important;
+  line-height: 1.04 !important; font-size: clamp(36px, 9.5vw, 56px) !important;
+  color: var(--bl-ink) !important; text-align: left !important; text-transform: none !important; text-shadow: none !important;
+  margin: 0 0 22px !important;
+}
+
+/* Liten etikett med streck ovanför rubriken */
+html body .ns-rubrik::before, html body .rk-rubrik::before, html body #fyra-bra .ns-inner::before {
+  display: flex; align-items: center; gap: 14px; margin: 0 0 18px;
+  font: 700 13px/1 var(--bl-font); letter-spacing: .2em; text-transform: uppercase; color: var(--bl-tegel);
+}
+html body #tjanster .ns-rubrik::before { content: "Välj tjänst"; }
+html body #referenser .ns-rubrik::before { content: "Mitt arbete"; }
+html body .rk-rubrik::before { content: "Omdömen"; }
+html body #vanliga-fragor .ns-rubrik::before { content: "Bra att veta"; }
+html body #om-mig .ns-rubrik::before { content: "Vem som kommer"; }
+html body #karta .ns-rubrik::before { content: "Lokalt i Jönköping"; }
+html body #fyra-bra .ns-inner::before { content: "Tryggt från start"; color: #FFE1DA; }
+/* strecket */
+html body .ns-rubrik::before, html body .rk-rubrik::before, html body #fyra-bra .ns-inner::before {
+  background: linear-gradient(currentColor, currentColor) left center / 34px 2px no-repeat; padding-left: 48px;
+}
+
+/* Brödtext */
+html body .ns-sektion p, html body .ns-ref-sub { color: var(--bl-gra) !important; font-size: 17.5px; line-height: 1.7; }
+html body .ns-ref-sub { text-align: left !important; margin: -8px 0 24px !important; }
+
+/* Knappar: piller */
+html body .ns-knapp, html body .fh-knapp {
+  display: inline-flex !important; align-items: center; gap: 12px; min-height: 56px; padding: 0 30px !important;
+  border-radius: 999px !important; font-weight: 700 !important; font-size: 18px !important; letter-spacing: -0.01em !important;
+  text-transform: none !important; box-shadow: none !important;
+}
+html body .ns-knapp { background: var(--bl-brun) !important; color: #fff !important; }
+html body .fh-knapp { background: var(--bl-gron) !important; color: #fff !important; }
+html body .fh-knapp:hover { background: var(--bl-gron-mork) !important; }
+html body .ns-knapp::after { content: "→"; font-weight: 400; }
+
+/* ---------- Toppen ---------- */
+html body .fh { background: var(--bl-creme) !important; }
+html body .fh p { color: var(--bl-gra) !important; font-size: 19px !important; line-height: 1.65 !important; text-align: left !important; padding: 0 22px !important; }
+html body .fh-google { justify-self: start !important; margin: 18px 22px 0 !important; padding: 10px 16px; border-radius: 999px; background: var(--bl-tint); color: var(--bl-ink) !important; }
+
+/* ---------- Se mig jobba ---------- */
+html body #se-mig-jobba { background: var(--bl-ljus) !important; padding-top: 72px !important; }
+html body #se-mig-jobba .etikett { font: 700 13px/1 var(--bl-font) !important; letter-spacing: .2em !important; text-transform: uppercase; color: var(--bl-tegel) !important; }
+html body #se-mig-jobba .etikett::before { background: var(--bl-tegel) !important; }
+html body #se-mig-jobba h2 .kursiv { color: #A63A3F !important; letter-spacing: -0.02em; }
+html body #se-mig-jobba .case-media { border-radius: 26px !important; border: 0 !important; }
+html body #se-mig-jobba .case-pil { background: #fff !important; border: 1px solid var(--bl-kant) !important; box-shadow: none !important; }
+
+/* ---------- Fyra bra saker: tegelröd sektion som Bortlyfts mörka ---------- */
+html body #fyra-bra { background: var(--bl-tegel) !important; }
+html body #fyra-bra .ns-inner::before { max-width: 560px; margin-left: auto; margin-right: auto; }
+@media (min-width: 900px) { html body #fyra-bra .ns-inner::before { max-width: 1080px; } }
+html body #fyra-bra .fb-punkt { border-bottom-color: rgba(255,255,255,.18) !important; padding: 26px 0 !important; }
+html body #fyra-bra .fb-ikon { border-radius: 50% !important; background: transparent !important; border: 1.5px solid rgba(255,255,255,.45); }
+html body #fyra-bra .fb-ikon svg { stroke: #fff !important; }
+html body #fyra-bra .fb-punkt h3 { color: #fff !important; font-size: 22px !important; font-weight: 700 !important; letter-spacing: -0.02em; }
+html body #fyra-bra .fb-punkt p { color: rgba(255,255,255,.86) !important; font-size: 17px !important; line-height: 1.65 !important; }
+
+/* ---------- Tjänster: vita kort ---------- */
+html body #tjanster { background: var(--bl-ljus) !important; }
+html body #tjanster .tj-kort {
+  background: #fff !important; border: 1px solid var(--bl-kant) !important; border-radius: 24px !important;
+  box-shadow: none !important; padding: 12px 18px 12px 12px !important;
+}
+html body #tjanster .tj-kort img { border-radius: 16px !important; }
+html body #tjanster .tj-kort h3 { color: var(--bl-ink) !important; font-weight: 700 !important; letter-spacing: -0.02em; }
+html body #tjanster .tj-kort small { color: var(--bl-gra) !important; }
+
+/* ---------- Referenser ---------- */
+html body #referenser .ns-ref { background: #fff !important; border: 1px solid var(--bl-kant) !important; border-radius: 26px !important; box-shadow: none !important; }
+html body #referenser .ns-ref img, html body #referenser .ns-ref video { border-radius: 20px !important; }
+html body #referenser .ns-kar-pil { background: #fff !important; border: 1px solid var(--bl-kant) !important; box-shadow: none !important; color: var(--bl-ink) !important; }
+
+/* ---------- Omdömen ---------- */
+html body .rk-sektion { background: var(--bl-ljus) !important; padding: 72px 22px !important; }
+html body .rk-sektion .rk-kort { background: #fff !important; border: 1px solid var(--bl-kant) !important; border-radius: 26px !important; box-shadow: none !important; }
+html body .rk-sektion .rk-summa, html body .rk-sektion .rk-rad-betyg { justify-content: flex-start !important; text-align: left !important; }
+
+/* ---------- Vanliga frågor: rader med tunna linjer, plus till höger ---------- */
+html body #vanliga-fragor .fq-lista { gap: 0 !important; max-width: 1080px !important; border-top: 1px solid var(--bl-kant); }
+html body #vanliga-fragor .fq {
+  background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--bl-kant) !important;
+  border-radius: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+html body #vanliga-fragor .fq summary { padding: 24px 0 !important; gap: 18px !important; }
+html body #vanliga-fragor .fq-fraga { order: 1; flex: 1; font-size: 19px !important; font-weight: 600 !important; letter-spacing: -0.015em; color: var(--bl-ink) !important; }
+html body #vanliga-fragor .fq-knapp {
+  order: 2; flex: 0 0 46px; width: 46px !important; height: 46px !important; border: 0 !important; border-radius: 50% !important;
+  background: var(--bl-tint) !important;
+}
+html body #vanliga-fragor .fq-knapp svg { stroke: var(--bl-ink) !important; }
+html body #vanliga-fragor .fq[open] .fq-knapp { background: var(--bl-ink) !important; }
+html body #vanliga-fragor .fq[open] .fq-knapp svg { stroke: #fff !important; }
+html body #vanliga-fragor .fq p { padding: 0 64px 24px 0 !important; margin: 0 !important; }
+html body #vanliga-fragor .fq-alla { display: inline-block; margin-top: 28px !important; color: var(--bl-ink) !important; font-weight: 700 !important; }
+
+/* ---------- Om mig ---------- */
+html body #om-mig { background: var(--bl-ljus) !important; }
+html body #om-mig .ns-om > div { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+html body #om-mig .sm-video-wrap { border-radius: 26px !important; overflow: hidden; }
+
+/* ---------- Kartan ---------- */
+html body #karta { background: var(--bl-creme) !important; }
+html body #karta .karta-box { background: #fff !important; border: 1px solid var(--bl-kant) !important; border-radius: 28px !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html body #karta .karta-frame { background: var(--bl-tint) !important; }
+html body #karta .karta-load { background: var(--bl-tint) !important; color: var(--bl-ink) !important; }
+html body #karta .karta-load svg { color: var(--bl-tegel) !important; }
+html body #karta .karta-load strong { background: var(--bl-ink) !important; color: #fff !important; border-radius: 999px !important; }
+html body #karta .karta-load span { color: var(--bl-gra) !important; }
+html body #karta .karta-info-text strong { color: var(--bl-ink) !important; }
+html body #karta .karta-info-text > span { color: var(--bl-gra) !important; }
+html body #karta .karta-btn { border-radius: 999px !important; color: var(--bl-ink) !important; border-color: var(--bl-kant) !important; background: #fff !important; }
+html body #karta .karta-btn-solid { background: var(--bl-gron) !important; border-color: var(--bl-gron) !important; color: #fff !important; }
+
+/* ---------- Sidfot ---------- */
+html body footer { background: var(--bl-ljus) !important; border-top: 1px solid var(--bl-kant) !important; }
+
+@media (min-width: 900px) {
+  html body .ns-sektion, html body .rk-sektion { padding: 110px 32px !important; }
+}
+
+/* Starkare väljare där äldre regler vinner */
+html body .fh .fh-text .fh-knapp {
+  height: auto !important; min-height: 56px; padding: 0 30px !important; border-radius: 999px !important;
+  font-family: var(--bl-font) !important; font-size: 18px !important; font-weight: 700 !important; letter-spacing: -0.01em !important;
+  line-height: 1 !important; gap: 12px !important; background: var(--bl-gron) !important; box-shadow: none !important;
+}
+html body .fh .fh-text .fh-knapp svg { display: block !important; width: 20px; height: 20px; }
+html body #karta .karta-actions .karta-btn:not(.karta-btn-solid) { background: #fff !important; color: var(--bl-ink) !important; border: 1px solid var(--bl-kant) !important; }
+html body #karta .karta-actions .karta-btn.karta-btn-solid { background: var(--bl-gron) !important; border-color: var(--bl-gron) !important; color: #fff !important; }
+html body #karta .karta-actions .karta-btn { border-radius: 999px !important; font-weight: 700 !important; }
+
+/* Mobil: bottenraden (Räkna ut pris + telefon) ersätter den flytande Boka nu-knappen */
+@media (max-width: 768px) { html body #flytOffert { display: none !important; } }
+html body #fyra-bra .fb-ikon svg, html body #fyra-bra .fb-ikon svg * { stroke: #fff !important; fill: none !important; }
