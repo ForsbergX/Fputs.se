@@ -477,6 +477,7 @@
     var gemensamt = {
       meddelande: f('meddelande').value,
       onskat_datum_1: f('onskat_datum_1').value,
+      onskat_datum_2: f('onskat_datum_2') ? f('onskat_datum_2').value : '',
       onskad_tid: f('onskad_tid').value,
       namn: f('namn').value.trim(),
       telefon: f('telefon').value.trim(),

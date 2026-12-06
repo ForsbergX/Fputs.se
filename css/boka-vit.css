@@ -62,3 +62,13 @@ html body .nf .fpk .fpk-val .fpk-tid.fpk-vald { border-color: #4A6A5C !important
 .nf-pris small { color: #3A3330 !important; font-size: 13.5px !important; }
 .nf-chips-rubrik { font-size: 14.5px !important; font-weight: 700 !important; }
 .nf-falt em, .nf-lgh-rubrik em { color: #3A3330 !important; }
+
+/* Två önskade datum: flikar ovanför kalendern (Tommy 2026-12-06) */
+.nf .fpk-alt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 12px; }
+.nf .fpk-alt-knapp { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 12px 14px; border: 1.5px solid #E8E1D8; border-radius: 16px; background: #fff; font: inherit; text-align: left; cursor: pointer; color: #161210; }
+.nf .fpk-alt-knapp strong { font-size: 14px; font-weight: 800; }
+.nf .fpk-alt-knapp span { font-size: 13px; font-weight: 500; color: #3A3330; line-height: 1.35; }
+.nf .fpk-alt-knapp.fpk-alt-aktiv { border-color: #4A6A5C; box-shadow: inset 0 0 0 1px #4A6A5C; background: #F4F7F5; }
+.nf .fpk-alt-knapp.fpk-alt-klar span { color: #3C584C; font-weight: 700; }
+.nf .fpk-dag.fpk-vald2 { background: #fff !important; box-shadow: inset 0 0 0 2px #4A6A5C !important; color: #3C584C !important; }
+.nf .fpk-dag.fpk-vald, .nf .fpk-dag.fpk-vald:hover { background: #4A6A5C !important; color: #fff !important; }

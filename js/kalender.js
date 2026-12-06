@@ -80,6 +80,9 @@
     var tidFalt = form.querySelector('[name="onskad_tid"]');
     var visadManad = new Date(forsta.getFullYear(), forsta.getMonth(), 1);
     var valdDag = null, valdTid = null;
+    // Två önskade datum (Tommy 2026-12-06): bara där formuläret har fältet onskat_datum_2
+    var datum2Falt = form.querySelector('[name="onskat_datum_2"]');
+    var plats = [{ dag: null, tid: null }, { dag: null, tid: null }], aktiv = 0, altEl = null;
 
     // Snabbval (Tommy 2026-11-22): data-fp-kalender="snabb" → två tryck i stället för kalender.
     // "Välj datum" visar den vanliga kalendern. Plus ett frivilligt fält för önskemål.
@@ -113,6 +116,36 @@
       onskemal = onskWrap.querySelector('input');
       rot.hidden = true; tiderEl.hidden = true;
     }
+    if (datum2Falt) {
+      altEl = document.createElement('div');
+      altEl.className = 'fpk-alt';
+      wrap.insertBefore(altEl, rot);
+      if (snabb) altEl.hidden = true;
+      altEl.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-plats]');
+        if (!b) return;
+        plats[aktiv] = { dag: valdDag, tid: valdTid };
+        aktiv = Number(b.getAttribute('data-plats'));
+        valdDag = plats[aktiv].dag; valdTid = plats[aktiv].tid;
+        if (valdDag) { var vd = franIso(valdDag); visadManad = new Date(vd.getFullYear(), vd.getMonth(), 1); }
+        rita();
+      });
+    }
+    function platsText(x) {
+      var d = x.dag && franIso(x.dag);
+      var t = (d ? dagInfo(d).tider : []).filter(function (y) { return y.id === x.tid; })[0];
+      return t ? { kort: VECKODAGAR[d.getDay()] + ' ' + d.getDate() + ' ' + MANADER[d.getMonth()] + ' – ' + t.titel, lang: VECKODAGAR[d.getDay()] + ' ' + d.getDate() + ' ' + MANADER[d.getMonth()] + ' – ' + t.titel + ' (' + t.text + ')' } : null;
+    }
+    function ritaAlt() {
+      if (!altEl) return;
+      plats[aktiv] = { dag: valdDag, tid: valdTid };
+      altEl.innerHTML = [0, 1].map(function (i) {
+        var x = platsText(plats[i]);
+        return '<button type="button" class="fpk-alt-knapp' + (i === aktiv ? ' fpk-alt-aktiv' : '') + (x ? ' fpk-alt-klar' : '') + '" data-plats="' + i + '">' +
+          '<strong>' + (i === 0 ? '1:a önskat datum' : '2:a önskat datum') + '</strong>' +
+          '<span>' + (x ? x.kort : (i === 0 ? 'Välj dag och tid nedan' : 'Valfritt – ett till förslag')) + '</span></button>';
+      }).join('');
+    }
     function rensa(t) { return String(t || '').replace(/[<>]/g, '').trim(); }
     function medOnskemal(t) { var o = onskemal ? rensa(onskemal.value) : ''; return t && o ? t + ' · Önskemål: ' + o : t; }
     function sparaSnabb() {
@@ -120,6 +153,7 @@
       var n = NAR.filter(function (x) { return x.id === valdNar; })[0];
       var d = DEL.filter(function (x) { return x.id === valdDel; })[0];
       datumFalt.value = '';
+      if (datum2Falt) datum2Falt.value = '';
       tidFalt.value = n && d ? medOnskemal(n.titel + ' – ' + d.titel) : '';
       if (tidFalt.value && felEl) felEl.hidden = true;
       datumFalt.dispatchEvent(new Event('change', { bubbles: true }));
@@ -142,24 +176,41 @@
       var antal = new Date(ar, man + 1, 0).getDate();
       for (var dag = 1; dag <= antal; dag++) {
         var d = new Date(ar, man, dag), info = dagInfo(d), id = iso(d);
-        var klass = 'fpk-dag' + (info.tider.length ? '' : ' fpk-av') + (id === valdDag ? ' fpk-vald' : '');
+        var annan = altEl && plats[1 - aktiv].dag === id;
+        var klass = 'fpk-dag' + (info.tider.length ? '' : ' fpk-av') + (id === valdDag ? ' fpk-vald' : '') + (annan && id !== valdDag ? ' fpk-vald2' : '');
         html += '<button type="button" class="' + klass + '" data-dag="' + id + '"' + (info.tider.length ? '' : ' disabled') + '>' +
           dag + (info.etikett ? '<small>' + info.etikett + '</small>' : '') + '</button>';
       }
       rot.innerHTML = html + '</div>';
+      ritaAlt();
       ritaTider();
     }
 
     function ritaTider() {
       if (!valdDag) { tiderEl.innerHTML = ''; return; }
       var d = franIso(valdDag);
-      tiderEl.innerHTML = '<p class="fpk-tider-titel">Önskad tid ' + VECKODAGAR[d.getDay()] + ' ' + d.getDate() + ' ' + MANADER[d.getMonth()] + '</p>' +
+      tiderEl.innerHTML = '<p class="fpk-tider-titel">' + (altEl ? (aktiv ? '2:a önskade tid ' : '1:a önskade tid ') : 'Önskad tid ') + VECKODAGAR[d.getDay()] + ' ' + d.getDate() + ' ' + MANADER[d.getMonth()] + '</p>' +
         dagInfo(d).tider.map(function (t) {
           return '<button type="button" class="fpk-tid' + (t.id === valdTid ? ' fpk-vald' : '') + '" data-tid="' + t.id + '"><strong>' + t.titel + '</strong><span>' + t.text + '</span></button>';
         }).join('');
     }
 
     function spara() {
+      if (altEl) {
+        var t0 = platsText({ dag: valdDag, tid: valdTid });
+        if (!t0) valdTid = null;
+        plats[aktiv] = { dag: valdDag, tid: valdTid };
+        var klara = plats.filter(function (x) { return platsText(x); });
+        datumFalt.value = klara[0] ? klara[0].dag : '';
+        datum2Falt.value = klara[1] ? klara[1].dag : '';
+        tidFalt.value = klara.length === 2
+          ? medOnskemal('1) ' + platsText(klara[0]).lang + ' · 2) ' + platsText(klara[1]).lang)
+          : klara[0] ? medOnskemal(platsText(klara[0]).lang) : '';
+        if (klara.length && felEl) felEl.hidden = true;
+        datumFalt.dispatchEvent(new Event('change', { bubbles: true }));
+        ritaAlt();
+        return;
+      }
       var d = valdDag && franIso(valdDag);
       var t = (d ? dagInfo(d).tider : []).filter(function (x) { return x.id === valdTid; })[0];
       if (!t) valdTid = null;
@@ -187,7 +238,8 @@
           valdNar = n.getAttribute('data-nar'); markera('nar', 'data-nar', valdNar);
           var datum = valdNar === 'datum';
           rot.hidden = !datum; tiderEl.hidden = !datum; delEl.hidden = datum;
-          if (datum) { valdDag = null; valdTid = null; rita(); }
+          if (altEl) altEl.hidden = !datum;
+          if (datum) { valdDag = null; valdTid = null; plats = [{ dag: null, tid: null }, { dag: null, tid: null }]; aktiv = 0; rita(); }
           sparaSnabb();
         }
         if (d) { valdDel = d.getAttribute('data-del'); markera('del', 'data-del', valdDel); sparaSnabb(); }
@@ -203,7 +255,7 @@
         return false;
       }
       if (datumFalt.value && tidFalt.value) return true;
-      if (felEl) felEl.hidden = false;
+      if (felEl) { if (altEl) felEl.textContent = 'Välj dag och tid för ditt 1:a önskade datum.'; felEl.hidden = false; }
       rot.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return false;
     };
