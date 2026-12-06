@@ -1607,6 +1607,7 @@
 .fh{position:relative;isolation:isolate;display:flex;flex-direction:column;overflow:hidden;background:#080706;padding:128px 0 28px;margin-top:-80px;min-height:100svh} /* hela skärmen, bilden går upp bakom menyn */
 .fh-bild{position:absolute;inset:0;z-index:-2}
 @media (max-width:767px){.fh-bild{bottom:auto;height:100%}.fh-bild img{object-position:58% 0%!important}} /* mobil: hela höjden, utsnittet åt höger så skrapan och blötläggaren syns (Tommy 2026-11-26) */
+.fh-video{display:none}
 .fh-bild img{display:block;width:100%;height:100%;object-fit:cover;object-position:14% 30%;filter:brightness(1.35) contrast(1.05) saturate(1.02)} /* AMO-bilden är mörkare än bgbyggers, därför ljusare här */
 .fh-lager{position:absolute;z-index:-1;pointer-events:none}
 .fh-lager-topp{left:0;right:0;top:0;height:96px;background:linear-gradient(rgba(8,7,6,.8) 0%,rgba(8,7,6,.25) 50%,rgba(8,7,6,0) 100%)}
@@ -1628,6 +1629,7 @@ html body .fh p{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.7)}
   .fh{min-height:0;padding-top:0}
   html body .fh-bild{position:relative;inset:auto;height:62svh;min-height:400px;z-index:0}
   html body .fh-bild img{height:100%;object-position:42% 30%!important;filter:brightness(1.25) contrast(1.05) saturate(1.05)}
+  .fh-video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
   .fh-bild::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to top,#080706 0%,rgba(8,7,6,.7) 45%,rgba(8,7,6,0) 100%)}
   .fh-lager-sida,.fh-lager-botten{display:none}
   .fh-text{margin-top:-64px;z-index:1}
@@ -1730,7 +1732,8 @@ html body #se-mig-jobba .case-kort p{font-size:14px;color:rgba(0,0,0,.55)!import
 <div class="nav-overlay" id="navOverlay"></div>
 <!-- TOPPEN: som bgbygger.se, med Tommys bild (2026-11-26) -->
 <section class="fh" id="topp">
-  <div class="fh-bild"><picture><source media="(min-width: 768px)" srcset="images/hero-villa-sjo.webp" /><img src="images/tommy-putsar-fonster.jpg" alt="Tommy Forsberg putsar skyltfönstret hos AMO Hair salon i Jönköping" width="1024" height="915" fetchpriority="high" /></picture></div>
+  <div class="fh-bild"><picture><source media="(min-width: 768px)" srcset="images/hero-villa-sjo.webp" /><img src="images/tommy-putsar-fonster.jpg" alt="Tommy Forsberg putsar skyltfönstret hos AMO Hair salon i Jönköping" width="1024" height="915" fetchpriority="high" /></picture><video class="fh-video" muted loop playsinline preload="none" poster="images/hero-mobil-kvallsputs.jpg?v=2" aria-hidden="true"></video></div>
+<script>/* mobil: kvällsputs-loopen i toppen, datorn behåller husbilden (Tommy 2026-12-06) */(function(){var v=document.querySelector(".fh-video");if(!v||!matchMedia("(max-width:767px)").matches)return;v.src="images/hero-mobil-kvallsputs.mp4?v=2";v.preload="auto";var p=v.play();if(p&&p.catch)p.catch(function(){})})();</script>
   <div class="fh-lager fh-lager-topp"></div>
   <div class="fh-lager fh-lager-sida"></div>
   <div class="fh-lager fh-lager-glod"></div>
