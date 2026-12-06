@@ -186,3 +186,7 @@ html body .fc-knapp:hover { background: #b00d1a; }
 /* Få prisförslag i menyn: grön som Boka nu (Tommy 2026-12-05) */
 html body nav .nav-cta, html body .nav-cta { background: #4A6A5C !important; border-color: #4A6A5C !important; color: #fff !important; box-shadow: none !important; }
 html body nav .nav-cta:hover, html body .nav-cta:hover { background: #3C584C !important; border-color: #3C584C !important; }
+
+/* Texten under toppbilden: tydlig, nästan svart i stället för grå (Tommy 2026-12-06) */
+html body .fh .fh-text p { color: #2B2522 !important; font-weight: 500 !important; }
+html body .fh .fh-text p strong { color: #161210 !important; font-weight: 700 !important; }

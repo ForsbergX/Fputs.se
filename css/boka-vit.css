@@ -32,3 +32,33 @@ html, body { background: #fff !important; }
 .nf-bock { background: #f2f2f2 !important; }
 .nf-del-rubrik { color: #111 !important; }
 .nf a:not([class]) { color: #111; text-decoration-color: rgba(0, 0, 0, .35); }
+
+/* Samma tema som startsidan: grönt i stället för rött, ljus beige botten (Tommy 2026-12-06) */
+:root { --r: #4A6A5C; --r2: #3C584C; --ring: rgba(74, 106, 92, .16); --rl: #F4F7F5; }
+html, body, .nf { background: #F5F3EE !important; }
+.nf-topp { background: rgba(245, 243, 238, .95) !important; border-bottom-color: #E8E1D8 !important; }
+.nf-botten { background: #fff !important; border-top: 1px solid #E8E1D8; }
+.nf-progress { background: #E8E1D8 !important; }
+.nf-progress b { background: #4A6A5C !important; }
+.nf-ikon, .nf-kortbild, .nf-raknare, .nf-chip, .nf-rutval, .nf-bock { background: #F1EEE8 !important; }
+.nf-ikon:hover, .nf .fpk-dag:not(.fpk-av):hover { background: #ECE9E2 !important; }
+.nf-bild, .nf-val, .nf-typ, .nf .fpk-kal, .nf .fpk-tid, .nf-oversikt { border-color: #E8E1D8 !important; }
+.nf-val.vald, .nf-typ.aktiv { box-shadow: inset 0 0 0 2px #4A6A5C, 0 10px 30px -18px rgba(0, 0, 0, .25) !important; border-color: #4A6A5C !important; }
+.nf .fpk-tid.fpk-vald { box-shadow: inset 0 0 0 2px #4A6A5C !important; border-color: #4A6A5C !important; }
+.nf-falt input:focus, .nf-falt textarea:focus { box-shadow: inset 0 0 0 2px #4A6A5C, 0 0 0 4px rgba(74, 106, 92, .16) !important; }
+.nf .fpk-dag.fpk-vald { background: #4A6A5C !important; border-color: #4A6A5C !important; color: #fff !important; }
+html body .nf .fpk .fpk-val .fpk-tid.fpk-vald { border-color: #4A6A5C !important; background: #4A6A5C !important; }
+.nf-bock { background: #4A6A5C !important; }
+.nf-fel { color: #8A0D16 !important; background: #FDECEC !important; border-color: #F3C2C6 !important; }
+.nf-bock svg { stroke: #fff !important; }
+:root { --valt: #4A6A5C; }
+.nf-raknare button[data-steg="1"]:hover, .nf-bsort .nf-raknare button[data-bsteg="1"]:hover { background: #3C584C !important; }
+
+/* Tydligare text: mörkare och kraftigare, lite större småtext (Tommy 2026-12-06) */
+.nf-under { color: #2B2522 !important; font-weight: 500 !important; }
+.nf-liten { color: #3A3330 !important; font-weight: 500 !important; font-size: 14px !important; }
+.nf-steg { color: #4A6A5C !important; }
+.nf-typ small, .nf-typ-namn small, .nf-val small, .nf-bild small { color: #3A3330 !important; font-weight: 500 !important; font-size: 14px !important; }
+.nf-pris small { color: #3A3330 !important; font-size: 13.5px !important; }
+.nf-chips-rubrik { font-size: 14.5px !important; font-weight: 700 !important; }
+.nf-falt em, .nf-lgh-rubrik em { color: #3A3330 !important; }

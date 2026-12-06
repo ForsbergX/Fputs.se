@@ -1,3 +1,11 @@
+# Gamla bokningen/offertformuläret -> nya bokningen (Tommy 2026-12-06)
+/offert.html                /boka                         301!
+/offert                     /boka                         301!
+/boka-gammal.html           /boka                         301!
+/boka-gammal                /boka                         301!
+/boka-ny.html               /boka                         301!
+/boka-ny                    /boka                         301!
+
 # Gamla sidor -> rätt sida (301 = permanent, Google flyttar över värdet)
 /prova-pa.html              /boka                         301!
 /prova-pa                   /boka                         301!

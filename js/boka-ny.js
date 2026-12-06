@@ -365,7 +365,17 @@
     document.getElementById('nfBotten').hidden = id === 'typ' || id === 'tack';
     document.getElementById('nfTillbaka').style.visibility = id === 'tack' ? 'hidden' : 'visible';
     var knapp = document.getElementById('nfNasta');
-    knapp.textContent = id === 'oversikt' ? 'Boka' : id === 'extra' ? 'Fortsätt' : 'Fortsätt';
+    // Villa är en offertförfrågan, inte en bokning – lägenhet har fast pris och bokas (Tommy 2026-12-06)
+    var offert = typ === 'villa';
+    knapp.textContent = id === 'oversikt' ? (offert ? 'Skicka förfrågan' : 'Boka') : 'Fortsätt';
+    document.querySelector('[data-skarm="oversikt"] .nf-steg').textContent = offert ? 'Klart att skicka' : 'Klart att boka';
+    document.querySelector('[data-skarm="oversikt"] .nf-liten').textContent = offert
+      ? 'Priset är uppskattat. Jag hör av mig med ett fast pris och bestämmer tiden med dig. Inställelseavgiften är ej RUT-berättigad.'
+      : 'Tiden du valt är en önskad tid. Jag hör av mig via SMS med den slutliga tiden. Inställelseavgiften är ej RUT-berättigad.';
+    document.querySelector('[data-skarm="tack"] h1').textContent = offert ? 'Tack för din förfrågan!' : 'Tack för din bokning!';
+    document.querySelector('[data-skarm="tack"] .nf-under').textContent = offert
+      ? 'Jag hör av mig med ett fast pris och bestämmer tiden med dig, oftast samma dag.'
+      : 'Jag har fått din önskade tid och hör av mig via SMS med den slutliga tiden, oftast samma dag.';
     if (id === 'oversikt') ritaOversikt();
     visaDetaljer(false);
     uppdatera();
@@ -456,8 +466,8 @@
       uppskattat_pris: kr(p.putsning * 2) + ' − ' + kr(p.putsning) + ' RUT + 30 kr inställelseavgift = ' + kr(p.total),
       pris_fore_rut: kr(p.putsning * 2) + ' före RUT'
     } : {
-      kalla: 'Bokning (nya bokningssidan)',
-      bostadstyp: 'Fönsterputs – en gång',
+      kalla: 'Offertförfrågan villa (bokningssidan)',
+      bostadstyp: 'Fönsterputs – offert',
       kalkyl: beskrivning(p),
       antal_fonster: p.antal ? String(p.antal) : '',
       antal_balkongrutor: p.balkong ? String(p.balkong) : '',
@@ -483,7 +493,7 @@
       if (!r.ok) throw new Error('send-email');
       ga('tack');
       if (typeof gtag === 'function') {
-        gtag('event', 'generate_lead', { 'event_category': 'contact', 'event_label': 'Bokning engang' });
+        gtag('event', 'generate_lead', { 'event_category': 'contact', 'event_label': p.lgh ? 'Bokning engang' : 'Offert villa' });
         gtag('event', 'conversion', { 'send_to': 'AW-18225187055/j67gCPv6hOscEO-RufJD' });
       }
     }).catch(function () { felEl.hidden = false; }).then(function () { knapp.disabled = false; });
@@ -491,6 +501,30 @@
 
   // Kalendern skriver i dolda fält – inget mer behövs här
   form.addEventListener('submit', function (e) { e.preventDefault(); });
+  // Från startsidans priskoll: fönstren följer med i länken, kunden fortsätter här (Tommy 2026-12-06)
+  (function () {
+    var q = new URLSearchParams(location.search), pk = q.get('pk');
+    if (!pk) return;
+    function n(k, max) { return Math.max(0, Math.min(max || 99, parseInt(q.get(k), 10) || 0)); }
+    if (pk === 'villa') {
+      typ = 'villa';
+      var s = q.get('s') === '2' ? 's2' : 's4';
+      [['l1', 'L1'], ['l2', 'L2'], ['bd', 'D']].forEach(function (x) { var a = n(x[0]); if (a) { val[x[1]][s] = a; val[x[1]].antal = a; val[x[1]].oppen = true; } });
+      var sp = n('sp');
+      if (sp) { val.S.r4 = sp; val.S.antal = sp; val.S.sidor = s === 's4' ? 4 : 2; val.S.oppen = true; }
+    } else if (pk === 'lgh') {
+      typ = 'lgh';
+      ['golv', 'tak'].forEach(function (k) {
+        lgh[k] = n(k, 80);
+        var rad = document.querySelector('[data-lghb="' + k + '"]');
+        rad.querySelector('output').textContent = lgh[k];
+        rad.querySelector('[data-steg="-1"]').disabled = !lgh[k];
+        rad.classList.toggle('aktiv', lgh[k] > 0);
+      });
+      var rum = q.get('rum');
+      if (/^[1-5]:a$/.test(rum || '')) document.querySelector('[data-apt="' + rum + '"]').click();
+    }
+  })();
   ritaTyper();
   visa(location.hash.slice(1) || 'typ');
 })();
