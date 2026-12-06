@@ -155,8 +155,8 @@ html body .fh h1.fh-osynlig, html body .fh h1.fh-osynlig .fh-rad { visibility: h
    knapp 15px 18px, 4 px rundning, 16 px/600, ingen pil; nästa text 80 px under bilden. */
 @media (max-width: 767px) {
   html body nav:not(.breadcrumb-nav) { min-height: 95px !important; }
-  html body .fh { grid-template-rows: 50px auto auto 1fr auto auto !important; }
-  html body .fh-bild { grid-area: 1 / 1 / 5 / 2 !important; height: 386px !important; min-height: 0 !important; }
+  html body .fh { grid-template-rows: 2fr auto auto 1fr auto auto !important; }
+  html body .fh-bild { grid-area: 1 / 1 / 5 / 2 !important; height: calc(100svh - 95px) !important; min-height: 0 !important; } /* videon fyller hela första skärmen, bara Få offert nu syns (Tommy 2026-12-06) */
   html body .fh h1 { grid-area: 2 / 1 !important; font-size: 40px !important; line-height: 48px !important; padding: 0 15px !important; }
   .fh-text .fh-knapp { grid-area: 3 / 1 !important; margin-top: 46px !important; height: auto !important; padding: 15px 18px !important; border-radius: 4px !important; font-family: Arial, sans-serif !important; font-size: 16px !important; font-weight: 600 !important; letter-spacing: normal !important; line-height: 16px !important; gap: 0 !important; box-shadow: none !important; }
   .fh-text .fh-knapp svg { display: none !important; }
