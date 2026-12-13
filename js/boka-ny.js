@@ -183,7 +183,7 @@
     };
     if (!v.oppen && !n) return '<div class="nf-typ nf-uterum-stangd" data-typ="' + t.id + '">' + topp('1', stangdText, true) + '</div>';
     var extra = '';
-    if (t.sprojs) extra = '<p class="nf-notis">Spröjsade fönster räknar jag gärna på innan du får ett fast pris.</p>' +
+    if (t.sprojs) extra = '<p class="nf-notis">Spröjsade fönster räknar vi gärna på innan du får ett fast pris.</p>' +
       '<p class="nf-chips-rubrik">Hur många sidor ska putsas?</p><div class="nf-chips">' + chip('sidor', '2', '2 sidor (enkelsidiga)', v.sidor === 2) + chip('sidor', '4', '4 sidor (dubbelsidiga)', v.sidor === 4) + '</div>' +
       '<p class="nf-chips-rubrik">Hur många rutor per båge?</p>';
     if (t.storlekar) extra = '<p class="nf-chips-rubrik">Ungefär hur stora är glasen?</p>';
@@ -202,7 +202,7 @@
       if (VAR[t.id]) return ritaVarianter(t, v);
       if (v.antal) {
         {
-          if (t.sprojs) html += '<p class="nf-notis">Spröjsade fönster räknar jag gärna på innan du får ett fast pris.</p>';
+          if (t.sprojs) html += '<p class="nf-notis">Spröjsade fönster räknar vi gärna på innan du får ett fast pris.</p>';
           if (t.storlekar) html += '<img class="nf-stor-bild" src="images/' + FOTO[t.id] + '" alt="" width="600" height="370" />' +
             '<p class="nf-chips-rubrik">Ungefär hur stora är glasen?</p><div class="nf-chips">' +
             Object.keys(PANORAMA).map(function (k) { return chip('storlek', k, PANORAMA[k].text, v.storlek === k); }).join('') + '</div>';
@@ -309,7 +309,7 @@
     var p = prisNu();
     document.getElementById('nfBotten').classList.toggle('har-pris', !p.sol && p.total > 0);
     visaDetaljer(detaljOppen);
-    prisEl.textContent = p.sol ? 'Fast pris innan jag kommer' : p.total ? kr(p.total) : 'Välj för att se pris';
+    prisEl.textContent = p.sol ? 'Fast pris innan vi kommer' : p.total ? kr(p.total) : 'Välj för att se pris';
     prisEl.classList.toggle('tom', !p.total);
     return p;
   }
@@ -323,21 +323,22 @@
 
   // ---- Översikten ----
   function rad(a, b, klass) { return '<div class="nf-o-rad' + (klass ? ' ' + klass : '') + '"><span>' + a + '</span><b>' + b + '</b></div>'; }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ritaOversikt() {
     var p = prisNu();
     var tid = f('onskad_tid').value;
     if (p.sol) {
-      document.getElementById('nfOversikt').innerHTML = rad('Tjänst', 'Solcellstvätt') + rad('Om jobbet', f('meddelande').value.trim()) +
-        rad('Önskad tid', tid ? tid.charAt(0).toUpperCase() + tid.slice(1) : '–') +
+      document.getElementById('nfOversikt').innerHTML = rad('Tjänst', 'Solcellstvätt') + rad('Om jobbet', esc(f('meddelande').value.trim())) +
+        rad('Önskade tider', esc(tid.trim()) || '–') +
         rad('Adress', f('gata').value.trim() + ', ' + f('postnummer').value.trim() + ' ' + f('ort').value.trim()) +
-        rad('Pris', 'Fast pris innan jag kommer', 'nf-o-total');
+        rad('Pris', 'Fast pris innan vi kommer', 'nf-o-total');
       return;
     }
     var html = rad('Fönsterputs (utan RUT-avdrag)', kr(p.putsning * 2));
     if (p.karm) html += rad('Karmtvätt (utan RUT-avdrag)', kr(p.karm * 2));
     html += rad('RUT-avdrag 50 %', '−' + kr(p.putsning + p.karm));
     html += rad('Inställelseavgift (ej RUT)', kr(p.avgift));
-    html += rad('Önskad tid', tid ? tid.charAt(0).toUpperCase() + tid.slice(1) : '–');
+    html += rad('Önskade tider', esc(tid.trim()) || '–');
     html += rad('Adress', f('gata').value.trim() + ', ' + f('postnummer').value.trim() + ' ' + f('ort').value.trim());
     html += rad('Totalt efter RUT', kr(p.total), 'nf-o-total');
     document.getElementById('nfOversikt').innerHTML = html;
@@ -351,7 +352,7 @@
     if (id === 'lagenhet') typ = 'lgh'; else if (id === 'fonster') typ = 'villa';
     var exH = document.querySelector('[data-skarm="extra"] h1'), exP = document.querySelector('[data-skarm="extra"] .nf-under');
     exH.textContent = typ === 'sol' ? 'Berätta om panelerna' : 'Något mer?';
-    exP.textContent = typ === 'sol' ? 'Ungefär hur många paneler, och var sitter de? Du får ett fast pris innan jag kommer.' : 'Valfritt. Tryck Fortsätt om inget behövs.';
+    exP.textContent = typ === 'sol' ? 'Ungefär hur många paneler, och var sitter de? Du får ett fast pris innan vi kommer.' : 'Valfritt. Tryck Fortsätt om inget behövs.';
     var SKARMAR = lista();
     if (SKARMAR.indexOf(id) < 0) id = 'typ';
     nu = id;
@@ -370,12 +371,12 @@
     knapp.textContent = id === 'oversikt' ? (offert ? 'Skicka förfrågan' : 'Boka') : 'Fortsätt';
     document.querySelector('[data-skarm="oversikt"] .nf-steg').textContent = offert ? 'Klart att skicka' : 'Klart att boka';
     document.querySelector('[data-skarm="oversikt"] .nf-liten').textContent = offert
-      ? 'Priset är uppskattat. Jag hör av mig med ett fast pris och bestämmer tiden med dig. Inställelseavgiften är ej RUT-berättigad.'
-      : 'Tiden du valt är en önskad tid. Jag hör av mig via SMS med den slutliga tiden. Inställelseavgiften är ej RUT-berättigad.';
+      ? 'Priset är uppskattat. Vi hör av oss med ett fast pris och bestämmer tiden med dig. Inställelseavgiften är ej RUT-berättigad.'
+      : 'Vi hör av oss via SMS och bekräftar en tid som passar dig. Inställelseavgiften är ej RUT-berättigad.';
     document.querySelector('[data-skarm="tack"] h1').textContent = offert ? 'Tack för din förfrågan!' : 'Tack för din bokning!';
     document.querySelector('[data-skarm="tack"] .nf-under').textContent = offert
-      ? 'Jag hör av mig med ett fast pris och bestämmer tiden med dig, oftast samma dag.'
-      : 'Jag har fått din önskade tid och hör av mig via SMS med den slutliga tiden, oftast samma dag.';
+      ? 'Vi hör av oss med ett fast pris och bestämmer tiden med dig, oftast samma dag.'
+      : 'Vi har fått dina önskade tider och hör av oss via SMS för att bekräfta en tid, oftast samma dag.';
     if (id === 'oversikt') ritaOversikt();
     visaDetaljer(false);
     uppdatera();
@@ -416,7 +417,7 @@
     var o = window.fpOmrade(f('postnummer').value);
     fel.innerHTML = saknas ? 'Fyll i namn, telefon och adress.'
       : !o.giltigt ? 'Skriv ditt postnummer med fem siffror, t.ex. 561 31.'
-      : 'Jag kommer tyvärr inte ut till ditt område än. Ring mig gärna på <a href="tel:+46793463964">079-346 39 64</a>.';
+      : 'Vi kommer tyvärr inte ut till ditt område än. Ring oss gärna på <a href="tel:+46793463964">079-346 39 64</a>.';
     fel.hidden = !saknas && o.ok;
     return fel.hidden;
   }
@@ -439,7 +440,9 @@
       document.getElementById('nfFelExtra').hidden = !tom;
       if (!tom) ga('tid');
     } else if (nu === 'tid') {
-      if (!window.fpKalenderKlar || window.fpKalenderKlar(form)) ga('uppgifter');
+      var tidTom = !f('onskad_tid').value.trim();
+      document.getElementById('nfFelTid').hidden = !tidTom;
+      if (!tidTom) ga('uppgifter');
     } else if (nu === 'uppgifter') {
       if (kollaUppgifter()) ga('oversikt');
     } else if (nu === 'oversikt') {

@@ -68,8 +68,8 @@ html body .fh .fh-kunder-etikett p { grid-area: auto; margin: 0; padding: 0; wid
 }
 /* Mobil som Städax: loggan i mitten, hamburgaren till höger */
 @media (max-width: 768px) {
-  html body nav:not(.breadcrumb-nav) { display: grid !important; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 94px; padding: 12px 16px !important; }
-  html body nav:not(.breadcrumb-nav) .nav-logo { grid-column: 2; grid-row: 1; justify-self: center; padding: 0 !important; }
+  html body nav:not(.breadcrumb-nav) { display: grid !important; grid-template-columns: auto 1fr auto; align-items: center; min-height: 94px; padding: 12px 16px !important; }
+  html body nav:not(.breadcrumb-nav) .nav-logo { grid-column: 1; grid-row: 1; justify-self: start; padding: 0 !important; }
   html body nav:not(.breadcrumb-nav) .nav-logo img { height: 38px !important; width: auto; }
   html body nav:not(.breadcrumb-nav) .nav-tel { display: none !important; } /* startsidan ren: ingen telefonikon i menyraden (Tommy 2026-12-05) */
   html body nav:not(.breadcrumb-nav) .nav-toggle { grid-column: 3; grid-row: 1; justify-self: end; margin: 0 !important; }
@@ -184,8 +184,8 @@ html body .fc-knapp:hover { background: #b00d1a; }
 }
 
 /* Få prisförslag i menyn: grön som Boka nu (Tommy 2026-12-05) */
-html body nav .nav-cta, html body .nav-cta { background: #4A6A5C !important; border-color: #4A6A5C !important; color: #fff !important; box-shadow: none !important; }
-html body nav .nav-cta:hover, html body .nav-cta:hover { background: #3C584C !important; border-color: #3C584C !important; }
+html body nav .nav-cta, html body .nav-cta { background: #D1101F !important; border-color: #D1101F !important; color: #fff !important; box-shadow: none !important; }
+html body nav .nav-cta:hover, html body .nav-cta:hover { background: #A80D19 !important; border-color: #A80D19 !important; }
 
 /* Texten under toppbilden: tydlig, nästan svart i stället för grå (Tommy 2026-12-06) */
 html body .fh .fh-text p { color: #2B2522 !important; font-weight: 500 !important; }

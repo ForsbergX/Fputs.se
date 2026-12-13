@@ -14,22 +14,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Boka fönsterputs – Forsbergs Fönsterputs</title>
-  <meta name="description" content="Boka fönsterputs i Jönköping med omnejd. Räkna ut ditt fasta pris och välj dag och tid." />
+  <meta name="description" content="Boka fönsterputs i Jönköping med omnejd. Räkna ut ditt fasta pris och skriv när det passar dig." />
   <link rel="canonical" href="https://fputs.se/boka" />
   <link rel="icon" href="favicon.ico?v=8" sizes="any" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/kalender.css?v=5" />
   <link rel="stylesheet" href="css/boka-ny.css?v=25" />
-  <link rel="stylesheet" href="css/boka-vit.css?v=6" />
+  <link rel="stylesheet" href="css/boka-vit.css?v=7" />
 </head>
 <body>
 <!-- Ny bokning byggd från noll (Tommy 2026-11-18): en sak per skärm, stora val, knappen längst ner. -->
 <form id="nf" class="nf" novalidate>
   <input type="hidden" name="onskat_datum_1" value="" />
   <input type="hidden" name="onskat_datum_2" value="" />
-  <input type="hidden" name="onskad_tid" value="" />
 
   <header class="nf-topp">
     <button type="button" class="nf-ikon" id="nfTillbaka" aria-label="Tillbaka"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
@@ -104,26 +102,23 @@
       <p class="nf-under">Valfritt. Tryck Fortsätt om inget behövs.</p>
       
       <p class="nf-fel" id="nfFelExtra" hidden>Skriv några ord om jobbet.</p>
-      <label class="nf-falt"><span>Meddelande till mig</span><textarea name="meddelande" rows="3" placeholder="Här kan du ge mig mer konkret information, t.ex. portkod eller dylikt"></textarea></label>
+      <label class="nf-falt"><span>Meddelande till oss</span><textarea name="meddelande" rows="3" placeholder="Här kan du ge oss mer konkret information, t.ex. portkod eller dylikt"></textarea></label>
     </section>
 
     <!-- 5 -->
     <section class="nf-skarm" data-skarm="tid" hidden>
       <p class="nf-steg">Steg 5 av 6</p>
       <h1>När passar det?</h1>
-      <p class="nf-under">Det är en önskad tid – jag hör av mig via SMS och bestämmer den slutliga tiden.</p>
-      <div class="fpk" data-fp-kalender="snabb">
-        <div class="fpk-kal"></div>
-        <div class="fpk-tider"></div>
-        <p class="fpk-fel" hidden>Välj dag och tid.</p>
-      </div>
+      <p class="nf-under">Skriv några dagar och tider som passar dig, så hör vi av oss via SMS och bekräftar en tid.</p>
+      <label class="nf-falt"><span>Önskade tider</span><textarea name="onskad_tid" rows="4" placeholder="T.ex. måndag eller onsdag efter kl. 16, eller lördag förmiddag"></textarea></label>
+      <p class="nf-fel" id="nfFelTid" hidden>Skriv minst en dag eller tid som passar dig.</p>
     </section>
 
     <!-- 6 -->
     <section class="nf-skarm" data-skarm="uppgifter" hidden>
       <p class="nf-steg">Steg 6 av 6</p>
-      <h1>Vart ska jag komma?</h1>
-      <p class="nf-under">Så jag kan nå dig med den slutliga tiden.</p>
+      <h1>Vart ska vi komma?</h1>
+      <p class="nf-under">Så vi kan nå dig och bekräfta tiden.</p>
       <label class="nf-falt"><span>Namn</span><input type="text" name="namn" autocomplete="name" required /></label>
       <label class="nf-falt"><span>Telefon</span><input type="tel" name="telefon" autocomplete="tel" required /></label>
       <label class="nf-falt"><span>Gatuadress</span><input type="text" name="gata" autocomplete="street-address" required /></label>
@@ -140,7 +135,7 @@
       <p class="nf-steg">Klart att boka</p>
       <h1>Stämmer allt?</h1>
       <div class="nf-oversikt" id="nfOversikt"></div>
-      <p class="nf-liten">Tiden du valt är en önskad tid. Jag hör av mig via SMS med den slutliga tiden. Inställelseavgiften är ej RUT-berättigad.</p>
+      <p class="nf-liten">Vi hör av oss via SMS och bekräftar en tid som passar dig. Inställelseavgiften är ej RUT-berättigad.</p>
       <p class="nf-fel" id="nfFelSkicka" hidden>Något gick fel. Prova igen eller ring <a href="tel:+46793463964">079-346 39 64</a>.</p>
     </section>
 
@@ -148,7 +143,7 @@
     <section class="nf-skarm nf-tack" data-skarm="tack" hidden>
       <div class="nf-bock"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h1>Tack för din bokning!</h1>
-      <p class="nf-under">Jag har fått din önskade tid och hör av mig via SMS med den slutliga tiden, oftast samma dag.</p>
+      <p class="nf-under">Vi har fått dina önskade tider och hör av oss via SMS för att bekräfta en tid, oftast samma dag.</p>
       <a class="nf-knapp" href="/">Till startsidan</a>
     </section>
   </main>
@@ -161,7 +156,7 @@
 </form>
 
 <script src="js/postnummer.js"></script>
-<script src="js/kalender.js?v=4"></script>
-<script src="js/boka-ny.js?v=31"></script>
+
+<script src="js/boka-ny.js?v=33"></script>
 </body>
 </html>
