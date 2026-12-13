@@ -2,7 +2,20 @@
 <html lang="sv">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18225187055"></script>
+  <!-- gtag laddas när sidan har visats klart, eller direkt vid första tryck/scroll (prestanda 2026-12-13). Händelser före dess köas i dataLayer och skickas när skriptet laddat. -->
+  <script>
+    (function () {
+      var laddad = false;
+      function ladda() {
+        if (laddad) return; laddad = true;
+        var s = document.createElement('script'); s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18225187055';
+        document.head.appendChild(s);
+      }
+      ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (e) { addEventListener(e, ladda, { once: true, passive: true }); });
+      addEventListener('load', function () { setTimeout(ladda, 3500); });
+    })();
+  </script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -13,7 +26,7 @@
   </script>
 
   <meta charset="UTF-8" />
-<link rel="preload" as="image" href="images/tommy-putsar-fonster.jpg" media="(max-width: 767px)" fetchpriority="high" />
+<link rel="preload" as="image" href="images/tommy-putsar-fonster-mobil.webp" media="(max-width: 767px)" fetchpriority="high" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Forsbergs Fönsterputs AB – Fönsterputs i Jönköping &amp; Huskvarna</title>
   <link rel="canonical" href="https://fputs.se/" />
@@ -1592,10 +1605,7 @@
     html body h1.osynlig-rubrik { position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important; }
   </style>
   <style>#nl-badge-frame{display:none !important;}</style>
-  <link rel="stylesheet" href="css/sidfot.css" />
-  <link rel="stylesheet" href="css/bubblor.css" />
-<link rel="stylesheet" href="css/glid.css" />
-<link rel="stylesheet" href="css/sand.css" />
+  <link rel="stylesheet" href="css/start-a.css?v=20261213" /><!-- sidfot+bubblor+glid+sand, byggs med startsida-verktyg/bygg-start-css.js -->
   <style>
 /* Stora, tydliga knappar på startsidan (Tommy 2026-10-23) */
 .hero-copy-btn { height: 58px !important; padding: 0 32px !important; border-radius: 12px !important; font-size: 18px !important; font-weight: 800 !important; }
@@ -1612,9 +1622,7 @@
   .nav-dropdown:hover .nav-dropdown-menu, .nav-dropdown-menu:hover, .nav-dropdown:focus-within .nav-dropdown-menu { visibility: visible; transition-delay: 0s; }
 }
   </style>
-<link rel="stylesheet" href="css/tema.css" />
-<link rel="stylesheet" href="css/ny-start.css?v=20261127" />
-<link rel="stylesheet" href="css/glas-tema.css?v=20261126a" />
+<link rel="stylesheet" href="css/start-b.css?v=20261213" /><!-- tema+ny-start+glas-tema, byggs med startsida-verktyg/bygg-start-css.js -->
 <link rel="stylesheet" href="css/recensioner.css?v=20261126" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="css/recensioner.css?v=20261126" /></noscript>
 <!-- chattbot avstängd 2026-12-05: <link rel="stylesheet" href="/css/chatt.css?v=29" /> -->
 <!-- chattbot avstängd 2026-12-05: <link rel="stylesheet" href="/css/chatt-app.css?v=1" /> -->
@@ -1750,7 +1758,7 @@ html body #se-mig-jobba .case-kort p{font-size:14px;color:rgba(0,0,0,.55)!import
 <!-- TOPPEN: som bgbygger.se, med Tommys bild (2026-11-26) -->
 <section class="fh" id="topp">
 <style>@media (max-width:767px){html body .fh-bild{height:auto!important;min-height:0!important;aspect-ratio:1024/915}} /* mobil-toppen: AMO-bilden (Tommy 2026-12-12) */</style>
-  <div class="fh-bild"><picture><source media="(min-width: 768px)" srcset="images/hero-villa-sjo.webp" /><img src="images/tommy-putsar-fonster.jpg" alt="Tommy Forsberg putsar skyltfönstret hos AMO Hair salon i Jönköping" width="1024" height="915" fetchpriority="high" /></picture></div>
+  <div class="fh-bild"><picture><source media="(min-width: 768px)" srcset="images/hero-villa-sjo.webp" /><img src="images/tommy-putsar-fonster-mobil.webp" alt="Tommy Forsberg putsar skyltfönstret hos AMO Hair salon i Jönköping" width="1024" height="915" fetchpriority="high" /></picture></div>
   <div class="fh-lager fh-lager-topp"></div>
   <div class="fh-lager fh-lager-sida"></div>
   <div class="fh-lager fh-lager-glod"></div>

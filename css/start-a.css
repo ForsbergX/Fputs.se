@@ -1,0 +1,286 @@
+/* BYGGD FIL – ändra inte här. Ändra källfilerna och kör startsida-verktyg/bygg-start-css.js */
+/* ===== sidfot.css ===== */
+/* Sidfoten från den nya versionen (css/tema.css), utan body.tema så den fungerar på de nuvarande sidorna. */
+footer.sidfot { --night: #0F1E2E; --red: #D1101F; --wrap: 1382px; --gutter: clamp(16px, 5vw, 77px);
+  background: var(--night); color: rgba(255,255,255,.62); padding: 72px var(--gutter) 32px; border-top: 4px solid var(--red); font-family: 'Montserrat', sans-serif; }
+footer.sidfot .footer-grid { max-width: var(--wrap); margin: 0 auto 28px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 44px; border-bottom: 1px solid rgba(255,255,255,.1); }
+footer.sidfot .footer-logo { display: inline-flex; }
+footer.sidfot .footer-logo img { height: 40px; width: auto; display: block; }
+footer.sidfot .footer-brand-text { font-size: 13.5px; line-height: 1.7; max-width: 320px; margin-top: 18px; color: rgba(255,255,255,.62); }
+footer.sidfot .footer-col-title { font-size: 15px; font-weight: 700; letter-spacing: 0; text-transform: none; color: #fff; margin-bottom: 18px; }
+footer.sidfot .footer-col ul { list-style: none; display: grid; gap: 11px; }
+footer.sidfot .footer-col a { color: rgba(255,255,255,.62); text-decoration: none; font-size: 14px; transition: color .2s; }
+footer.sidfot .footer-col a:hover { color: #fff; }
+footer.sidfot .footer-hours { display: block; color: rgba(255,255,255,.62); font-size: 14px; line-height: 1.6; }
+footer.sidfot .footer-socials { display: flex; gap: 10px; }
+footer.sidfot .footer-social-link { width: 40px; height: 40px; border-radius: 10px; border: 0; background: rgba(255,255,255,.06); display: flex; align-items: center; justify-content: center; }
+footer.sidfot .footer-social-link:hover { background: rgba(255,255,255,.14); }
+footer.sidfot .footer-areas-row { max-width: var(--wrap); margin: 0 auto 28px; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,.1); font-size: 12.5px; line-height: 2.1; }
+footer.sidfot .footer-areas-row a { color: rgba(255,255,255,.55); text-decoration: none; }
+footer.sidfot .footer-areas-row a:hover { color: #fff; text-decoration: underline; }
+footer.sidfot .footer-areas-label { font-weight: 700; color: #fff; margin-right: 4px; }
+footer.sidfot .footer-inner { max-width: var(--wrap); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+footer.sidfot .footer-copy { font-size: 12.5px; color: rgba(255,255,255,.62); }
+@media (max-width: 1024px) {
+  footer.sidfot .footer-grid { grid-template-columns: 1fr 1fr; }
+  footer.sidfot .footer-grid > .footer-col:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 768px) {
+  footer.sidfot { padding: 56px 16px calc(28px + 76px); }
+  footer.sidfot .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+/* Glasstil som resten av sidan: mörk grafit efter loggan (2026-10-31; blå i sidfot.blå-backup.css), ingen röd linje, textlogga */
+footer.sidfot {
+  background: linear-gradient(180deg, #13263A 0%, #0F1E2E 100%) !important; /* marinblå som sidan (2026-11-18) */
+  border-top: 1px solid rgba(255, 255, 255, 0.22) !important; color: rgba(255, 255, 255, 0.75);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+}
+footer.sidfot .footer-col a, footer.sidfot .footer-brand-text, footer.sidfot .footer-copy, footer.sidfot .footer-hours { color: rgba(255, 255, 255, 0.75); }
+footer.sidfot .footer-col a:hover, footer.sidfot .footer-areas-row a:hover { color: #A9D4F5; }
+footer.sidfot .footer-areas-row a { color: rgba(255, 255, 255, 0.68); }
+footer.sidfot .footer-grid, footer.sidfot .footer-areas-row { border-bottom-color: rgba(255, 255, 255, 0.14); }
+footer.sidfot .footer-social-link { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 12px; }
+footer.sidfot .footer-social-link:hover { background: rgba(255, 255, 255, 0.22); }
+footer.sidfot .footer-logo-text {
+  display: inline-flex; flex-direction: column; gap: 1px; padding: 8px 13px; border-radius: 10px; background: #111;
+  text-decoration: none; font-weight: 800; line-height: 1; white-space: nowrap;
+}
+footer.sidfot .footer-logo-text span:first-child { color: #ececec; font-size: 20px; letter-spacing: 0.04em; }
+footer.sidfot .footer-logo-text span:last-child { color: #d1101f; font-size: 15.5px; letter-spacing: 0.05em; }
+/* Cookie-rutan i nya stilen: frostat ljust glas, marinblå knappar, textlogga (2026-10-24) */
+html body .cookie-modal-overlay { background: rgba(8, 16, 27, 0.6) !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+html body .cookie-modal { background: rgba(255, 255, 255, 0.96) !important; border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 22px !important; box-shadow: 0 30px 70px -20px rgba(6, 12, 22, 0.7) !important; }
+html body .cookie-modal-logo { display: none !important; }
+html body .cookie-modal-header::before {
+  content: "FORSBERGS\A FÖNSTERPUTS"; white-space: pre; display: inline-block; padding: 8px 13px; border-radius: 10px; background: #111;
+  color: #ececec; font: 800 15px/1.05 'Montserrat', sans-serif; letter-spacing: 0.04em; text-align: left;
+}
+html body .cookie-modal-title { color: #14181b !important; }
+html body .cookie-modal-links a, html body .cookie-details-toggle { color: #0F1E2E !important; }
+html body :is(.cookie-btn-outline, .cookie-btn-solid) { border-radius: 999px !important; font-size: 14px !important; padding: 14px 18px !important; }
+html body .cookie-btn-solid { background: #d1101f !important; color: #fff !important; }
+html body .cookie-btn-solid:hover { background: #b00d1a !important; }
+html body .cookie-btn-outline { color: #0F1E2E !important; border-color: rgba(15, 30, 46, 0.35) !important; }
+html body .cookie-btn-outline:hover { border-color: #0F1E2E !important; color: #0F1E2E !important; }
+html body .cookie-switch input:checked ~ .cookie-switch-track { background: #d1101f !important; }
+/* Ny bildlogga (2026-11-02) */
+html body a.nav-logo-text, html body footer.sidfot a.footer-logo-text { flex-shrink: 0; padding: 0 !important; background: none !important; border-radius: 0; }
+html body a.nav-logo-text img { height: 38px; width: auto; display: block; margin-left: 6px; }
+html body footer.sidfot a.footer-logo-text img { height: 44px; width: auto; display: block; }
+@media (max-width: 768px) {
+  html body a.nav-logo-text img { height: 26px; margin-left: 2px; }
+}
+
+/* Mobil: stoppa iOS-zoom i formulär (fokus på fält + dubbeltryck på +/− och uppladdning) */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+button, a, label, input, select, textarea, output, [role="button"] { touch-action: manipulation; }
+@media (max-width: 900px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size: 16px !important; }
+}
+
+/* ===== bubblor.css ===== */
+/* Textbubblor: vita kort med stora rundade hörn och mjuk skugga (som SEM) */
+:root {
+  --bubbla-radius: 22px;
+  --bubbla-shadow: 0 10px 34px -10px rgba(16, 24, 40, 0.16), 0 2px 6px rgba(16, 24, 40, 0.04);
+  --bubbla-border: 1px solid rgba(16, 24, 40, 0.06);
+}
+
+html body .price-panel,
+html body .fordelar-card,
+html body .faq-item,
+html body .chooser-card,
+html body .karta-box,
+html body .fp-book,
+html body .kampanj,
+html body #intro > .container,
+html body .om-text {
+  background: #fff;
+  border: var(--bubbla-border);
+  border-radius: var(--bubbla-radius);
+  box-shadow: var(--bubbla-shadow);
+}
+
+html body .faq-item.open { border-color: rgba(209, 16, 31, 0.25); }
+html body .fordelar-card:hover { box-shadow: 0 16px 40px -12px rgba(16, 24, 40, 0.22); }
+
+/* Textblock som inte var kort förut får luft inuti */
+html body #intro > .container { padding: 36px 40px; }
+html body .om-text { padding: 32px 34px; }
+
+/* Kampanjrutan får vit priskolumn mot ljusgrå bakgrund */
+html body .kampanj { background: #fff; }
+
+@media (max-width: 720px) {
+  :root { --bubbla-radius: 20px; }
+  html body #intro > .container { padding: 26px 20px; }
+  html body .om-text { padding: 24px 20px; }
+}
+
+/* Om mig på startsidan: bara knappen, ingen bubbla */
+html body .om-text.om-text-knapp { background: none; border: 0; box-shadow: none; padding: 0; display: flex; justify-content: center; align-items: center; }
+
+/* Ortknappar på områdessidan: svart text */
+html body .ort-knappar .btn-outline { color: var(--ink); border-color: rgba(13, 15, 17, 0.25); }
+html body .ort-knappar .btn-outline:hover { color: var(--accent); border-color: var(--accent); }
+
+/* ===== glid.css ===== */
+/* Levande sida: glider in vid scroll åt båda håll (Tommy 2026-10-23/24) */
+.glid-pa .glid {
+  opacity: 0;
+  transform: translateY(22px) scale(.98);
+  transition: opacity .4s ease, transform .45s cubic-bezier(.2, .8, .2, 1);
+  transition-delay: var(--glid-delay, 0s);
+}
+.glid-pa .glid.glid-ovan { transform: translateY(-22px) scale(.98); }
+.glid-pa .glid.syns { opacity: 1; transform: none; }
+
+/* Heron glider upp direkt när sidan laddas */
+.glid-pa .hero-copy > *, .glid-pa .ns-hero-text > *, .glid-pa .hero-content > * { animation: glidUpp .45s cubic-bezier(.2, .7, .2, 1) both; }
+.glid-pa .hero-copy > :nth-child(2), .glid-pa .ns-hero-text > :nth-child(2), .glid-pa .hero-content > :nth-child(2) { animation-delay: .05s; }
+.glid-pa .hero-copy > :nth-child(3), .glid-pa .ns-hero-text > :nth-child(3), .glid-pa .hero-content > :nth-child(3) { animation-delay: .1s; }
+.glid-pa .ns-hero-text > :nth-child(4), .glid-pa .hero-content > :nth-child(4) { animation-delay: .15s; }
+.glid-pa .ns-hero-text > :nth-child(5) { animation-delay: .2s; }
+@keyframes glidUpp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+/* Rörelsen körs även med "minska rörelse" på – Tommy vill se den (hans Windows har animationer av). */
+
+/* ===== sand.css ===== */
+/* Startsidan i sand, svart och rött (Tommy valde G + layout K, 2026-10-23) */
+:root {
+  --sand: #f5efe6;
+  --sand-kort: #fffaf2;
+  --sand-kant: #e6dccd;
+  --sand-text: #1d1a16;
+  --sand-mjuk: #6d6358;
+}
+body,
+nav:not(.breadcrumb-nav),
+#hero,
+#om-mig,
+#karta { background: var(--sand) !important; }
+nav:not(.breadcrumb-nav) { border-bottom-color: var(--sand-kant); }
+body { color: var(--sand-text); }
+
+@media (min-width: 769px) {
+  #kampanj { background: var(--sand-kort) !important; border: 1px solid var(--sand-kant) !important; box-shadow: none !important; }
+}
+
+/* Textlogga utan FP (test 2026-10-23) */
+.nav-logo-text {
+  display: inline-flex; flex-direction: column; justify-content: center; gap: 1px;
+  padding: 9px 16px; border-radius: 10px; background: #111; text-decoration: none;
+  font-family: 'Montserrat', sans-serif; font-weight: 800; line-height: 1; white-space: nowrap;
+}
+.nav-logo-text span:first-child { color: #ececec; font-size: 20px; letter-spacing: 0.04em; }
+.nav-logo-text span:last-child { color: #d1101f; font-size: 15.5px; letter-spacing: 0.05em; }
+@media (max-width: 768px) {
+  .nav-logo-text { padding: 7px 13px; }
+  .nav-logo-text span:first-child { font-size: 16px; }
+  .nav-logo-text span:last-child { font-size: 12.5px; }
+}
+
+/* Formulärpanelen i utsida-läge: bara antal, bilder och kontakt */
+.fp-utsida-antal { display: none; }
+.fp-form.is-utsida .fp-utsida-antal { display: grid; gap: 8px; order: -3; }
+.fp-form.is-utsida .fp-bilder { order: -2; }
+.fp-form.is-utsida .fpk { order: -1; }
+.fp-form.is-utsida > label.fp-field:has(select),
+.fp-form.is-utsida > label.fp-field:has([name="email"]),
+.fp-form.is-utsida > label.fp-field:has([name="meddelande"]),
+.fp-form.is-utsida .fp-google,
+.fp-form.is-utsida .fp-checks { display: none !important; }
+.fp-utsida-rubrik { font-size: 16px; font-weight: 800; color: #18181b; }
+.fp-steg { display: grid; grid-template-columns: 56px 1fr 56px; gap: 8px; }
+.fp-steg button { height: 56px; border: 2px solid var(--sand-text); border-radius: 12px; background: #fff; color: var(--sand-text); font: 800 26px/1 'Montserrat', sans-serif; cursor: pointer; }
+.fp-steg button:active { transform: scale(.96); }
+.fp-steg input { height: 56px; width: 100%; border: 1.5px solid #d7dbe0; border-radius: 12px; text-align: center; font: 800 24px 'Montserrat', sans-serif; color: #18181b; -moz-appearance: textfield; }
+.fp-steg input::-webkit-outer-spin-button, .fp-steg input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.fp-form.is-utsida .fp-bilder-knapp { padding: 16px 14px; font-size: 16px; }
+
+/* Hero: Tommy putsar, långsam zoom/panorering som en video-loop (test 2026-10-23) */
+.hero-photo.hero-loop {
+  object-position: 86% 30%;   /* skrapan (uppe till höger i bilden) ska synas */
+  transform-origin: 88% 15%;
+  animation: heroLoop 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes heroLoop {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to   { transform: scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo.hero-loop { animation: none; }
+}
+/* Mindre kladd i heron: bilden fri upptill, bara rubrik + knapp längst ner */
+@media (max-width: 720px) {
+  .hero-photo-wrap.has-video .hero-copy { top: auto; bottom: 22px; transform: none; gap: 14px; }
+  .hero-photo-wrap.has-video .hero-copy-sub { display: none; }
+  .hero-copy-betyg {
+    margin-top: -4px; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+  }
+  .hero-copy-betyg span { color: #FBBC04; letter-spacing: 1px; margin-right: 4px; }
+  .hero-photo-wrap.has-video::after {
+    background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.65) 100%) !important;
+  }
+}
+
+/* Rubrik */
+#kampanj .kampanj-title { margin-bottom: 18px; color: var(--sand-text); }
+
+/* Fyra stora val-knappar */
+.val-lista { display: grid; gap: 12px; }
+.val-knapp {
+  display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 14px 16px;
+  border-radius: 16px; border: 1.5px solid var(--sand-text); background: var(--sand-kort);
+  color: var(--sand-text); text-decoration: none; transition: transform .15s;
+}
+.val-knapp:active { transform: scale(.98); }
+.val-rod { background: #d1101f; border-color: #d1101f; color: #fff; }
+.val-svart { background: var(--sand-text); border-color: var(--sand-text); color: #fff; }
+.val-ikon {
+  display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; border-radius: 12px;
+  background: rgba(29,26,22,0.07);
+}
+.val-rod .val-ikon, .val-svart .val-ikon { background: rgba(255,255,255,0.16); }
+.val-ikon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.val-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.val-text strong { font-size: 18px; font-weight: 800; line-height: 1.2; }
+.val-text small { font-size: 14px; font-weight: 500; opacity: 0.8; }
+.val-pil { margin-left: auto; font-size: 22px; font-weight: 700; }
+@media (min-width: 721px) {
+  .val-lista { grid-template-columns: 1fr 1fr; }
+}
+
+/* Fyra ikonkort */
+.glas-ikoner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 22px 0 8px; }
+.glas-ikon {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 10px 14px;
+  border-radius: 14px; background: var(--sand-kort); border: 1px solid var(--sand-kant); text-align: center;
+}
+.glas-ikon svg { width: 26px; height: 26px; margin-bottom: 4px; fill: none; stroke: #d1101f; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.glas-ikon strong { font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sand-text); }
+.glas-ikon span { font-size: 13px; line-height: 1.3; color: var(--sand-mjuk); }
+@media (max-width: 720px) {
+  .glas-ikoner { grid-template-columns: 1fr 1fr; gap: 10px; }
+}
+
+/* Raderna under */
+#kampanj .kampanj-text .kampanj-rad { color: var(--sand-mjuk); }
+#kampanj .kampanj-text p.kampanj-small { color: var(--sand-mjuk); }
+.kampanj-ring { color: var(--sand-text) !important; border-color: var(--sand-text) !important; }
+
+/* Kartan och knappar längre ner */
+.karta-box { background: var(--sand-kort); border-color: var(--sand-kant); box-shadow: none; }
+.karta-btn { background: var(--sand-kort); border-color: var(--sand-text); color: var(--sand-text); }
+.karta-btn-solid { background: var(--sand-text); border-color: var(--sand-text); color: #fff; }
+.om-text-knapp .btn-outline { background: var(--sand-kort); border-color: var(--sand-text); color: var(--sand-text); }
+
+/* Bottenraden på mobil */
+.fp-bottombar { background: var(--sand) !important; border-top-color: var(--sand-kant) !important; }
+/* Samma stil som kartans knappar: svart + sandram, ingen röd telefon */
+.fp-bottombar a, .fp-bottombar button { border-radius: 12px !important; }
+.fp-bb-ring { background: var(--sand-kort) !important; color: var(--sand-text) !important; border: 2px solid var(--sand-text) !important; }
+.fp-bb-pris { background: var(--sand-text) !important; color: #fff !important; }
+.fp-bb-pris:active { background: #000 !important; }

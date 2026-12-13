@@ -1,0 +1,635 @@
+/* BYGGD FIL – ändra inte här. Ändra källfilerna och kör startsida-verktyg/bygg-start-css.js */
+/* ===== tema.css ===== */
+/* Gemensamt tema för alla sidor: sand, svart och rött (Tommy 2026-10-23).
+   Laddas sist så att det vinner över styles.css och sidornas egna <style>. */
+html:root {
+  --sand: #f5efe6;
+  --sand-2: #efe7da;
+  --sand-kort: #fffaf2;
+  --sand-kant: #e6dccd;
+  --sand-text: #1d1a16;
+  --sand-mjuk: #6d6358;
+
+  --bg-a: var(--sand);
+  --bg-b: var(--sand-2);
+  --card-bg: var(--sand-kort);
+  --card-border: var(--sand-kant);
+  --border: rgba(29,26,22,0.12);
+  --dark: var(--sand-2);
+  --dark-2: var(--sand-2);
+  --dark-3: var(--sand-kant);
+  --ink: var(--sand-text);
+  --muted: var(--sand-mjuk);
+}
+
+body { background: var(--sand); color: var(--sand-text); }
+nav:not(.breadcrumb-nav) { background: var(--sand) !important; border-bottom-color: var(--sand-kant) !important; }
+.nav-dropdown-menu { background: var(--sand-kort); border-color: var(--sand-kant); }
+
+/* Knappar: röd huvudknapp, övriga svart kant på ljus sand – samma som startsidan */
+.btn-primary { border-radius: 12px; }
+.btn-outline {
+  background: var(--sand-kort); color: var(--sand-text); border-color: var(--sand-text); border-radius: 12px;
+}
+.btn-outline:hover { background: var(--sand-text); color: #fff; border-color: var(--sand-text); }
+
+/* Kort och rutor som var vita/grå på undersidorna */
+.faq-item, .fordelar-card, .chooser-card, .comment-card, .om-text, .renvatten-info,
+.price-panel, .apt-calc, .fpx-card, .calc-main, .calc-card, .calc-card-choice,
+.metod-card, .contact-card, .karta-box, .fpk-kal {
+  background: var(--sand-kort) !important; border-color: var(--sand-kant) !important;
+}
+.apt-ingar, .fpx-sum, .calc-sa-funkar, .calc-card-art, .calc-inline-result, .karta-frame { background: var(--sand-2) !important; }
+section > .container { background: transparent !important; }
+.fp-bottombar { background: var(--sand) !important; border-top-color: var(--sand-kant) !important; }
+
+/* Formulärfält */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea {
+  background-color: var(--sand-kort) !important; border-color: var(--sand-kant) !important;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--sand-text) !important; }
+
+/* Mobilmenyn */
+@media (max-width: 768px) {
+  .nav-links { background: var(--sand) !important; }
+}
+
+/* Områdessidor: stående SM-video som kort på datorn (suddig om den sträcks ut) */
+@media (min-width: 900px) {
+  html body #hero:has(.hero-sm-video) { min-height: 640px !important; justify-content: flex-start; gap: 56px; padding-left: max(32px, calc((100vw - 1180px) / 2)) !important; padding-right: max(32px, calc((100vw - 1180px) / 2)) !important; background: radial-gradient(ellipse at 75% 50%, rgba(209,16,31,0.18), transparent 60%), #14110f !important; }
+  html body #hero video.hero-sm-video { position: relative !important; inset: auto !important; order: 2; flex: none; width: auto !important; height: min(520px, 70vh) !important; aspect-ratio: 608 / 1080; margin-left: auto; border-radius: 22px; border: 1px solid rgba(255,255,255,0.25); box-shadow: 0 30px 60px -25px rgba(0,0,0,0.8); z-index: 1 !important; }
+  html body #hero:has(.hero-sm-video) .hero-overlay { background: none !important; }
+  html body #hero:has(.hero-sm-video) .hero-content { order: 1; text-align: left; max-width: 640px; }
+  html body #hero:has(.hero-sm-video) .hero-content > * { margin-left: 0 !important; margin-right: 0 !important; }
+  html body #hero video.hero-sm-video { object-position: center !important; background: #111 url("../images/sm-2026-poster.jpg") center/cover; }
+  html body #hero:has(.hero-sm-video) .breadcrumb-nav, html body #hero:has(.hero-sm-video) .section-label { justify-content: flex-start !important; }
+}
+
+/* ===== ny-start.css ===== */
+/* Ny startsida i Installia-stil: enkel, ren, modern (Tommy 2026-10-23).
+   Laddas sist på index.html. Färger: sand-bakgrund, vita kort, mörk sektion, rött som accent. */
+:root {
+  --ns-ink: #14181b;
+  --ns-mjuk: #5b6168;
+  --ns-kant: #e6e2db;
+  --ns-kort: #ffffff;
+  --ns-ikon: #f1efeb;
+  --ns-rod: #d1101f;
+  --ns-rod-mork: #b00d1a;
+  --ns-mork: #161b21;
+}
+
+/* ---------- Meny: flytande vit "pill" ---------- */
+nav:not(.breadcrumb-nav) {
+  position: sticky !important; top: 10px; z-index: 160;
+  margin: 10px 12px 0; width: auto !important; padding: 8px 10px 8px 12px !important;
+  /* Ingen backdrop-filter: den gör nav till "containing block" och knuffar ut mobilmenyn */
+  background: #fff !important; border: 1px solid var(--ns-kant) !important; border-radius: 18px;
+  box-shadow: 0 10px 30px -14px rgba(20,24,27,0.35);
+}
+.nav-tel {
+  display: none; align-items: center; gap: 6px; margin-left: auto; padding: 0 6px;
+  color: var(--ns-ink); font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap;
+}
+.nav-tel svg { width: 16px; height: 16px; }
+@media (max-width: 768px) {
+  nav:not(.breadcrumb-nav) { justify-content: flex-start !important; gap: 8px !important; }
+  nav:not(.breadcrumb-nav) .nav-logo { position: static !important; transform: none !important; left: auto !important; top: auto !important; }
+  nav:not(.breadcrumb-nav) .nav-logo:hover { transform: none !important; }
+  .nav-tel { display: inline-flex; }
+}
+.nav-logo-text { padding: 7px 12px !important; }
+
+/* ---------- Gemensamt ---------- */
+.ns-sektion { padding: 64px 16px; }
+.ns-inner { max-width: 1080px; margin: 0 auto; }
+.ns-rubrik { margin: 0 0 28px; font-size: clamp(30px, 7vw, 44px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; text-transform: none; color: var(--ns-ink); text-align: center; }
+.ns-knapp {
+  display: flex; align-items: center; justify-content: center; gap: 8px; height: 58px; padding: 0 26px;
+  border-radius: 12px; font: 700 18px 'Montserrat', sans-serif; text-decoration: none; border: 0; cursor: pointer;
+  transition: transform .15s, background .15s;
+}
+.ns-knapp:active { transform: scale(.98); }
+.ns-knapp-rod { background: var(--ns-rod); color: #fff; }
+.ns-knapp-rod:hover { background: var(--ns-rod-mork); }
+.ns-knapp-vit { background: #fff; color: var(--ns-ink); }
+.ns-knapp svg { width: 20px; height: 20px; }
+
+/* ---------- Hero ---------- */
+#hero.ns-hero {
+  position: relative; overflow: hidden; margin-top: -72px; padding: 150px 18px 40px;
+  min-height: min(92svh, 760px); display: flex; align-items: flex-end; color: #fff; background: var(--ns-mork) !important;
+  text-align: left;
+}
+#hero .ns-hero-bild { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; transform-origin: 75% 20%; z-index: 0; }
+.ns-hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(180deg, rgba(10,14,20,0.25) 0%, rgba(10,14,20,0.35) 40%, rgba(10,14,20,0.82) 100%);
+}
+.ns-hero-text { position: relative; z-index: 2; width: 100%; max-width: 1080px; margin: 0 auto; }
+.ns-hero h1 { margin: 0 0 10px; font-size: clamp(40px, 11vw, 64px); font-weight: 800; line-height: 1.02; letter-spacing: -0.035em; text-transform: none; color: #fff; }
+.ns-hero-under { margin: 0 0 14px; font-size: clamp(24px, 6.4vw, 34px); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: rgba(255,255,255,0.88); }
+.ns-hero-p { margin: 0 0 24px; max-width: 480px; font-size: 17px; line-height: 1.55; color: rgba(255,255,255,0.88); }
+.ns-hero-knappar { display: grid; gap: 12px; max-width: 420px; }
+.ns-hero-betyg { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
+.ns-hero-betyg span { color: #FBBC04; letter-spacing: 1px; }
+
+/* ---------- Tjänster ---------- */
+.ns-tjanster-lista { display: grid; gap: 16px; }
+@media (min-width: 760px) { .ns-tjanster-lista { grid-template-columns: 1fr 1fr; } }
+.ns-kort {
+  display: block; padding: 28px 24px; border-radius: 18px; background: var(--ns-kort); border: 1px solid var(--ns-kant);
+  color: var(--ns-ink); text-decoration: none; box-shadow: 0 12px 30px -24px rgba(20,24,27,0.4);
+  transition: transform .15s, box-shadow .15s;
+}
+.ns-kort:active { transform: scale(.985); }
+.ns-ikon {
+  display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 22px; border-radius: 14px;
+  background: var(--ns-ikon); box-shadow: inset 0 0 0 1px rgba(20,24,27,0.05), 0 6px 14px -8px rgba(20,24,27,0.35);
+}
+.ns-ikon svg { width: 28px; height: 28px; fill: none; stroke: var(--ns-ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ns-kort h3 { margin: 0 0 10px; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; text-transform: none; color: var(--ns-ink); }
+.ns-kort p { margin: 0 0 14px; font-size: 16px; line-height: 1.6; color: var(--ns-mjuk); }
+.ns-kort-lank { font-size: 15px; font-weight: 700; color: var(--ns-rod); }
+
+/* ---------- Varför (mörk) ---------- */
+.ns-varfor { background: var(--ns-mork); }
+.ns-varfor .ns-rubrik { color: #fff; }
+.ns-varfor-lista { display: grid; gap: 16px; }
+@media (min-width: 760px) { .ns-varfor-lista { grid-template-columns: 1fr 1fr; } }
+.ns-mork-kort {
+  padding: 28px 24px; border-radius: 18px; color: #fff;
+  background: linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.14);
+}
+.ns-mork-kort .ns-ikon { background: rgba(255,255,255,0.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); }
+.ns-mork-kort .ns-ikon svg { stroke: #fff; }
+.ns-mork-kort h3 { margin: 0 0 8px; font-size: 22px; font-weight: 800; text-transform: none; color: #fff; }
+.ns-mork-kort p { margin: 0; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,0.75); }
+.ns-varfor-slut { margin: 32px auto 0; max-width: 560px; text-align: center; font-size: 18px; line-height: 1.6; color: rgba(255,255,255,0.85); }
+.ns-varfor-slut strong { color: #fff; }
+
+/* ---------- Referenser (videor) ---------- */
+#referenser { scroll-margin-top: 80px; }
+.ns-ref-sub { margin: -16px 0 24px; text-align: center; font-size: 17px; color: var(--ns-mjuk); }
+/* Bläddring: en i taget, svep eller pilar, prickar under (som Installia) */
+.ns-karusell { position: relative; max-width: 360px; margin: 0 auto; }
+/* Större skärm: flera bilder bredvid varandra (2 på surfplatta, 3–4 på dator) */
+@media (min-width: 640px) {
+  .ns-karusell { max-width: 1080px; }
+  .ns-karusell .ns-kar-spar > .ns-ref { flex-basis: calc((100% - 14px) / 2); scroll-snap-align: start; }
+  .ns-kar-forra { left: -12px; } .ns-kar-nasta { right: -12px; }
+}
+@media (min-width: 960px) {
+  .ns-karusell .ns-kar-spar > .ns-ref { flex-basis: calc((100% - 28px) / 3); }
+}
+@media (min-width: 1200px) {
+  .ns-karusell .ns-kar-spar > .ns-ref { flex-basis: calc((100% - 42px) / 4); }
+}
+.ns-kar-spar {
+  display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 6px;
+}
+.ns-kar-spar::-webkit-scrollbar { display: none; }
+.ns-kar-spar > .ns-ref { flex: 0 0 100%; scroll-snap-align: center; }
+.ns-kar-pil {
+  position: absolute; top: 46%; z-index: 2; display: grid; place-items: center; width: 46px; height: 46px;
+  border: 0; border-radius: 50%; background: #fff; color: var(--ns-ink); cursor: pointer;
+  box-shadow: 0 6px 18px -6px rgba(0,0,0,0.45);
+}
+.ns-kar-pil svg { width: 22px; height: 22px; }
+.ns-kar-forra { left: -6px; }
+.ns-kar-nasta { right: -6px; }
+.ns-kar-pil:disabled { opacity: 0; pointer-events: none; }
+.ns-kar-prickar { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+.ns-kar-prickar button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 999px; background: #c9c4bb; cursor: pointer; transition: width .2s, background .2s; }
+.ns-kar-prickar button[aria-selected="true"] { width: 30px; background: var(--ns-ink); }
+.ns-ref { margin: 0; padding: 10px; border-radius: 20px; background: var(--ns-kort); border: 1px solid var(--ns-kant); box-shadow: 0 16px 36px -26px rgba(20,24,27,0.5); }
+.ns-ref video, .ns-ref img { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 14px; background: #111; }
+/* Bilderna är skärmdumpar med svarta kanter upptill/nedtill – 9:16-ramen klipper bort dem.
+   Butiksbilden har bredare kanter och zoomas in lite extra. */
+.ns-ref:has(.ns-ref-zoom) { overflow: hidden; }
+.ns-ref img.ns-ref-zoom { transform: scale(1.34); clip-path: inset(12.7% 12.7% round 10px); }
+.ns-ref figcaption { padding: 12px 6px 4px; font-size: 16px; font-weight: 700; color: var(--ns-ink); }
+
+/* ---------- Om mig ---------- */
+.ns-om { display: grid; gap: 24px; align-items: center; }
+@media (min-width: 760px) { .ns-om { grid-template-columns: 1fr 1fr; } }
+.ns-om img { width: 100%; height: 360px; object-fit: cover; border-radius: 18px; display: block; }
+.ns-om .ns-rubrik { text-align: left; margin-bottom: 16px; }
+.ns-om p { margin: 0 0 22px; font-size: 17px; line-height: 1.7; color: var(--ns-mjuk); }
+.ns-om .ns-knapp { background: var(--ns-ink); color: #fff; max-width: 260px; }
+
+/* ---------- Offert ---------- */
+#offert { scroll-margin-top: 90px; }
+.ns-form-kort {
+  max-width: 560px; margin: 0 auto; padding: 32px 22px; border-radius: 20px; background: var(--ns-kort);
+  border: 1px solid var(--ns-kant); box-shadow: 0 24px 50px -30px rgba(20,24,27,0.45);
+}
+.ns-form-kort h2 { margin: 0 0 6px; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; text-transform: none; color: var(--ns-ink); }
+.ns-form-kort .ns-form-sub { margin: 0 0 22px; font-size: 15px; color: var(--ns-mjuk); }
+.ns-form { display: grid; gap: 18px; }
+.ns-falt { display: grid; gap: 8px; }
+.ns-falt > span { font-size: 15px; font-weight: 700; color: var(--ns-ink); }
+.ns-falt > span small { font-weight: 500; color: var(--ns-mjuk); }
+#offert .ns-falt input, #offert .ns-falt select, #offert .ns-falt textarea {
+  width: 100%; min-height: 54px; padding: 14px 16px; border-radius: 12px !important;
+  border: 1.5px solid #d8d4cc !important; background: #fff !important; color: var(--ns-ink);
+  font: 500 16px 'Montserrat', sans-serif; outline: none; appearance: none; -webkit-appearance: none;
+}
+#offert .ns-falt select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2314181b' stroke-width='2.4'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; background-position: right 16px center !important; padding-right: 42px; }
+.ns-falt textarea { min-height: 120px; resize: vertical; }
+#offert .ns-falt input:focus, #offert .ns-falt select:focus, #offert .ns-falt textarea:focus { border-color: var(--ns-ink) !important; }
+.ns-falt-tips { margin: -2px 0 0; font-size: 13px; color: var(--ns-mjuk); }
+.ns-form .fp-bilder-knapp { min-height: 54px; border-radius: 12px; font-size: 16px; }
+.ns-form .ns-knapp { width: 100%; background: var(--ns-ink); color: #fff; }
+.ns-form .ns-knapp:disabled { opacity: .6; cursor: wait; }
+.ns-fel { margin: 0; font-size: 14px; color: var(--ns-rod-mork); text-align: center; }
+.ns-tack { text-align: center; padding: 20px 6px; }
+.ns-tack strong { display: block; margin-bottom: 8px; font-size: 22px; color: var(--ns-ink); }
+.ns-tack p { margin: 0; color: var(--ns-mjuk); line-height: 1.6; }
+
+/* Lägenhet i formuläret: storlek, inglasad balkong och ungefärligt pris */
+.ns-lgh { display: grid; gap: 12px; padding: 18px 16px; border-radius: 16px; background: #f4f6f9; border: 1px solid #e3e7ec; }
+.ns-lgh[hidden] { display: none; }
+.ns-lgh.saknas .ns-lgh-storlek { outline: 2px solid #d1101f; outline-offset: 4px; border-radius: 12px; }
+.ns-lgh-rubrik { font-size: 15px; font-weight: 700; color: var(--ns-ink); }
+.ns-lgh-rubrik small { font-weight: 500; color: var(--ns-mjuk); }
+.ns-lgh-storlek { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ns-lgh-storlek button {
+  min-height: 46px; border: 1.5px solid #d3d8df; border-radius: 999px; background: #fff; color: var(--ns-ink);
+  font: 700 15px 'Montserrat', sans-serif; cursor: pointer;
+}
+.ns-lgh-storlek button.vald { background: #1e2b3c; border-color: #1e2b3c; color: #fff; }
+.ns-lgh-ingar { margin: -2px 0 4px; font-size: 13.5px; line-height: 1.5; color: var(--ns-mjuk); }
+.ns-lgh-rad { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 12px; background: #fff; border: 1px solid #e3e7ec; }
+.ns-lgh-rad strong { display: block; font-size: 15px; color: var(--ns-ink); }
+.ns-lgh-rad span { font-size: 13px; color: var(--ns-mjuk); }
+.ns-lgh-steg { display: flex; align-items: center; gap: 10px; }
+.ns-lgh-steg button { width: 40px; height: 40px; border: 1.5px solid #1e2b3c; border-radius: 50%; background: #fff; color: #1e2b3c; font: 700 20px/1 'Montserrat', sans-serif; cursor: pointer; }
+.ns-lgh-steg output { min-width: 22px; text-align: center; font-size: 18px; font-weight: 800; color: var(--ns-ink); }
+.ns-lgh-pris { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-top: 4px; }
+.ns-lgh-pris span { font-size: 14px; color: var(--ns-mjuk); }
+.ns-lgh-pris strong { font-size: 24px; font-weight: 800; color: #1e2b3c; }
+.ns-lgh .ns-lgh-framkorning { margin: -8px 0 0; text-align: right; }
+
+/* Ingen bottenrad på startsidan – Ring finns i menyn och Få offert i heron */
+@media (max-width: 768px) { body { padding-bottom: 0 !important; } }
+
+/* Om oss utan bild: kortet centrerat */
+.ns-om.ns-om-utan-bild { grid-template-columns: 1fr !important; max-width: 640px; text-align: center; }
+.ns-om.ns-om-utan-bild .ns-rubrik { text-align: center; }
+.ns-om.ns-om-utan-bild .ns-knapp { margin: 0 auto; }
+
+/* SM i fönsterputs 2026 – stående video (Tommy 2026-11-14) */
+.ns-sm-video { display: block; width: 100%; max-width: 340px; aspect-ratio: 608 / 1080; margin: 0 auto; border-radius: 22px; object-fit: cover; background: #111; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3); }
+
+/* Mobil: menyn scrollar bort med sidan – mer yta för innehållet (Tommy 2026-11-27) */
+@media (max-width: 768px) {
+  html body nav:not(.breadcrumb-nav) { position: relative !important; top: auto !important; }
+}
+
+/* ===== glas-tema.css ===== */
+/* Glastema som Gotenstam (Tommy 2026-10-23): solnedgångsfoto bakom hela sidan,
+   frostade glaskort, rundade knappar. Svart/rött efter loggan (Tommy 2026-10-31, blå version i glas-tema.blå-backup.css). Ta bort länken i index.html för att stänga av. */
+:root {
+  --gl-navy: #0e1824;
+  --gl-rod: #d1101f;
+  --gl-rod-2: #b00d1a;
+  --gl-navy-2: #1f2f42;
+  --gl-glas: rgba(255, 255, 255, 0.13);
+  --gl-glas-stark: rgba(255, 255, 255, 0.2);
+  --gl-kant: rgba(255, 255, 255, 0.3);
+  --gl-text: #ffffff;
+  --gl-mjuk: rgba(255, 255, 255, 0.78);
+}
+
+/* ---------- Fotot bakom hela sidan ---------- */
+html { background: #0F1E2E; }
+html body { background: transparent !important; color: var(--gl-text); }
+body::before {
+  content: ""; position: fixed; inset: -40px; z-index: -2; pointer-events: none;
+  /* Färdigsuddad liten bild (20 kB) – ingen blur-uträkning i mobilen = mjukare scroll (2026-10-24) */
+  background: linear-gradient(180deg, #0F1E2E 0%, #1B3247 100%); /* jämn marinblå, "nyputsat glas" (2026-11-18) */
+}
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: none;
+}
+html body #om-mig, html body #karta, .ns-sektion { background: transparent !important; }
+
+/* Glas: samma frostade yta överallt */
+.ns-kort, .gl-ikon, .ns-ref, .ns-om > div, .ns-hero-knappar .ns-knapp-vit {
+  background: var(--gl-glas) !important;
+  border: 1px solid var(--gl-kant) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 18px 40px -22px rgba(8, 14, 24, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+  color: var(--gl-text) !important;
+}
+
+/* ---------- Meny ---------- */
+.nav-cta { background: var(--gl-rod) !important; }
+/* Menyraden: frostat mörkt glas i stället för vitt.
+   Glaset ligger i ::before – backdrop-filter direkt på nav skulle knuffa ut mobilmenyn. */
+html body nav:not(.breadcrumb-nav) {
+  background: transparent !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  box-shadow: 0 14px 34px -18px rgba(8, 14, 24, 0.6) !important;
+}
+html body nav:not(.breadcrumb-nav)::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(160deg, rgba(22, 38, 58, 0.62) 0%, rgba(9, 18, 30, 0.72) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+}
+html body nav:not(.breadcrumb-nav) .nav-tel { color: #fff; text-shadow: 0 1px 6px rgba(20, 35, 55, 0.35); }
+html body .nav-toggle span { background: #fff !important; }
+@media (min-width: 769px) {
+  html body .nav-links > li > a:not(.nav-cta) { color: #fff !important; text-shadow: 0 1px 6px rgba(20, 35, 55, 0.35); }
+}
+/* Rullgardinsmenyn på dator: frostat mörkt glas */
+@media (min-width: 769px) {
+  html body .nav-dropdown-menu {
+    background: linear-gradient(160deg, rgba(22, 38, 58, 0.94) 0%, rgba(9, 18, 30, 0.96) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  }
+  html body .nav-dropdown-menu a { color: #fff !important; }
+}
+/* Mobilmenyn: mörkt glas i stället för sand */
+@media (max-width: 768px) {
+  /* Samma frostade mörka glas som menyraden */
+  html body .nav-links {
+    background: linear-gradient(160deg, rgba(22, 38, 58, 0.62) 0%, rgba(9, 18, 30, 0.72) 100%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+    border-left: 1px solid rgba(255, 255, 255, 0.45) !important;
+    box-shadow: -20px 0 40px -20px rgba(8, 14, 24, 0.55), inset 1px 0 0 rgba(255, 255, 255, 0.25);
+  }
+  html body .nav-links > li > a { text-shadow: 0 1px 6px rgba(20, 35, 55, 0.35); }
+  html body .nav-links a, html body .nav-dropdown-menu a { color: #fff !important; }
+  html body .nav-links a.active { color: #ff6b74 !important; }
+  html body .nav-links > li { border-bottom-color: rgba(255, 255, 255, 0.3) !important; }
+  html body .nav-dropdown-menu { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+  html body .nav-links > li.nav-dropdown > a::after { border-color: rgba(255, 255, 255, 0.75) !important; }
+  html body .nav-toggle { position: relative; z-index: 200; }
+  html body .nav-toggle.open span { background: #fff !important; }
+}
+
+/* ---------- Knappar: rundade "piller" ---------- */
+.ns-knapp, .ns-form-kort .ns-skicka { border-radius: 999px !important; }
+.ns-knapp-rod { background: var(--gl-rod) !important; color: #fff !important; box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.8); }
+.ns-knapp-rod:hover { background: var(--gl-rod-2) !important; }
+.ns-hero-knappar { grid-template-columns: 1fr 1fr; max-width: 460px; }
+
+/* ---------- Hero ---------- */
+#hero.ns-hero { background: transparent !important; align-items: flex-end; }
+#hero .ns-hero-bild { object-position: 72% 50%; } /* nya villabilden med Vättern (2026-11-18): huset står till höger */
+#hero .ns-hero-bild[src*="hero-bil-villa"] { object-position: 50% 50%; } /* bilbilden (2026-11-22): stående mobilbild via <picture>, bilen i mitten */
+#hero .ns-hero-bild[src*="hero-bil-villa"] { animation: none; transform: none; will-change: auto; } /* ingen zoom på bilbilden: den gjorde bilden suddig och klippte bilen (2026-11-22) */
+@media (min-width: 760px) { section#hero.ns-hero:has(img[src*="hero-bil-villa"]) { align-items: flex-end; } } /* dator: Få offert nere till vänster, inte över loggan på dörren */
+section#hero.ns-hero:has(img[src*="hero-bil-villa"])::after { background: none; } /* ingen mörk hinna över bilbilden, den ska vara skarp och klar (2026-11-22) */
+/* Tommys bilvideo som hero på mobil (2026-11-19, stående video, bilen i mitten) */
+#hero .hero-video-bil { object-position: 50% 58%; animation: none !important; transform: none !important; background: #0F1E2E; }
+/* Dator: villabilden (videon tas bort av skriptet i index.html) */
+@media (min-width: 900px) { #hero .hero-video-bil { display: none; } }
+#hero.ns-hero::after {
+  background: linear-gradient(180deg, rgba(12, 24, 38, 0.15) 0%, rgba(12, 24, 38, 0.25) 45%, rgba(9, 18, 30, 0.78) 100%);
+}
+.ns-hero h1 { font-size: clamp(36px, 9.5vw, 60px); line-height: 1.05; text-shadow: 0 2px 20px rgba(0, 0, 0, 0.35); }
+.ns-hero-p { color: var(--gl-mjuk); }
+
+/* Fyra ikonkort i heron (som TRYGGT / NOGGRANT / PERSONLIGT / FLEXIBELT) */
+.gl-ikoner { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+@media (min-width: 760px) { .gl-ikoner { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
+/* 5 kort: på mobil (2 kolumner) tar det sista hela raden */
+@media (max-width: 759px) { .gl-ikoner > .gl-ikon:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.gl-ikon { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 10px 14px; border-radius: 16px; text-align: center; }
+.gl-ikon .ns-ikon { width: 40px; height: 40px; margin: 0 0 4px; border-radius: 12px; background: rgba(255, 255, 255, 0.16); /* rent vitt glas, inte rött (Tommy 2026-10-31) */ box-shadow: none; }
+.gl-ikon .ns-ikon svg { width: 22px; height: 22px; stroke: #fff; }
+.gl-ikon strong { font-size: 12.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.gl-ikon span:not(.ns-ikon) { font-size: 12.5px; line-height: 1.35; color: var(--gl-mjuk); }
+
+/* ---------- Rubriker och tjänster ---------- */
+.ns-rubrik, .ns-om .ns-rubrik { color: #fff !important; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.25); }
+.ns-ref-sub { color: var(--gl-mjuk); }
+.ns-kort { border-radius: 20px; }
+.ns-kort h3 { color: #fff; }
+.ns-kort p { color: var(--gl-mjuk); }
+.ns-kort-lank { color: #fff; opacity: 0.9; }
+.ns-kort p.ns-kort-hemma { margin-top: -6px; font-size: 14.5px; font-weight: 700; color: #fff; }
+.ns-kort .ns-ikon { background: var(--gl-rod); box-shadow: none; } /* röd som Trygg att anlita (2026-11-18) */
+.ns-kort .ns-ikon svg { stroke: #fff; }
+
+/* ---------- Referenser ---------- */
+.ns-ref figcaption { color: #fff; }
+.ns-kar-pil { background: rgba(255, 255, 255, 0.9); }
+.ns-kar-prickar button { background: rgba(255, 255, 255, 0.4); }
+.ns-kar-prickar button[aria-selected="true"] { background: #fff; }
+
+/* ---------- Om oss ---------- */
+.ns-om > div { padding: 26px 22px; border-radius: 20px; }
+.ns-om p { color: var(--gl-mjuk); }
+.ns-om .ns-knapp { background: #fff !important; color: var(--gl-navy) !important; }
+
+/* ---------- Offert: vitt frostat kort så fälten syns tydligt ---------- */
+.ns-form-kort { background: rgba(255, 255, 255, 0.94) !important; border-color: rgba(255, 255, 255, 0.6) !important; }
+.ns-form .ns-knapp, .ns-form-kort .ns-skicka { background: var(--gl-rod) !important; }
+
+/* Ikonkorten flyger in och landar på plats när startsidan laddas (Tommy 2026-10-24):
+   vänster kolumn från vänster, höger från höger, med en liten studs. Ikonen i mitten poppar efteråt. */
+.glid-pa .gl-ikon { animation: flygIn .6s cubic-bezier(.22, 1.35, .36, 1) both; }
+.glid-pa .gl-ikon:nth-child(odd) { --fran: -120%; --vrid: -8deg; }
+.glid-pa .gl-ikon:nth-child(even) { --fran: 120%; --vrid: 8deg; }
+.glid-pa .gl-ikon:nth-child(1) { animation-delay: .1s; }
+.glid-pa .gl-ikon:nth-child(2) { animation-delay: .17s; }
+.glid-pa .gl-ikon:nth-child(3) { animation-delay: .24s; }
+.glid-pa .gl-ikon:nth-child(4) { animation-delay: .31s; }
+.glid-pa .gl-ikon .ns-ikon { animation: ikonPop .4s cubic-bezier(.34, 1.8, .64, 1) both; }
+.glid-pa .gl-ikon:nth-child(1) .ns-ikon { animation-delay: .4s; }
+.glid-pa .gl-ikon:nth-child(2) .ns-ikon { animation-delay: .47s; }
+.glid-pa .gl-ikon:nth-child(3) .ns-ikon { animation-delay: .54s; }
+.glid-pa .gl-ikon:nth-child(4) .ns-ikon { animation-delay: .61s; }
+@keyframes flygIn {
+  from { opacity: 0; transform: translateX(var(--fran)) translateY(30px) rotate(var(--vrid)) scale(.85); }
+  60% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ikonPop { from { transform: scale(0) rotate(-30deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.ns-hero, .gl-ikoner { overflow-x: clip; }
+
+/* Hovra: korten lyfter och förstoras lite, ikonen förstoras mer.
+   Använder scale/translate (inte transform) så det inte krockar med uppglidningen. */
+@media (hover: hover) {
+  .ns-kort, .gl-ikon, .ns-ref {
+    transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1), translate .25s ease, scale .25s ease, background .25s ease;
+    transition-delay: var(--glid-delay, 0s), var(--glid-delay, 0s), 0s, 0s, 0s;
+  }
+  .ns-kort:hover, .gl-ikon:hover { translate: 0 -6px; scale: 1.03; background: rgba(255, 255, 255, 0.2) !important; }
+  .ns-ref:hover { scale: 1.02; }
+  .ns-ikon { transition: scale .25s cubic-bezier(.34, 1.56, .64, 1), background .25s ease; }
+  .gl-ikon:hover .ns-ikon { scale: 1.2; background: rgba(255, 255, 255, 0.28) !important; }
+  .ns-kort:hover .ns-ikon { scale: 1.2; background: var(--gl-rod-2) !important; }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ns-kort, .gl-ikon, .ns-ref, .ns-om > div { background: rgba(16, 30, 46, 0.82) !important; }
+}
+
+/* ---------- Tjänster som rutor, 2 i bredd (som smile.se, Tommy 2026-10-24) ----------
+   Bara ikon + rubrik så kunden ser alla tjänster direkt. Ta bort blocket för att få tillbaka de stora korten. */
+#tjanster .ns-tjanster-lista { grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (min-width: 900px) { #tjanster .ns-tjanster-lista { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
+#tjanster .ns-kort {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  min-height: 132px; padding: 20px 10px !important; border-radius: 18px;
+}
+#tjanster .ns-kort .ns-ikon { width: 52px; height: 52px; margin: 0 0 12px; border-radius: 14px; display: grid; place-items: center; }
+#tjanster .ns-kort .ns-ikon svg { width: 28px; height: 28px; }
+#tjanster .ns-kort h3 { margin: 0; font-size: 16px; line-height: 1.25; }
+#tjanster .ns-kort p, #tjanster .ns-kort-lank { display: none; }
+
+/* Om oss med bilden på Tommy och bilen (2026-10-24): hela bilden syns, ingen beskärning av Tommy */
+#om-mig .ns-om img { height: auto; aspect-ratio: 1848 / 1480; object-fit: cover; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 22px 44px -22px rgba(8, 14, 24, .8); }
+
+/* ---------- Vanliga frågor på startsidan, Smile-stil (2026-10-24) ---------- */
+.fq-lista { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.fq { border-radius: 20px; background: var(--gl-glas); border: 1px solid var(--gl-kant); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 18px 40px -26px rgba(8, 14, 24, .7); overflow: hidden; }
+.fq summary { list-style: none; display: flex; align-items: center; gap: 16px; padding: 18px 20px; cursor: pointer; }
+.fq summary::-webkit-details-marker { display: none; }
+.fq-knapp { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .75); display: grid; place-items: center; transition: background .2s, transform .3s; }
+.fq-knapp svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; transition: transform .3s; }
+.fq[open] .fq-knapp { background: #fff; }
+.fq[open] .fq-knapp svg { stroke: var(--gl-navy); transform: rotate(45deg); }
+.fq-fraga { font-size: 18px; font-weight: 600; line-height: 1.35; color: #fff; }
+.fq p { margin: 0; padding: 0 22px 20px 82px; font-size: 16px; line-height: 1.65; color: var(--gl-mjuk); }
+@media (max-width: 480px) { .fq p { padding-left: 22px; } }
+.fq-alla { display: block; width: fit-content; margin: 22px auto 0; color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Menyn "Fönsterputs": bara villa, lägenhet, företag (solcellstvätt dold). Tredje rutan blir full bredd på mobil. */
+#tjanster.bara-fonsterputs .ns-kort-sol { display: none !important; }
+#tjanster.bara-fonsterputs .ns-kort:nth-child(3) { grid-column: 1 / -1; }
+@media (min-width: 900px) { #tjanster.bara-fonsterputs .ns-tjanster-lista { grid-template-columns: repeat(3, 1fr); } #tjanster.bara-fonsterputs .ns-kort:nth-child(3) { grid-column: auto; } }
+#tjanster { scroll-margin-top: 90px; }
+
+/* Citatikonen i recensionerna: röd som loggan i stället för gul (stjärnorna får vara gula) */
+.rk-topp-tecken { background: var(--gl-rod) !important; color: #fff !important; }
+
+/* Få offert: "Vad gäller det?" – C1 (Tommy 2026-11-18): vitt ark som glider upp underifrån på mobil,
+   lista med bild till vänster, bara marinblått + vitt (inget rött). Ruta i mitten på dator. */
+.ov { position: fixed; inset: auto 0 0 0; margin: 0; width: 100%; max-width: 100%; height: fit-content; max-height: 92svh; overflow: auto; padding: 0; border: 0; border-radius: 24px 24px 0 0; background: #fff; color: #0F1E2E; box-shadow: 0 -20px 60px -20px rgba(0, 0, 0, .5); }
+.ov[open] { animation: ovUpp .32s cubic-bezier(.2, .8, .2, 1); }
+@keyframes ovUpp { from { transform: translateY(100%); } to { transform: none; } }
+.ov::backdrop { background: rgba(8, 16, 27, .6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.ov-ruta { position: relative; padding: 12px 20px calc(18px + env(safe-area-inset-bottom)); }
+.ov-ruta::before { content: ""; display: block; width: 42px; height: 4px; margin: 0 auto 16px; border-radius: 4px; background: #D5DBE2; }
+.ov-steg { display: grid; gap: 8px; margin: 0 52px 14px 0; font-size: 13px; font-weight: 600; color: #5B6B7C; }
+.ov-steg i { display: block; height: 3px; border-radius: 99px; background: #E8ECF0; overflow: hidden; }
+.ov-steg b { display: block; height: 100%; border-radius: 99px; background: #0F1E2E; }
+.ov h2 { margin: 0 0 6px; font-size: 25px; font-weight: 800; letter-spacing: -0.02em; color: #0F1E2E; }
+.ov-stang { position: absolute; top: 26px; right: 16px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #F1F4F7; color: #0F1E2E; font-size: 22px; line-height: 1; cursor: pointer; }
+.ov-val { display: flex; align-items: center; gap: 14px; padding: 12px 34px 12px 0; margin: 0; border-bottom: 1px solid #E8ECF0; color: #0F1E2E; text-decoration: none; position: relative; transition: background .15s ease; }
+.ov-val:last-child { border-bottom: 0; }
+.ov-val img { flex: none; width: 64px; height: 64px; border-radius: 14px; object-fit: cover; }
+.ov-val::after { content: ""; position: absolute; right: 8px; top: 50%; width: 8px; height: 8px; border-top: 2px solid #0F1E2E; border-right: 2px solid #0F1E2E; transform: translateY(-50%) rotate(45deg); transition: right .15s ease; }
+.ov-val:hover::after { right: 4px; }
+.ov-val:active { background: #F7F9FB; }
+.ov-text { display: block; min-width: 0; }
+.ov-val strong { display: block; font-size: 17px; font-weight: 700; color: #0F1E2E; }
+.ov-val .ov-text span { display: block; font-size: 14px; color: #5B6B7C; margin-top: 2px; }
+@media (min-width: 760px) {
+  .ov { inset: 0; margin: auto; width: min(460px, calc(100% - 32px)); border-radius: 22px; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .55); }
+  .ov[open] { animation: ovIn .22s ease; }
+  @keyframes ovIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .ov-ruta { padding: 22px 22px 14px; }
+  .ov-ruta::before { display: none; }
+  .ov-stang { top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .ov[open] { animation: none; } }
+
+/* Mina tjänster: vita bildkort som i bokningen (Tommy 2026-11-19) */
+#tjanster .ns-tjanster-lista { grid-template-columns: 1fr !important; gap: 12px; max-width: 560px; margin: 0 auto; }
+@media (min-width: 900px) { #tjanster .ns-tjanster-lista { grid-template-columns: 1fr 1fr !important; max-width: 920px; gap: 16px; } #tjanster .ns-kort.tj-kort:nth-child(3) { grid-column: auto !important; } }
+#tjanster .ns-kort.tj-kort { position: relative; flex-direction: row; align-items: center; justify-content: flex-start; gap: 16px; min-height: 0; padding: 12px 48px 12px 12px !important; border: 0 !important; border-radius: 20px; background: #fff !important; color: #0F1E2E; text-align: left; text-decoration: none; box-shadow: 0 14px 34px -16px rgba(0, 0, 0, .55); -webkit-backdrop-filter: none; backdrop-filter: none; transition: transform .15s ease, box-shadow .15s ease; }
+#tjanster .ns-kort.tj-kort:hover { transform: translateY(-2px); box-shadow: 0 20px 40px -16px rgba(0, 0, 0, .6); }
+#tjanster .tj-kort img { flex: none; width: 92px; height: 92px; border-radius: 14px; object-fit: cover; }
+#tjanster .tj-text { display: block; min-width: 0; }
+#tjanster .ns-kort.tj-kort h3 { margin: 0 0 3px; font-size: 19px; font-weight: 800; color: #0F1E2E !important; text-shadow: none; }
+#tjanster .tj-text small { display: block; font-size: 14.5px; line-height: 1.35; color: #5B6B7C; }
+#tjanster .tj-pil { position: absolute; right: 20px; top: 50%; width: 10px; height: 10px; border-top: 2.5px solid #0F1E2E; border-right: 2.5px solid #0F1E2E; transform: translateY(-50%) rotate(45deg); }
+
+/* Förtroende: Google-kortet + fyra bockar på en rad (Tommy 2026-11-19) */
+#fortroende { padding-top: 8px !important; padding-bottom: 8px !important; }
+#fortroende .ft-rad { display: grid; gap: 18px; max-width: 560px; margin: 0 auto; }
+#fortroende .gk { margin: 0 !important; }
+.bockrad { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin: 0; padding: 0; list-style: none; }
+.bockrad li { display: flex; align-items: flex-start; gap: 8px; font-size: 14.5px; font-weight: 700; line-height: 1.35; color: #fff; }
+.bockrad svg { flex: none; width: 20px; height: 20px; padding: 3px; border-radius: 50%; background: rgba(255, 255, 255, .14); fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 900px) {
+  #fortroende .ft-rad { max-width: 1080px; grid-template-columns: 440px 1fr; align-items: center; gap: 48px; }
+  .bockrad { gap: 16px 24px; }
+  .bockrad li { font-size: 16px; }
+}
+/* Fyra bra saker ovanför Mina tjänster (Tommy 2026-11-19) */
+#fyra-bra { padding-top: 28px !important; padding-bottom: 0 !important; }
+#fyra-bra .bockrad { max-width: 560px; margin: 0 auto; }
+@media (min-width: 900px) { #fyra-bra .bockrad { max-width: 920px; grid-template-columns: repeat(4, auto); justify-content: center; gap: 28px; } }
+#fyra-bra + #tjanster { padding-top: 32px !important; }
+
+/* Fyra fördelar som snygg text med ikon, i stället för bockar (Tommy 2026-11-22) */
+#fyra-bra .fb-lista { display: grid; max-width: 560px; margin: 0 auto; }
+#fyra-bra .fb-punkt { display: grid; grid-template-columns: 52px 1fr; column-gap: 16px; padding: 22px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+#fyra-bra .fb-punkt:last-child { border-bottom: 0; }
+#fyra-bra .fb-ikon { grid-row: 1 / span 2; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: rgba(255, 255, 255, 0.1); }
+#fyra-bra .fb-ikon svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+#fyra-bra .fb-punkt h3 { margin: 2px 0 6px; font-size: 19px; font-weight: 800; line-height: 1.25; color: #fff; }
+#fyra-bra .fb-punkt p { margin: 0; font-size: 15.5px; line-height: 1.55; color: rgba(255, 255, 255, 0.78); }
+@media (min-width: 900px) {
+  #fyra-bra .fb-lista { max-width: 1080px; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  #fyra-bra .fb-punkt { grid-template-columns: 1fr; border-bottom: 0; padding: 0; }
+  #fyra-bra .fb-ikon { grid-row: auto; margin-bottom: 14px; }
+}
+
+/* Mobil: bilen och villan som hero direkt under menyn, hela bilden syns (Tommy 2026-11-22) */
+@media (max-width: 759px) {
+  html body section#hero.ns-hero { display: block !important; height: 100svh; min-height: 0 !important; padding: 0 !important; overflow: hidden; }
+  html body section#hero .ns-hero-bild { position: absolute !important; inset: 0 !important; display: block; width: 100% !important; height: 100% !important; object-fit: cover; object-position: 40% 100% !important; }
+  html body section#hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 52%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(9,18,30,.78) 0%, rgba(9,18,30,.45) 55%, rgba(9,18,30,0) 100%); }
+  html body section#hero .ns-hero-text { padding: 0 !important; }
+  html body section#hero .ns-hero-knappar { display: none !important; } /* ingen offertknapp i heron på mobil – den flytande nere till vänster räcker */
+}
+
+/* Få offert – steg 1: två vägar till priset (Tommy 2026-11-22) */
+.ov-ikon { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 14px; background: #F1F4F7; }
+.ov-ikon svg { width: 28px; height: 28px; fill: none; stroke: #0F1E2E; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ov-sida[hidden] { display: none !important; }
+.ov-tillbaka { display: inline-block; margin: 0 0 10px; padding: 4px 0; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; color: #5B6B7C; cursor: pointer; }
+
+
+/* Flytande Få offert nere till vänster, mitt emot chattbubblan – bara mobil (Tommy 2026-11-22) */
+.flyt-offert { display: none; }
+@media (max-width: 759px) {
+  .flyt-offert { position: fixed; left: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 899; display: inline-flex; align-items: center; gap: 8px; height: 56px; padding: 0 22px; border-radius: 99px; background: #d1101f; color: #fff; font-size: 17px; font-weight: 800; text-decoration: none; box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .55); }
+  .flyt-offert svg { width: 20px; height: 20px; }
+}
+
+/* Mobil: Få offert-rutan täcker hela skärmen, valen i mitten (Tommy 2026-11-22) */
+@media (max-width: 759px) {
+  .ov { inset: 0; width: 100%; height: 100%; max-height: none; border-radius: 0; box-shadow: none; }
+  .ov[open] { animation: ovIn .22s ease; }
+  .ov-ruta { box-sizing: border-box; min-height: 100%; display: flex; flex-direction: column; justify-content: center; padding: calc(70px + env(safe-area-inset-top)) 22px calc(40px + env(safe-area-inset-bottom)); }
+  .ov-ruta::before { display: none; }
+  .ov-stang { position: fixed; top: calc(16px + env(safe-area-inset-top)); right: 16px; width: 44px; height: 44px; }
+  .ov-tillbaka { position: fixed; top: calc(22px + env(safe-area-inset-top)); left: 20px; margin: 0; font-size: 16px; }
+  .ov-steg { margin-right: 0; }
+  .ov h2 { font-size: 28px; margin-bottom: 12px; }
+  .ov-val { padding: 16px 34px 16px 0; }
+}
+
+/* Mobil: rubrik + text överst direkt på bilbilden, ingen egen ruta (Tommy 2026-11-22) */
+.hero-pa-bild { display: none; }
+@media (max-width: 759px) {
+  html body section#hero.ns-hero { position: relative; }
+  html body section#hero .ns-hero-text { position: absolute !important; top: 0; left: 0; right: 0; z-index: 3; padding: calc(96px + env(safe-area-inset-top)) 20px 0 !important; }
+  .hero-pa-bild { display: block; }
+  .hero-pa-titel { margin: 0 0 10px; font-size: 30px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+  .hero-pa-text { margin: 0; max-width: 330px; font-size: 16px; font-weight: 500; line-height: 1.5; color: rgba(255,255,255,.95); text-shadow: 0 1px 10px rgba(0,0,0,.35); }
+}
