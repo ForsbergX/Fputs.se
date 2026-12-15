@@ -47,7 +47,7 @@
   ]
 }
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" /><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="styles.css">
   <style>#nl-badge-frame{display:none !important;}</style>
   <link rel="stylesheet" href="css/sidfot.css" />
@@ -440,5 +440,6 @@
 <!-- chattbot avstängd 2026-12-05: <script src="/js/chatt.js?v=120" defer></script> -->
 <!-- chattbot avstängd 2026-12-05: <script src="/js/chatt-app.js?v=2" defer></script> -->
 <script src="js/meny-scroll.js" defer></script>
+<!-- snabba flikar: hämtar sidan i förväg när man pekar/trycker på en länk (Tommy 2026-12-15) --><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/.netlify/*"}}]},"eagerness":"moderate"}]}</script>
 </body>
 </html>

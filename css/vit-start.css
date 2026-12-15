@@ -50,7 +50,7 @@ html body .fh-bild {
 html body .fh-bild img { height: 100% !important; }
 html body .fh-bild::after { content: ""; position: absolute; inset: 0 !important; height: auto !important; background: rgba(0, 0, 0, .38) !important; }
 .fh-lager { display: none !important; }
-html body .fh h1 { grid-area: 2 / 1; z-index: 1; justify-self: center; max-width: 900px !important; padding: 0 20px; text-align: center; }
+html body .fh .fh-osynlig { grid-area: 2 / 1; z-index: 1; justify-self: center; max-width: 900px !important; padding: 0 20px; text-align: center; }
 .fh-text .fh-knapp { grid-area: 3 / 1; z-index: 1; justify-self: center; margin-top: 28px; }
 html body .fh p { grid-area: 5 / 1; justify-self: center; width: 100%; max-width: 760px !important; margin: 32px 0 0; padding: 0 16px; color: #333 !important; text-shadow: none !important; text-align: center; }
 .fh-google { grid-area: 6 / 1; justify-self: center; margin: 16px 16px 0 !important; color: #333 !important; filter: none !important; }
@@ -63,7 +63,7 @@ html body .fh .fh-kunder-etikett p { grid-area: auto; margin: 0; padding: 0; wid
 @media (min-width: 768px) {
   html body .fh-bild { height: calc(100svh - 76px) !important; min-height: 560px; }
   html body .fh-bild img { object-position: 50% 30% !important; }
-  html body .fh h1 { font-size: clamp(34px, 4vw, 56px) !important; }
+  html body .fh .fh-osynlig { font-size: clamp(34px, 4vw, 56px) !important; }
   .fh-google { justify-self: center; }
 }
 /* Mobil som Städax: loggan i mitten, hamburgaren till höger */
@@ -76,7 +76,7 @@ html body .fh .fh-kunder-etikett p { grid-area: auto; margin: 0; padding: 0; wid
 }
 @media (max-width: 767px) {
   html body .fh-bild { height: calc(100svh - 94px) !important; min-height: 0 !important; } /* bilden fyller hela första skärmen, inget under syns (Tommy 2026-12-05) */
-  html body .fh h1 { font-size: 34px !important; line-height: 1.15; }
+  html body .fh .fh-osynlig { font-size: 34px !important; line-height: 1.15; }
   .fh-text .fh-knapp { margin-top: 22px; height: 50px; }
   html body .fh p { text-align: left; }
   .fh-google { justify-self: start; }
@@ -148,7 +148,7 @@ footer.sidfot a:hover { color: #111 !important; }
 
 
 /* Rubriken på bilden syns inte (Tommy 2026-12-05), men tar samma plats så BOKA NU står kvar där den stod */
-html body .fh h1.fh-osynlig, html body .fh h1.fh-osynlig .fh-rad { visibility: hidden; }
+html body .fh .fh-osynlig, html body .fh .fh-osynlig .fh-rad { visibility: hidden; }
 
 /* Mobil: exakt Städax-mått uppmätta i 400x557 (Tommy 2026-12-05: "härma"):
    meny 95 px, bild 386 px, rubrikyta 40/48 px 50 px från bildens topp, knapp 46 px under,
@@ -157,7 +157,7 @@ html body .fh h1.fh-osynlig, html body .fh h1.fh-osynlig .fh-rad { visibility: h
   html body nav:not(.breadcrumb-nav) { min-height: 95px !important; }
   html body .fh { grid-template-rows: 2fr auto auto 1fr auto auto !important; }
   html body .fh-bild { grid-area: 1 / 1 / 5 / 2 !important; height: calc(100svh - 95px) !important; min-height: 0 !important; } /* videon fyller hela första skärmen, bara Få offert nu syns (Tommy 2026-12-06) */
-  html body .fh h1 { grid-area: 2 / 1 !important; font-size: 40px !important; line-height: 48px !important; padding: 0 15px !important; }
+  html body .fh .fh-osynlig { grid-area: 2 / 1 !important; font-size: 40px !important; line-height: 48px !important; padding: 0 15px !important; }
   .fh-text .fh-knapp { grid-area: 3 / 1 !important; margin-top: 46px !important; height: auto !important; padding: 15px 18px !important; border-radius: 4px !important; font-family: Arial, sans-serif !important; font-size: 16px !important; font-weight: 600 !important; letter-spacing: normal !important; line-height: 16px !important; gap: 0 !important; box-shadow: none !important; }
   .fh-text .fh-knapp svg { display: none !important; }
   html body .fh p { margin-top: 80px !important; }

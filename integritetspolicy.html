@@ -39,7 +39,7 @@
   <meta name="twitter:image" content="https://fputs.se/images/og-share.jpg" />
   <meta name="robots" content="noindex, follow" />
   
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" /><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="styles.css">
   <style>#nl-badge-frame{display:none !important;}</style>
   <link rel="stylesheet" href="css/sidfot.css" />
@@ -81,7 +81,7 @@
 
       <div>
         <h2 class="fordelar-title" style="font-size:20px;margin-bottom:12px;">1. Personuppgiftsansvarig</h2>
-        <p class="section-sub" style="text-align:left;margin:0;">Tommy Forsberg, verksam under firman Forsbergs Fönsterputs, org.nr enskild firma, Jönköping, är personuppgiftsansvarig för de uppgifter som samlas in via denna webbplats. Vid frågor, kontakta oss på 079-346 39 64.</p>
+        <p class="section-sub" style="text-align:left;margin:0;">Forsbergs Fönsterputs AB, org.nr 559612-9832, Jönköping, är personuppgiftsansvarig för de uppgifter som samlas in via denna webbplats. Vid frågor, kontakta oss på 079-346 39 64.</p>
       </div>
 
       <div>
@@ -457,5 +457,6 @@
 <!-- chattbot avstängd 2026-12-05: <script src="/js/chatt.js?v=120" defer></script> -->
 <!-- chattbot avstängd 2026-12-05: <script src="/js/chatt-app.js?v=2" defer></script> -->
 <script src="js/meny-scroll.js" defer></script>
+<!-- snabba flikar: hämtar sidan i förväg när man pekar/trycker på en länk (Tommy 2026-12-15) --><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/.netlify/*"}}]},"eagerness":"moderate"}]}</script>
 </body>
 </html>

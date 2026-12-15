@@ -1,0 +1,15 @@
+# Webbläsaren får spara filer en stund, så flikarna öppnas snabbt (Tommy 2026-12-15).
+# HTML-sidorna rörs inte: de hämtas alltid nya, så ändringar syns direkt.
+# CSS/JS har ?v=... i länkarna; byt v= när en fil ändras, då hämtas den nya direkt.
+
+/css/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/js/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/images/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/fonts/*
+  Cache-Control: public, max-age=604800

@@ -19,7 +19,7 @@
   <link rel="icon" href="favicon.ico?v=8" sizes="any" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" /><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="css/boka-ny.css?v=25" />
   <link rel="stylesheet" href="css/boka-vit.css?v=7" />
 </head>
@@ -87,8 +87,8 @@
       </div>
       <p class="nf-chips-rubrik nf-lgh-rubrik">Inglasad balkong <em>(valfritt)</em></p>
       <div class="nf-typer" id="nfLghBalkong">
-        <div class="nf-typ" data-lghb="golv"><div class="nf-typ-topp"><span class="nf-kortbild foto" aria-hidden="true"><img src="images/balkong-golv-tak.webp" alt="" width="144" height="144" /></span><span class="nf-typ-namn">Golv till tak</span><div class="nf-raknare"><button type="button" data-steg="-1" aria-label="Minska golv till tak" disabled>−</button><output>0</output><button type="button" data-steg="1" aria-label="Öka golv till tak">+</button></div></div></div>
-        <div class="nf-typ" data-lghb="tak"><div class="nf-typ-topp"><span class="nf-kortbild foto" aria-hidden="true"><img src="images/balkong-racke.webp" alt="" width="144" height="144" /></span><span class="nf-typ-namn">Räcke till tak</span><div class="nf-raknare"><button type="button" data-steg="-1" aria-label="Minska räcke till tak" disabled>−</button><output>0</output><button type="button" data-steg="1" aria-label="Öka räcke till tak">+</button></div></div></div>
+        <div class="nf-typ" data-lghb="golv"><div class="nf-typ-topp"><span class="nf-kortbild foto" aria-hidden="true"><img src="images/kalk/balkong-golv-tak.webp" alt="" width="144" height="144" /></span><span class="nf-typ-namn">Golv till tak</span><div class="nf-raknare"><button type="button" data-steg="-1" aria-label="Minska golv till tak" disabled>−</button><output>0</output><button type="button" data-steg="1" aria-label="Öka golv till tak">+</button></div></div></div>
+        <div class="nf-typ" data-lghb="tak"><div class="nf-typ-topp"><span class="nf-kortbild foto" aria-hidden="true"><img src="images/kalk/balkong-racke.webp" alt="" width="144" height="144" /></span><span class="nf-typ-namn">Räcke till tak</span><div class="nf-raknare"><button type="button" data-steg="-1" aria-label="Minska räcke till tak" disabled>−</button><output>0</output><button type="button" data-steg="1" aria-label="Öka räcke till tak">+</button></div></div></div>
       </div>
       <p class="nf-fel" id="nfFelLgh" hidden>Välj storlek på lägenheten.</p>
     </section>
@@ -157,6 +157,7 @@
 
 <script src="js/postnummer.js"></script>
 
-<script src="js/boka-ny.js?v=33"></script>
+<script src="js/boka-ny.js?v=34"></script>
+<!-- snabba flikar: hämtar sidan i förväg när man pekar/trycker på en länk (Tommy 2026-12-15) --><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/.netlify/*"}}]},"eagerness":"moderate"}]}</script>
 </body>
 </html>

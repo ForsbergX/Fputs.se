@@ -38,7 +38,7 @@
   <meta name="twitter:image" content="https://fputs.se/images/og-share.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" /><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet" /></noscript>
   
   <script type="application/ld+json">
 {
@@ -424,5 +424,6 @@
 <!-- chattbot avstängd 2026-12-05: <script src="/js/chatt.js?v=120" defer></script> -->
 <!-- chattbot avstängd 2026-12-05: <script src="/js/chatt-app.js?v=2" defer></script> -->
 <script src="js/meny-scroll.js" defer></script>
+<!-- snabba flikar: hämtar sidan i förväg när man pekar/trycker på en länk (Tommy 2026-12-15) --><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/.netlify/*"}}]},"eagerness":"moderate"}]}</script>
 </body>
 </html>

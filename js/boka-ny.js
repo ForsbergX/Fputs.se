@@ -160,13 +160,13 @@
     return '<button type="button" class="nf-chip' + (vald ? ' vald' : '') + '" data-grupp="' + grupp + '" data-varde="' + varde + '">' + text + '</button>';
   }
   function rutval(n, vald) {
-    var bild = SPROJS_BILD[n] ? '<img src="images/' + SPROJS_BILD[n] + '" alt="" width="300" height="200" />' : '<span class="nf-rutval-tom">' + n + '</span>';
+    var bild = SPROJS_BILD[n] ? '<img src="images/kalk/' + SPROJS_BILD[n] + '" alt="" width="300" height="200" />' : '<span class="nf-rutval-tom">' + n + '</span>';
     return '<button type="button" class="nf-rutval' + (vald ? ' vald' : '') + '" data-grupp="rutor" data-varde="' + n + '" aria-pressed="' + vald + '">' + bild + '<span>' + n + ' rutor</span></button>';
   }
   function ritaUterum(t, v) {
     var n = v.tak + v.golv + v.tri;
-    if (!v.oppen && !n) return '<div class="nf-typ nf-uterum-stangd" data-typ="' + t.id + '"><button type="button" class="nf-typ-topp nf-ut-oppna" data-utoppna="1" aria-expanded="false"><span class="nf-kortbild foto nf-ut-tumme" aria-hidden="true"><img src="images/' + t.bild + '" alt="" width="144" height="144" /></span><span class="nf-typ-namn">' + t.namn + '<small>Tryck för att räkna glasen</small></span><span class="nf-ut-pil" aria-hidden="true"></span></button></div>';
-    return '<div class="nf-typ nf-uterum' + (n ? ' aktiv' : '') + '" data-typ="' + t.id + '"><div class="nf-ut-bild"><img src="images/' + t.bild + '" alt="' + t.alt + '" width="' + t.w + '" height="' + t.h + '" />' +
+    if (!v.oppen && !n) return '<div class="nf-typ nf-uterum-stangd" data-typ="' + t.id + '"><button type="button" class="nf-typ-topp nf-ut-oppna" data-utoppna="1" aria-expanded="false"><span class="nf-kortbild foto nf-ut-tumme" aria-hidden="true"><img src="images/kalk/' + t.bild + '" alt="" width="144" height="144" /></span><span class="nf-typ-namn">' + t.namn + '<small>Tryck för att räkna glasen</small></span><span class="nf-ut-pil" aria-hidden="true"></span></button></div>';
+    return '<div class="nf-typ nf-uterum' + (n ? ' aktiv' : '') + '" data-typ="' + t.id + '"><div class="nf-ut-bild"><img src="images/kalk/' + t.bild + '" alt="' + t.alt + '" width="' + t.w + '" height="' + t.h + '" />' +
       t.rum.map(function (r, i) { return '<span class="nf-ut-pin" style="left:' + r.x + '%;top:' + r.y + '%" aria-hidden="true">' + (i + 1) + '</span>'; }).join('') +
       '</div><button type="button" class="nf-ut-namn-knapp" data-utoppna="0" aria-expanded="true"><span class="nf-typ-namn nf-ut-namn">' + t.namn + '<small>Räkna glasen – siffrorna visar var de sitter</small></span>' + (n ? '' : '<span class="nf-ut-pil upp" aria-hidden="true"></span>') + '</button>' +
       t.rum.map(function (r, i) { var a = v[r.k];
@@ -179,7 +179,7 @@
     var sidval = VAR[t.id] === SIDVAL;
     var stangdText = t.sprojs ? 'Tryck för att välja antal rutor' : t.storlekar ? 'Tryck för att välja storlek' : sidval ? 'Tryck för att välja 2 eller 4 sidor' : 'Tryck för att välja sort';
     var topp = function (oppna, text, pil) {
-      return '<button type="button" class="nf-typ-topp nf-ut-oppna" data-utoppna="' + oppna + '" aria-expanded="' + (oppna === '0') + '">' + (FOTO[t.id] ? '<span class="nf-kortbild foto nf-ut-tumme" aria-hidden="true"><img src="images/' + FOTO[t.id] + '" alt="" width="144" height="144" /></span>' : '<span class="nf-kortbild nf-ut-tumme" aria-hidden="true"><svg viewBox="0 0 48 48">' + IKON[t.id] + '</svg></span>') + '<span class="nf-typ-namn">' + (t.visa || t.namn) + '<small>' + text + '</small></span>' + (pil ? '<span class="nf-ut-pil' + (oppna === '0' ? ' upp' : '') + '" aria-hidden="true"></span>' : '') + '</button>';
+      return '<button type="button" class="nf-typ-topp nf-ut-oppna" data-utoppna="' + oppna + '" aria-expanded="' + (oppna === '0') + '">' + (FOTO[t.id] ? '<span class="nf-kortbild foto nf-ut-tumme" aria-hidden="true"><img src="images/kalk/' + FOTO[t.id] + '" alt="" width="144" height="144" /></span>' : '<span class="nf-kortbild nf-ut-tumme" aria-hidden="true"><svg viewBox="0 0 48 48">' + IKON[t.id] + '</svg></span>') + '<span class="nf-typ-namn">' + (t.visa || t.namn) + '<small>' + text + '</small></span>' + (pil ? '<span class="nf-ut-pil' + (oppna === '0' ? ' upp' : '') + '" aria-hidden="true"></span>' : '') + '</button>';
     };
     if (!v.oppen && !n) return '<div class="nf-typ nf-uterum-stangd" data-typ="' + t.id + '">' + topp('1', stangdText, true) + '</div>';
     var extra = '';
@@ -191,7 +191,7 @@
     return '<div class="nf-typ nf-balkong' + (n ? ' aktiv' : '') + '" data-typ="' + t.id + '">' + topp('0', 'Tryck + på det du har', !n) + extra +
       '<div class="nf-rutval-lista nf-balkval' + (t.storlekar ? ' nf-panoval' : '') + '">' + VAR[t.id].map(function (x) {
         var a = v[x.k];
-        return '<div class="nf-rutval nf-bsort' + (x.bild ? '' : ' nf-bsort-text') + (a ? ' vald' : '') + '">' + (x.bild ? '<img src="images/' + x.bild + '" alt="" width="300" height="200" />' : '') + '<span>' + x.text + (x.under ? '<small>' + x.under + '</small>' : '') + '</span>' +
+        return '<div class="nf-rutval nf-bsort' + (x.bild ? '' : ' nf-bsort-text') + (a ? ' vald' : '') + '">' + (x.bild ? '<img src="images/kalk/' + x.bild + '" alt="" width="300" height="200" />' : '') + '<span>' + x.text + (x.under ? '<small>' + x.under + '</small>' : '') + '</span>' +
           '<div class="nf-raknare"><button type="button" data-bsteg="-1" data-bk="' + x.k + '" aria-label="Minska ' + x.text + '"' + (a ? '' : ' disabled') + '>−</button><output>' + a + '</output><button type="button" data-bsteg="1" data-bk="' + x.k + '" aria-label="Öka ' + x.text + '">+</button></div></div>';
       }).join('') + '</div></div>';
   }
@@ -203,7 +203,7 @@
       if (v.antal) {
         {
           if (t.sprojs) html += '<p class="nf-notis">Spröjsade fönster räknar vi gärna på innan du får ett fast pris.</p>';
-          if (t.storlekar) html += '<img class="nf-stor-bild" src="images/' + FOTO[t.id] + '" alt="" width="600" height="370" />' +
+          if (t.storlekar) html += '<img class="nf-stor-bild" src="images/kalk/' + FOTO[t.id] + '" alt="" width="600" height="370" />' +
             '<p class="nf-chips-rubrik">Ungefär hur stora är glasen?</p><div class="nf-chips">' +
             Object.keys(PANORAMA).map(function (k) { return chip('storlek', k, PANORAMA[k].text, v.storlek === k); }).join('') + '</div>';
           if (!t.tvaSidor) html += '<p class="nf-chips-rubrik">Hur många sidor ska putsas?</p><div class="nf-chips">' +
@@ -212,7 +212,7 @@
             [2, 3, 4, 6, 8].map(function (n) { return rutval(n, v.rutor === n); }).join('') + '</div>';
         }
       }
-      return '<div class="nf-typ' + (v.antal ? ' aktiv' : '') + '" data-typ="' + t.id + '"><div class="nf-typ-topp">' + (FOTO[t.id] ? '<span class="nf-kortbild foto" aria-hidden="true"><img src="images/' + FOTO[t.id] + '" alt="" width="300" height="200" /></span>' : '<span class="nf-kortbild" aria-hidden="true"><svg viewBox="0 0 48 48">' + IKON[t.id] + '</svg></span>') + '<span class="nf-typ-namn">' + (t.visa || t.namn) + '</span>' +
+      return '<div class="nf-typ' + (v.antal ? ' aktiv' : '') + '" data-typ="' + t.id + '"><div class="nf-typ-topp">' + (FOTO[t.id] ? '<span class="nf-kortbild foto" aria-hidden="true"><img src="images/kalk/' + FOTO[t.id] + '" alt="" width="300" height="200" /></span>' : '<span class="nf-kortbild" aria-hidden="true"><svg viewBox="0 0 48 48">' + IKON[t.id] + '</svg></span>') + '<span class="nf-typ-namn">' + (t.visa || t.namn) + '</span>' +
         '<div class="nf-raknare"><button type="button" data-steg="-1" aria-label="Minska ' + t.namn + '"' + (v.antal ? '' : ' disabled') + '>−</button>' +
         '<output>' + v.antal + '</output><button type="button" data-steg="1" aria-label="Öka ' + t.namn + '">+</button></div></div>' + html + '</div>';
     }).join('');

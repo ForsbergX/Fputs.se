@@ -1631,7 +1631,7 @@
 .fh-lager-glod{display:none}
 .fh-lager-botten{left:0;right:0;bottom:0;height:144px;background:linear-gradient(to top,#080706 0%,rgba(8,7,6,.55) 50%,rgba(8,7,6,0) 100%)}
 .fh-text{position:relative;width:100%;max-width:1240px;margin:0 auto;padding:0 16px}
-html body .fh h1{margin:0;font-family:Outfit,"Inter Tight",sans-serif;font-weight:700;font-size:30.72px;line-height:1.11;letter-spacing:-.015em;text-transform:uppercase;color:rgba(255,255,255,.94);text-shadow:none;text-align:left}
+html body .fh .fh-osynlig{margin:0;font-family:Outfit,"Inter Tight",sans-serif;font-weight:700;font-size:30.72px;line-height:1.11;letter-spacing:-.015em;text-transform:uppercase;color:rgba(255,255,255,.94);text-shadow:none;text-align:left}
 .fh-rad{display:block;background:linear-gradient(#fff 0%,#faf8f4 58%,#ded6c8 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 html body .fh p{margin:20px 0 0;max-width:328px;font-family:Inter,system-ui,sans-serif;font-size:15.68px;line-height:1.6;font-weight:400;color:#DFD8CC;text-shadow:none}
 .fh-knapp{display:inline-flex;align-items:center;gap:12px;margin-top:28px;height:58px;padding:0 26px;border-radius:8px;background:#d1101f;color:#fff;font-family:"Inter Tight",Inter,sans-serif;font-size:12.48px;font-weight:600;letter-spacing:.14em;text-decoration:none;box-shadow:0 10px 30px -10px rgba(209,16,31,.65)}
@@ -1661,14 +1661,14 @@ html body .fh p{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.7)}
 @media (min-width:768px){
   .fh{min-height:max(720px,100svh);padding:128px 0 28px;margin-top:-66px}
   .fh-bild{left:46%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
-  html body .fh h1{max-width:704px}
+  html body .fh .fh-osynlig{max-width:704px}
   .fh-bild img{object-position:50% 0%;filter:brightness(1.3) contrast(1.05) saturate(1)}
   .fh-lager-topp{height:128px;background:linear-gradient(rgba(8,7,6,.85) 0%,rgba(8,7,6,.3) 50%,rgba(8,7,6,0) 100%)}
   .fh-lager-sida{background:linear-gradient(84deg,#080706 32%,rgba(10,8,6,.92) 41%,rgba(10,8,6,.42) 51%,rgba(8,7,6,.12) 64%,rgba(8,7,6,.08) 100%)}
   .fh-lager-glod{display:block;inset:0;background:radial-gradient(46% 52% at 24% 48%,rgba(209,16,31,.10) 0%,rgba(0,0,0,0) 72%)}
   .fh-lager-botten{height:160px;background:linear-gradient(to top,rgba(8,7,6,.9) 0%,rgba(8,7,6,.45) 50%,rgba(8,7,6,0) 100%)}
   .fh-text{padding:0 32px}
-  html body .fh h1{font-size:clamp(30.72px,4.15vw,60px)}
+  html body .fh .fh-osynlig{font-size:clamp(30.72px,4.15vw,60px)}
   html body .fh p{margin-top:24px;max-width:528px;font-size:18.56px;line-height:1.65}
 }
 /* Google-rad och kundrad i toppen, som bgbygger (2026-11-26) */
@@ -1729,7 +1729,7 @@ html body #se-mig-jobba .case-kort h3{font-family:"Inter Tight",Inter,sans-serif
 html body #se-mig-jobba .case-kort p{font-size:14px;color:rgba(0,0,0,.55)!important;margin:2px 0 0;text-shadow:none!important}
 @media(min-width:820px){html body #se-mig-jobba{font-size:17px}#se-mig-jobba .smj-wrap{padding:0 32px}#se-mig-jobba .case-topp{flex-direction:row;justify-content:space-between;align-items:flex-end}#se-mig-jobba .case-kort{flex-basis:min(420px,32%)}#se-mig-jobba .case-spar{padding-left:max(16px,calc((100% - 1200px)/2))}}
 </style>
-<link rel="stylesheet" href="css/vit-start.css?v=15" />
+<link rel="stylesheet" href="css/vit-start.css?v=16" />
 </head>
 <body>
 <!-- NAV -->
@@ -1755,7 +1755,7 @@ html body #se-mig-jobba .case-kort p{font-size:14px;color:rgba(0,0,0,.55)!import
   <div class="fh-lager fh-lager-glod"></div>
   <div class="fh-lager fh-lager-botten"></div>
   <div class="fh-text">
-    <h1 class="fh-osynlig"><span class="fh-rad fh-accent">Fönsterputs i Gräshagen.</span><span class="fh-rad">Från bokning till resultat.</span></h1>
+    <div class="fh-osynlig" aria-hidden="true"><span class="fh-rad fh-accent">Fönsterputs i Gräshagen.</span><span class="fh-rad">Från bokning till resultat.</span></div>
     <style>@media(min-width:1000px){html body .fh .fh-blokk{max-width:1196px!important;padding:0 32px!important;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:72px;align-items:start;grid-template-rows:auto 1fr}html body .fh .fh-blokk .fh-rubrik{grid-row:1!important}html body .fh .fh-blokk .fh-ingress{grid-row:2!important;align-self:start}html body .fh .fh-blokk .fh-rubrik,html body .fh .fh-blokk .fh-ingress{grid-column:1!important;max-width:none!important;padding:0!important}html body .fh .fh-blokk .fh-bockar{grid-column:2;grid-row:1/span 2;max-width:none!important;padding:0!important;margin-top:24px!important}html body .fh a.fh-google.fh-google{justify-self:start!important;margin-left:max(32px,calc(50% - 566px))!important}} /* två kolumner på dator (Tommy 2026-12-13) */</style><style>html body .fh .fh-blokk{grid-area:5/1;justify-self:center;width:100%;max-width:760px;text-align:left}html body .fh .fh-blokk p{margin-top:14px!important}</style><div class="fh-blokk"><!--topptext-->
     <style>html body .fh .fh-rubrik{margin:18px 0 0;padding:0 22px;font:700 clamp(30px,7.6vw,44px)/1.1 Figtree,system-ui,sans-serif;letter-spacing:-.035em;color:#111!important;text-shadow:none!important}
 html body .fh p.fh-ingress{font-weight:600!important;color:#222!important;margin-top:14px!important}
@@ -1764,7 +1764,7 @@ html body .fh .fh-bockar li{display:flex;gap:10px;align-items:flex-start;font:40
 html body .fh .fh-bockar svg{flex:none;width:20px;height:20px;margin-top:3px;color:#D1101F}
 html body .fh .fh-bockar{gap:14px!important}html body .fh .fh-bockar li{font-size:16px!important;line-height:1.55!important}html body .fh .fh-bockar b{color:#111}
 @media(min-width:768px){html body .fh .fh-rubrik,html body .fh .fh-bockar{max-width:640px}}</style>
-    <h2 class="fh-rubrik">Dags för fönsterputs i Gräshagen?</h2>
+    <h1 class="fh-rubrik">Dags för fönsterputs i Gräshagen?</h1>
     <p class="fh-ingress">Smutsiga fönster tar ljuset från ditt hem. Vi på Forsbergs Fönsterputs är din fönsterputsare i Gräshagen – vi utför professionell fönsterputsning in- och utvändigt för villor, lägenheter och företag. Du får ett fast pris innan vi börjar, RUT-avdraget dras direkt på fakturan och du betalar först när du är nöjd. Välj tjänst nedan och räkna ut ditt pris direkt.</p>
     <ul class="fh-bockar"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Kvalitet du ser direkt:</b> Vi gör varje fönsterputs lika noggrant, oavsett hur stort jobbet är, med professionella produkter och beprövade tekniker. Blir du inte nöjd kommer vi tillbaka och åtgärdar det kostnadsfritt.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Rätt metod för varje fönster:</b> Vi kan olika fönstertyper, glas och ytor, och vi väljer den fönstertvätt som passar ditt hem eller din lokal bäst.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Service efter dina önskemål:</b> Vi lyssnar på vad du behöver och anpassar fönsterputsningen efter dig, både tider och omfattning. Du har en fast kontaktperson hela vägen.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Tryggt och försäkrat:</b> Vi har ansvarsförsäkring hos Trygg-Hansa, så eventuella skador i samband med jobbet är täckta.</span></li></ul>
     <!--/topptext--></div>
@@ -2775,24 +2775,6 @@ html body #pris-offert:has(#priskoll) #snabb-offert .sf-pris{display:none!import
 
 <link rel="stylesheet" href="css/bortlyft-stil.css?v=12" />
 <!-- Fast bottenrad på mobil: Räkna ut pris + telefon, Bortlyft-stil (Tommy 2026-12-05) -->
-<style>
-.fp-botten{display:none}
-@media(max-width:768px){
-  html body .fp-botten{display:flex!important;align-items:center;gap:8px;position:fixed!important;top:auto!important;left:12px!important;right:12px!important;width:auto!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;z-index:880;margin:0!important;padding:7px;border-radius:999px;background:#F7F7F7;border:1px solid #E2E2E2;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);font-family:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
-  .fp-botten a{display:flex;align-items:center;justify-content:center;height:54px;border-radius:999px;text-decoration:none;-webkit-tap-highlight-color:transparent}
-  .fp-botten-pris{flex:1;background:#D1101F;color:#fff!important;font-size:18px;font-weight:700}
-  .fp-botten-pris:active{background:#A80D19}
-  .fp-botten-tel{flex:0 0 54px;width:54px;background:#111;color:#fff!important}
-  .fp-botten-tel svg{width:24px;height:24px}
-  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-  html body .fc-knapp{bottom:calc(92px + env(safe-area-inset-bottom))!important}
-  html body .fc-puff{bottom:calc(160px + env(safe-area-inset-bottom))!important}
-  html body.fp-panel-open .fp-botten{display:none}
-}
-</style>
-<div class="fp-botten" role="navigation" aria-label="Snabbval">
-  <a class="fp-botten-pris" href="/boka">Räkna ut pris</a>
-  <a class="fp-botten-tel" href="tel:+46793463964" aria-label="Ring 079-346 39 64"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
-</div>
+<!-- snabba flikar: hämtar sidan i förväg när man pekar/trycker på en länk (Tommy 2026-12-15) --><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/.netlify/*"}}]},"eagerness":"moderate"}]}</script>
 </body>
 </html>

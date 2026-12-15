@@ -39,7 +39,7 @@
   <meta name="twitter:image" content="https://fputs.se/images/og-share.jpg" />
   <meta name="robots" content="noindex, follow" />
   
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" /><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="styles.css">
   <style>#nl-badge-frame{display:none !important;}</style>
   <link rel="stylesheet" href="css/sidfot.css" />
@@ -80,7 +80,7 @@
     <div style="display:flex;flex-direction:column;gap:36px;">
 
       <div>
-        <p class="section-sub" style="text-align:left;margin:0;">Dessa villkor gäller vid köp av fönsterputs och solcellstvätt från Tommy Forsberg, som driver verksamhet under firman Forsbergs Fönsterputs (enskild firma) i Jönköping ("vi"/"oss"), till dig som konsument ("Kunden"). Villkoren kompletteras av konsumentskyddande lagstiftning, bland annat konsumenttjänstlagen och lagen om distansavtal och avtal utanför affärslokaler. Mer information finns hos Konsumentverket, konsumentverket.se.</p>
+        <p class="section-sub" style="text-align:left;margin:0;">Dessa villkor gäller vid köp av fönsterputs och solcellstvätt från Forsbergs Fönsterputs AB (org.nr 559612-9832) i Jönköping ("vi"/"oss"), till dig som konsument ("Kunden"). Villkoren kompletteras av konsumentskyddande lagstiftning, bland annat konsumenttjänstlagen och lagen om distansavtal och avtal utanför affärslokaler. Mer information finns hos Konsumentverket, konsumentverket.se.</p>
       </div>
 
       <div>
@@ -151,7 +151,7 @@
 
       <div>
         <h2 class="fordelar-title" style="font-size:20px;margin-bottom:12px;">13. Kontakt</h2>
-        <p class="section-sub" style="text-align:left;margin:0;">Tommy Forsberg, Forsbergs Fönsterputs (enskild firma), Jönköping.<br>Telefon: <a href="tel:+46793463964" style="color:var(--accent);text-decoration:underline;">079-346 39 64</a><br>E-post: <a href="mailto:kontakt@fputs.se" style="color:var(--accent);text-decoration:underline;">kontakt@fputs.se</a></p>
+        <p class="section-sub" style="text-align:left;margin:0;">Forsbergs Fönsterputs AB, org.nr 559612-9832, Jönköping.<br>Telefon: <a href="tel:+46793463964" style="color:var(--accent);text-decoration:underline;">079-346 39 64</a><br>E-post: <a href="mailto:kontakt@fputs.se" style="color:var(--accent);text-decoration:underline;">kontakt@fputs.se</a></p>
       </div>
 
       <p style="color:rgba(255,255,255,0.4);font-size:12px;margin-top:12px;">Senast uppdaterad: augusti 2026.</p>
@@ -462,5 +462,6 @@
 <!-- chattbot avstängd 2026-12-05: <script src="/js/chatt.js?v=120" defer></script> -->
 <!-- chattbot avstängd 2026-12-05: <script src="/js/chatt-app.js?v=2" defer></script> -->
 <script src="js/meny-scroll.js" defer></script>
+<!-- snabba flikar: hämtar sidan i förväg när man pekar/trycker på en länk (Tommy 2026-12-15) --><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/.netlify/*"}}]},"eagerness":"moderate"}]}</script>
 </body>
 </html>
