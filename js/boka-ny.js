@@ -45,7 +45,7 @@
   // Fönsterräknaren borttagen 2026-12-18: villa väljer storlek S/M/L, bara de här tre korten är kvar
   var TYPER = ALLA_TYPER.filter(function (t) { return t.id === 'B' || t.id === 'UT' || t.id === 'VH'; });
   var STORLEK = {
-    S: { namn: 'Liten villa', text: 'Upp till 12 fönster', lo: 575, hi: 750 },
+    S: { namn: 'Liten villa', text: 'Upp till 12 fönster', lo: 750, hi: 750 }, // fast 750 kr (Tommy 2026-12-18)
     M: { namn: 'Mellanvilla', text: '13–21 fönster', lo: 750, hi: 1100 },
     L: { namn: 'Stor villa', text: '22 fönster eller fler', lo: 1100, hi: 2400, plus: true }
   };
@@ -108,7 +108,8 @@
     var avgift = sz ? FRAMKORNING : 0;
     return { villa: true, antal: 0, balkong: b.antal + utGlas, fast: 0, extra: extra, lo: lo, hi: hi, plus: sz && sz.plus, putsning: lo, karm: 0, avgift: avgift, total: lo };
   }
-  function spann(p) { return p.lo.toLocaleString('sv-SE') + '–' + p.hi.toLocaleString('sv-SE') + (p.plus ? '+' : '') + ' kr'; }
+  function kr(lo, hi, plus) { return lo === hi ? lo.toLocaleString('sv-SE') + ' kr' : lo.toLocaleString('sv-SE') + '–' + hi.toLocaleString('sv-SE') + (plus ? '+' : '') + ' kr'; }
+  function spann(p) { return kr(p.lo, p.hi, p.plus); }
   function harValt() { return !!villa.storlek; }
   function beskrivning(p) {
     var sz = STORLEK[villa.storlek];
@@ -276,7 +277,7 @@
       if (lgh.tak) html += drad('Balkong räcke till tak, ' + lgh.tak + ' glas', kr(lgh.tak * 20));
     } else {
       var sz = STORLEK[villa.storlek];
-      if (sz) html += drad(sz.namn + ' (' + sz.text.toLowerCase() + ')', sz.lo.toLocaleString('sv-SE') + '–' + sz.hi.toLocaleString('sv-SE') + (sz.plus ? '+' : '') + ' kr');
+      if (sz) html += drad(sz.namn + ' (' + sz.text.toLowerCase() + ')', kr(sz.lo, sz.hi, sz.plus));
       TYPER.forEach(function (t) {
         var v = val[t.id];
         if (t.uterum) { t.rum.forEach(function (r) { if (v[r.k]) html += drad(t.namn + ': ' + r.namn.toLowerCase() + ', ' + v[r.k] + ' glas', kr(v[r.k] * r.kr)); }); return; }
