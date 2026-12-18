@@ -30,7 +30,7 @@
   var FASTPRIS = { T: { s2: 60, s4: 80 }, D: { s2: 40, s4: 60 } };
   var PANORAMA = { liten: { text: 'ca 1 × 2 m', min: 4 }, mellan: { text: 'ca 2 × 2,5 m', min: 8 }, stor: { text: 'Större än 2 × 2,5 m', min: 12 } }; // 12 min: Tommy 2026-11-19
   var FOTO = { L1: "fonster-1-luft.jpg", L2: "fonster-2-luft.jpg", P: "panorama-helt.webp", O: "fonster-overliggande.webp", B: "altan-racke.webp", U: "fonster-underliggande.webp", S: "sprojs-4.webp" }; // riktiga bilder i korten (ikoner tills bild finns)
-  var TYPER = [
+  var ALLA_TYPER = [
     { id: 'L1', namn: '1-luft utan spröjs', min: [2, 4] }, // tider från TIDER.md (Tommy 2026-11-19: bild på 1-luft)
     { id: 'L2', namn: '2-luft utan spröjs', min: [4, 8] },
     { id: 'P', namn: 'Panoramafönster', visa: 'Panorama­fönster', min: [8, 8], tvaSidor: true, storlekar: true }, // 8 min per glas (TIDER.md), alltid 2 sidor, räknas styckvis (Tommy 2026-11-19)
@@ -39,10 +39,17 @@
     { id: 'U', namn: 'Underliggande fönster', visa: 'Under­liggande fönster', min: [3, 10] }, // tider från TIDER.md (Tommy 2026-11-19: bild)
     { id: 'T', namn: 'Takfönster', fast: true },
     { id: 'D', namn: 'Balkongdörr', fast: true },
-    { id: 'B', namn: 'Altanräcke eller balkong', balkong: true },
-    { id: 'UT', namn: 'Uterum', uterum: true, rum: UTERUM, bild: 'uterum.webp', alt: 'Uterum med takglas, glas från golv till tak och små trianglar', w: 724, h: 543 },
-    { id: 'VH', namn: 'Växthus', uterum: true, rum: VAXTHUS, bild: 'vaxthus.webp', alt: 'Växthus i glas med takglas, väggar och gavlar', w: 768, h: 512 }
+    { id: 'B', namn: 'Altanräcke eller balkong', balkong: true }
+    // Uterum och växthus borttagna (Tommy 2026-12-18)
   ];
+  // Fönsterräknaren borttagen 2026-12-18: villa väljer storlek S/M/L, bara de här tre korten är kvar
+  var TYPER = ALLA_TYPER.filter(function (t) { return t.id === 'B' || t.id === 'UT' || t.id === 'VH'; });
+  var STORLEK = {
+    S: { namn: 'Liten villa', text: 'Upp till 12 fönster', lo: 575, hi: 750 },
+    M: { namn: 'Mellanvilla', text: '13–21 fönster', lo: 750, hi: 1100 },
+    L: { namn: 'Stor villa', text: '22 fönster eller fler', lo: 1100, hi: 2400, plus: true }
+  };
+  var villa = { storlek: '', sprojs: '' };
   var val = {};
   // Spröjs, panorama och altan/balkong: eget antal per sort, kunden trycker + direkt på sin sort (Tommy 2026-11-26)
   var VAR = {
@@ -73,6 +80,7 @@
   function lista() {
     if (typ === 'sol') return ['typ', 'extra', 'tid', 'uppgifter', 'oversikt', 'tack'];
     return typ === 'lgh' ? ['typ', 'lagenhet', 'extra', 'tid', 'uppgifter', 'oversikt', 'tack']
+      : villa.sprojs === 'Ja' ? ['typ', 'fonster', 'bilder', 'tack']
       : ['typ', 'fonster', 'extra', 'tid', 'uppgifter', 'oversikt', 'tack'];
   }
 
@@ -91,52 +99,26 @@
     return t.min[fyra ? 1 : 0];
   }
   function rakna() {
-    var antal = 0, minuter = 0;
-    var utat = st.special === 'Ja' && st.utat;
-    TYPER.forEach(function (t) {
-      if (t.balkong || t.uterum || t.fast) return;
-      var v = val[t.id];
-      if (VAR[t.id]) {
-        // samma minuter som förut, men per sort (rutor/storlek)
-        v.antal = vSum(t.id);
-        var fyra = !t.tvaSidor && (utat || v.sidor === 4);
-        VAR[t.id].forEach(function (x) {
-          var n = x.k.slice(1);
-          var m = t.sprojs ? SPROJS_MIN[n] * (fyra ? 2 : 1) : t.storlekar ? PANORAMA[n].min : t.min[(utat || x.k === 's4') ? 1 : 0];
-          minuter += v[x.k] * m;
-        });
-        antal += v.antal;
-        return;
-      }
-      antal += v.antal;
-      minuter += v.antal * minPerFonster(t, v, utat);
-    });
-    if (utat) minuter *= 1.15; // Öppnas utåt: +15 % per fönster ovanpå 4 sidor (Tommy 2026-12-03)
-    var hoga = st.special === 'Ja' && st.hoga;
-    var hus = 0;
-    if (antal > 0) {
-      var extra = antal > INGAR_FONSTER ? minuter * (antal - INGAR_FONSTER) / antal * TIMPRIS_15 / 90 : 0;
-      var fonsterPris = extra > 0 ? Math.ceil((TIMPRIS_15 + extra) / 10) * 10 - 1 : TIMPRIS_15;
-      hus = Math.max(fonsterPris, tidsPris(minuter + (hoga ? HOGA_MIN : 0)));
-    }
     var b = val.B;
     b.antal = bSum(b);
-    var utGlas = 0, balkong = Object.keys(BALKONG).reduce(function (s, k) { return s + b[k] * BALKONG[k].kr; }, 0);
-    var fast = 0;
-    TYPER.forEach(function (t) { if (!t.fast) return; var v = val[t.id]; v.antal = vSum(t.id, v); fast += v.antal; VAR[t.id].forEach(function (x) { balkong += v[x.k] * FASTPRIS[t.id][x.k]; }); });
-    TYPER.forEach(function (t) { if (!t.uterum) return; var u = val[t.id]; t.rum.forEach(function (r) { utGlas += u[r.k]; balkong += u[r.k] * r.kr; }); });
-    var putsning = hus + balkong > 0 ? Math.max(hus + balkong, MIN_PRIS) : 0;
-    var karm = st.karm ? Math.round(putsning * KARM_ANDEL) : 0;
-    var avgift = putsning ? FRAMKORNING : 0;
-    return { antal: antal, balkong: b.antal + utGlas, fast: fast, putsning: putsning, karm: karm, avgift: avgift, total: putsning + karm + avgift };
+    var utGlas = 0, extra = Object.keys(BALKONG).reduce(function (s, k) { return s + b[k] * BALKONG[k].kr; }, 0);
+    TYPER.forEach(function (t) { if (!t.uterum) return; var u = val[t.id]; t.rum.forEach(function (r) { utGlas += u[r.k]; extra += u[r.k] * r.kr; }); });
+    var sz = STORLEK[villa.storlek];
+    var lo = sz ? sz.lo + extra : 0, hi = sz ? sz.hi + extra : 0;
+    var avgift = sz ? FRAMKORNING : 0;
+    return { villa: true, antal: 0, balkong: b.antal + utGlas, fast: 0, extra: extra, lo: lo, hi: hi, plus: sz && sz.plus, putsning: lo, karm: 0, avgift: avgift, total: lo };
   }
-  function harValt() { var p = rakna(); return p.antal + p.balkong + p.fast > 0; }
+  function spann(p) { return p.lo.toLocaleString('sv-SE') + '–' + p.hi.toLocaleString('sv-SE') + (p.plus ? '+' : '') + ' kr'; }
+  function harValt() { return !!villa.storlek; }
   function beskrivning(p) {
+    var sz = STORLEK[villa.storlek];
     var delar = ['En gång'];
+    if (sz) delar.push('Storlek: ' + sz.namn + ' (' + sz.text.toLowerCase() + ')');
+    if (villa.sprojs) delar.push('Spröjs: ' + villa.sprojs.toLowerCase());
     TYPER.forEach(function (t) {
       var v = val[t.id];
-      if (!v.antal) return;
       if (t.uterum) { if (v.tak + v.golv + v.tri) delar.push(t.namn + ': ' + t.rum.filter(function (r) { return v[r.k]; }).map(function (r) { return r.namn.toLowerCase() + ' ' + v[r.k] + ' st'; }).join(', ')); return; }
+      if (!v.antal) return;
       if (t.balkong) delar.push('Altan/balkong: ' + Object.keys(BALKONG).filter(function (k) { return v[k]; }).map(function (k) { return BALKONG[k].namn.toLowerCase() + ' ' + v[k] + ' rutor'; }).join(', '));
       else if (VAR[t.id]) delar.push(t.namn + ': ' + VAR[t.id].filter(function (x) { return v[x.k]; }).map(function (x) { return x.text + ' ' + v[x.k] + ' st'; }).join(', ') + (t.sprojs ? ', ' + v.sidor + ' sidor' : ''));
       else delar.push(t.namn + ', ' + v.sidor + ' sidor: ' + v.antal + ' st');
@@ -239,7 +221,25 @@
     if (harValt()) document.getElementById('nfFelFonster').hidden = true;
   });
 
-  // ---- Specialfönster och tillval ----
+  // ---- Storlek och spröjs (villa) ----
+  document.querySelectorAll('[data-villa-storlek]').forEach(function (k) {
+    k.addEventListener('click', function () {
+      villa.storlek = k.getAttribute('data-villa-storlek');
+      document.querySelectorAll('[data-villa-storlek]').forEach(function (x) { x.classList.toggle('vald', x === k); });
+      document.getElementById('nfFelFonster').hidden = true;
+      uppdatera();
+    });
+  });
+  document.querySelectorAll('[data-sprojs]').forEach(function (k) {
+    k.addEventListener('click', function () {
+      villa.sprojs = k.getAttribute('data-sprojs');
+      document.querySelectorAll('[data-sprojs]').forEach(function (x) { x.classList.toggle('vald', x === k); });
+      document.getElementById('nfFelSprojs').hidden = true;
+      uppdatera();
+    });
+  });
+
+  // ---- Specialfönster och tillval (borttagna från sidan 2026-12-18) ----
   document.querySelectorAll('[data-special]').forEach(function (k) {
     k.addEventListener('click', function () {
       st.special = k.getAttribute('data-special');
@@ -262,6 +262,7 @@
 
   // ---- Pris i bottenraden ----
   var prisEl = document.getElementById('nfPris');
+  var prisEtikett = document.querySelector('#nfDetaljKnapp small').firstChild;
   // ---- Visa detaljer i nedre raden (Tommy 2026-11-19) ----
   var detaljOppen = false;
   var storSkarm = window.matchMedia('(min-width: 1000px)'); // dator: sammanställningen syns alltid till höger
@@ -274,6 +275,8 @@
       if (lgh.golv) html += drad('Balkong golv till tak, ' + lgh.golv + ' glas', kr(lgh.golv * 40));
       if (lgh.tak) html += drad('Balkong räcke till tak, ' + lgh.tak + ' glas', kr(lgh.tak * 20));
     } else {
+      var sz = STORLEK[villa.storlek];
+      if (sz) html += drad(sz.namn + ' (' + sz.text.toLowerCase() + ')', sz.lo.toLocaleString('sv-SE') + '–' + sz.hi.toLocaleString('sv-SE') + (sz.plus ? '+' : '') + ' kr');
       TYPER.forEach(function (t) {
         var v = val[t.id];
         if (t.uterum) { t.rum.forEach(function (r) { if (v[r.k]) html += drad(t.namn + ': ' + r.namn.toLowerCase() + ', ' + v[r.k] + ' glas', kr(v[r.k] * r.kr)); }); return; }
@@ -283,6 +286,12 @@
         if (VAR[t.id]) { VAR[t.id].forEach(function (x) { if (v[x.k]) html += drad(t.namn + (t.sprojs ? ' (' + x.text + '), ' + v.sidor + ' sidor' : x.under ? ', ' + x.text : ' (' + x.text + ')'), v[x.k] + ' st'); }); return; }
         html += drad(t.namn + (t.tvaSidor ? '' : ', ' + v.sidor + ' sidor'), v.antal + ' st');
       });
+    }
+    if (p.villa) {
+      html += '<hr />' + drad('Inställelseavgift (ej RUT)', kr(p.avgift));
+      html += drad('Uppskattat efter RUT', spann(p), 'nf-d-total');
+      html += '<p class="nf-d-liten">Du får alltid ett fast pris innan vi börjar.</p>';
+      el.innerHTML = html; return;
     }
     html += '<hr />' + drad('Fönsterputs (före RUT)', kr(p.putsning * 2));
     if (p.karm) html += drad('Karmtvätt (före RUT)', kr(p.karm * 2));
@@ -309,7 +318,8 @@
     var p = prisNu();
     document.getElementById('nfBotten').classList.toggle('har-pris', !p.sol && p.total > 0);
     visaDetaljer(detaljOppen);
-    prisEl.textContent = p.sol ? 'Fast pris innan vi kommer' : p.total ? kr(p.total) : 'Välj för att se pris';
+    prisEl.textContent = p.sol ? 'Fast pris innan vi kommer' : p.villa && p.total ? spann(p) : p.total ? kr(p.total) : 'Välj för att se pris';
+    prisEtikett.nodeValue = p.villa ? 'Uppskattat pris efter RUT ' : 'Totalt efter RUT ';
     prisEl.classList.toggle('tom', !p.total);
     return p;
   }
@@ -332,6 +342,16 @@
         rad('Önskade tider', esc(tid.trim()) || '–') +
         rad('Adress', f('gata').value.trim() + ', ' + f('postnummer').value.trim() + ' ' + f('ort').value.trim()) +
         rad('Pris', 'Fast pris innan vi kommer', 'nf-o-total');
+      return;
+    }
+    if (p.villa) {
+      var sz = STORLEK[villa.storlek];
+      document.getElementById('nfOversikt').innerHTML = rad('Hus', sz.namn + ' (' + sz.text.toLowerCase() + ')') +
+        (p.extra ? rad('Altan', kr(p.extra)) : '') +
+        rad('Inställelseavgift (ej RUT)', kr(p.avgift)) +
+        rad('Önskade tider', esc(tid.trim()) || '–') +
+        rad('Adress', f('gata').value.trim() + ', ' + f('postnummer').value.trim() + ' ' + f('ort').value.trim()) +
+        rad('Uppskattat efter RUT', spann(p), 'nf-o-total');
       return;
     }
     var html = rad('Fönsterputs (utan RUT-avdrag)', kr(p.putsning * 2));
@@ -358,12 +378,11 @@
     nu = id;
     document.querySelectorAll('[data-skarm]').forEach(function (s) { s.hidden = s.getAttribute('data-skarm') !== id; });
     var i = SKARMAR.indexOf(id);
-    var antalSteg = SKARMAR.length - 2;
+    var antalSteg = (typ === 'villa' ? 7 : SKARMAR.length) - 2; // villa räknar alltid 6 steg, även spröjsvägen
     document.getElementById('nfProgress').style.width = Math.min(100, (i + 1) / (SKARMAR.length - 1) * 100) + '%';
     var stegEl = document.querySelector('[data-skarm="' + id + '"] .nf-steg');
-    if (stegEl && i < antalSteg) stegEl.textContent = 'Steg ' + (i + 1) + ' av ' + antalSteg;
-    document.getElementById('nfKarm').hidden = typ !== 'villa'; // karmtvätt bara för villa, inte lägenhet eller solcell (Tommy 2026-11-18)
-    document.getElementById('nfBotten').hidden = id === 'typ' || id === 'tack';
+    if (stegEl && id !== 'bilder' && i < antalSteg) stegEl.textContent = 'Steg ' + (i + 1) + ' av ' + antalSteg;
+    document.getElementById('nfBotten').hidden = id === 'typ' || id === 'tack' || id === 'bilder';
     document.getElementById('nfTillbaka').style.visibility = id === 'tack' ? 'hidden' : 'visible';
     var knapp = document.getElementById('nfNasta');
     // Villa är en offertförfrågan, inte en bokning – lägenhet har fast pris och bokas (Tommy 2026-12-06)
@@ -375,7 +394,7 @@
       : 'Vi hör av oss via SMS och bekräftar en tid som passar dig. Inställelseavgiften är ej RUT-berättigad.';
     document.querySelector('[data-skarm="tack"] h1').textContent = offert ? 'Tack för din förfrågan!' : 'Tack för din bokning!';
     document.querySelector('[data-skarm="tack"] .nf-under').textContent = offert
-      ? 'Vi hör av oss med ett fast pris och bestämmer tiden med dig, oftast samma dag.'
+      ? (villa.sprojs === 'Ja' ? 'Vi tittar på bilderna och hör av oss med ett fast pris samma dag.' : 'Vi hör av oss med ett fast pris och bestämmer tiden med dig, oftast samma dag.')
       : 'Vi har fått dina önskade tider och hör av oss via SMS för att bekräfta en tid, oftast samma dag.';
     if (id === 'oversikt') ritaOversikt();
     visaDetaljer(false);
@@ -428,13 +447,9 @@
       if (!lgh.apt) { document.getElementById('nfFelLgh').hidden = false; return; }
       ga('extra');
     } else if (nu === 'fonster') {
-      if (p.antal + p.balkong + (p.fast || 0) === 0) { document.getElementById('nfFelFonster').hidden = false; document.getElementById('nfFelFonster').scrollIntoView({ block: 'center' }); return; }
-      var fel = !st.special || (st.special === 'Ja' && !st.utat && !st.hoga && !st.fasta);
-      var felEl = document.getElementById('nfFelSpecial');
-      felEl.textContent = st.special === 'Ja' ? 'Välj vilka specialfönster du har.' : 'Välj Ja eller Nej.';
-      felEl.hidden = !fel;
-      if (fel) { felEl.scrollIntoView({ block: 'center' }); return; }
-      ga('extra');
+      if (!villa.storlek) { document.getElementById('nfFelFonster').hidden = false; document.getElementById('nfFelFonster').scrollIntoView({ block: 'center' }); return; }
+      if (!villa.sprojs) { document.getElementById('nfFelSprojs').hidden = false; document.getElementById('nfFelSprojs').scrollIntoView({ block: 'center' }); return; }
+      ga(villa.sprojs === 'Ja' ? 'bilder' : 'extra');
     } else if (nu === 'extra') {
       var tom = typ === 'sol' && !f('meddelande').value.trim();
       document.getElementById('nfFelExtra').hidden = !tom;
@@ -474,8 +489,8 @@
       kalkyl: beskrivning(p),
       antal_fonster: p.antal ? String(p.antal) : '',
       antal_balkongrutor: p.balkong ? String(p.balkong) : '',
-      uppskattat_pris: kr((p.putsning + p.karm) * 2) + ' − ' + kr(p.putsning + p.karm) + ' RUT' + (p.avgift ? ' + ' + kr(p.avgift) + ' inställelseavgift' : '') + ' = ' + kr(p.total),
-      pris_fore_rut: kr((p.putsning + p.karm) * 2)
+      sprojs: villa.sprojs,
+      uppskattat_pris: spann(p) + ' efter RUT + ' + kr(p.avgift) + ' inställelseavgift'
     };
     var gemensamt = {
       meddelande: f('meddelande').value,
@@ -503,6 +518,72 @@
     }).catch(function () { felEl.hidden = false; }).then(function () { knapp.disabled = false; });
   }
 
+  // ---- Spröjs: skicka bilder (Tommy 2026-12-18) ----
+  var bilder = [null, null, null];
+  function krymp(fil, kvalitet) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(fil), img = new Image();
+      img.onload = function () {
+        var skala = Math.min(1, 1600 / Math.max(img.width, img.height));
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.width * skala); c.height = Math.round(img.height * skala);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        var d = c.toDataURL('image/jpeg', kvalitet);
+        resolve({ base64: d.split(',')[1], url: d });
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('bild')); };
+      img.src = url;
+    });
+  }
+  document.querySelectorAll('#nfBildrutor input[type="file"]').forEach(function (inp) {
+    inp.addEventListener('change', function () {
+      var fil = inp.files && inp.files[0], nr = Number(inp.getAttribute('data-nr')), ruta = inp.closest('.nf-bildruta');
+      if (!fil) return;
+      ruta.classList.add('laddar');
+      krymp(fil, 0.6).then(function (b) {
+        bilder[nr] = b;
+        var gammal = ruta.querySelector('img'); if (gammal) gammal.remove();
+        var im = document.createElement('img'); im.src = b.url; im.alt = 'Bild ' + (nr + 1); ruta.appendChild(im);
+        ruta.classList.add('har-bild');
+        document.getElementById('nfFelBilder').hidden = true;
+      }).catch(function () {}).then(function () { ruta.classList.remove('laddar'); inp.value = ''; });
+    });
+  });
+  document.getElementById('nfSkickaBilder').addEventListener('click', function () {
+    var knapp = this, fel = document.getElementById('nfFelBilder');
+    var namn = f('b_namn').value.trim(), tel = f('b_telefon').value.trim(), adr = f('b_adress').value.trim();
+    var valda = bilder.filter(Boolean);
+    fel.innerHTML = !namn || !tel || !adr ? 'Fyll i namn, telefon och adress.' : !valda.length ? 'Lägg till minst en bild på fönstren.' : '';
+    fel.hidden = !fel.innerHTML;
+    if (!fel.hidden) { fel.scrollIntoView({ block: 'center' }); return; }
+    var p = rakna();
+    var data = {
+      kalla: 'Spröjs – bilder (bokningssidan)',
+      bostadstyp: 'Fönsterputs – offert',
+      kalkyl: beskrivning(p),
+      sprojs: 'Ja – bilder bifogade',
+      antal_balkongrutor: p.balkong ? String(p.balkong) : '',
+      uppskattat_pris: villa.storlek ? spann(p) + ' efter RUT utan spröjs + ' + kr(p.avgift) + ' inställelseavgift' : '',
+      namn: namn, telefon: tel, adress: adr,
+      meddelande: f('b_meddelande').value,
+      bilder: valda.map(function (b, i) { return { filename: 'bild-' + (i + 1) + '.jpg', content: b.base64 }; })
+    };
+    knapp.disabled = true; fel.hidden = true;
+    fetch('/.netlify/functions/send-email', {
+      method: 'POST', body: JSON.stringify(data),
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }
+    }).then(function (r) {
+      if (!r.ok) throw new Error('send-email');
+      ga('tack');
+      if (typeof gtag === 'function') {
+        gtag('event', 'generate_lead', { 'event_category': 'contact', 'event_label': 'Offert villa sprojs' });
+        gtag('event', 'conversion', { 'send_to': 'AW-18225187055/j67gCPv6hOscEO-RufJD' });
+      }
+    }).catch(function () { fel.innerHTML = 'Något gick fel. Prova igen eller ring <a href="tel:+46793463964">079-346 39 64</a>.'; fel.hidden = false; })
+      .then(function () { knapp.disabled = false; });
+  });
+
   // Kalendern skriver i dolda fält – inget mer behövs här
   form.addEventListener('submit', function (e) { e.preventDefault(); });
   // Från startsidans priskoll: fönstren följer med i länken, kunden fortsätter här (Tommy 2026-12-06)
@@ -512,6 +593,7 @@
     function n(k, max) { return Math.max(0, Math.min(max || 99, parseInt(q.get(k), 10) || 0)); }
     if (pk === 'villa') {
       typ = 'villa';
+      return; // fönsterräknaren finns inte längre (2026-12-18)
       var s = q.get('s') === '2' ? 's2' : 's4';
       [['l1', 'L1'], ['l2', 'L2'], ['bd', 'D']].forEach(function (x) { var a = n(x[0]); if (a) { val[x[1]][s] = a; val[x[1]].antal = a; val[x[1]].oppen = true; } });
       var sp = n('sp');

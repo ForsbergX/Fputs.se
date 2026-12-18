@@ -72,3 +72,31 @@ html body .nf .fpk .fpk-val .fpk-tid.fpk-vald { border-color: #D1101F !important
 .nf .fpk-alt-knapp.fpk-alt-klar span { color: #A80D19; font-weight: 700; }
 .nf .fpk-dag.fpk-vald2 { background: #fff !important; box-shadow: inset 0 0 0 2px #D1101F !important; color: #A80D19 !important; }
 .nf .fpk-dag.fpk-vald, .nf .fpk-dag.fpk-vald:hover { background: #D1101F !important; color: #fff !important; }
+
+/* Villa: storlek + spröjs, och spröjs-bilder (Tommy 2026-12-18) */
+.nf .nf-tva.nf-tva-sida { grid-template-columns: 1fr 1fr; }
+.nf-tva-sida .nf-val { justify-content: center; padding: 14px 44px 14px 14px; min-height: 56px; }
+.nf-tva-sida .nf-val strong { font-size: 17px; }
+.nf-bildrutor { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.nf-bildruta { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; aspect-ratio: 1; border: 1.5px dashed #bbb; border-radius: 14px; background: #fff; cursor: pointer; overflow: hidden; }
+.nf-bildruta:hover { border-color: #D1101F; }
+.nf-bildruta input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.nf-bildruta i svg { width: 26px; height: 26px; fill: none; stroke: #111; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nf .nf-bildruta small { margin: 0; font-size: 13px; font-weight: 600; color: #111; }
+.nf-bildruta img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nf-bildruta.har-bild { border-style: solid; border-color: #D1101F; }
+.nf-bildruta.laddar { opacity: .5; }
+.nf .nf-bild-tips { margin-top: 8px; }
+.nf-knapp-hel { width: 100%; margin-top: 6px; }
+.nf-bockar { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 8px; font-size: 14px; font-weight: 500; color: #111; }
+.nf-bockar li { position: relative; padding-left: 26px; }
+.nf-bockar li::before { content: ""; position: absolute; left: 2px; top: 3px; width: 13px; height: 7px; border-left: 2.5px solid #16a34a; border-bottom: 2.5px solid #16a34a; transform: rotate(-45deg); }
+.nf-bockar a { color: #D1101F !important; font-weight: 700; }
+#nfVillaStorlek .nf-kortbild { width: 52px !important; height: 52px !important; flex: none; }
+#nfVillaStorlek .nf-val { gap: 12px; }
+#nfVillaStorlek b { white-space: nowrap; font-size: 16px; }
+#nfVillaStorlek .nf-val { padding-left: 20px; min-height: 76px; }
+
+/* Ikoner i stället för bilder i steg 1 (Tommy 2026-12-18) */
+.nf-bild .nf-bild-ikon{flex:none;width:64px;height:64px;border-radius:16px;background:#F6F7F8;color:#D1101F;display:flex;align-items:center;justify-content:center}
+.nf-bild .nf-bild-ikon svg{width:32px;height:32px}

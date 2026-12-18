@@ -1783,9 +1783,9 @@ html body .fh .fh-bockar{gap:14px!important}html body .fh .fh-bockar li{font-siz
     <h2 class="ns-rubrik">Fönsterputs i Månsarp</h2>
     <!-- Samma bildkort som i bokningen (Tommy 2026-11-19) -->
     <div class="ns-tjanster-lista">
-      <a class="ns-kort tj-kort" href="/boka#fonster"><img src="images/val-villa.jpg" alt="" width="120" height="120" loading="lazy" /><span class="tj-text"><h3>Villa &amp; radhus</h3><small>Räkna ut priset – få en offert</small></span><i class="tj-pil" aria-hidden="true"></i></a>
-      <a class="ns-kort tj-kort" href="/boka#lagenhet"><img src="images/val-lagenhet-hus-liten.webp" alt="" width="120" height="120" loading="lazy" /><span class="tj-text"><h3>Lägenhet</h3><small>Välj antal rum – se priset direkt</small></span><i class="tj-pil" aria-hidden="true"></i></a>
-      <a class="ns-kort tj-kort" href="/foretag"><img src="images/val-foretag-lokal-liten.webp" alt="" width="120" height="120" loading="lazy" /><span class="tj-text"><h3>Företag</h3><small>Kontor, butik och lokaler</small></span><i class="tj-pil" aria-hidden="true"></i></a>
+      <a class="ns-kort tj-kort" href="/boka#fonster"><span class="tj-ikon" aria-hidden="true" style="flex:none;width:92px;height:92px;border-radius:16px;background:#F6F7F8;color:#D1101F;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="tj-text"><h3>Villa &amp; radhus</h3><small>Räkna ut priset – få en offert</small></span><i class="tj-pil" aria-hidden="true"></i></a>
+      <a class="ns-kort tj-kort" href="/boka#lagenhet"><span class="tj-ikon" aria-hidden="true" style="flex:none;width:92px;height:92px;border-radius:16px;background:#F6F7F8;color:#D1101F;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></svg></span><span class="tj-text"><h3>Lägenhet</h3><small>Välj antal rum – se priset direkt</small></span><i class="tj-pil" aria-hidden="true"></i></a>
+      <a class="ns-kort tj-kort" href="/foretag"><span class="tj-ikon" aria-hidden="true" style="flex:none;width:92px;height:92px;border-radius:16px;background:#F6F7F8;color:#D1101F;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/><path d="M10 21v-5h4v5"/></svg></span><span class="tj-text"><h3>Företag</h3><small>Kontor, butik och lokaler</small></span><i class="tj-pil" aria-hidden="true"></i></a>
       <a class="ns-kort tj-kort ns-kort-sol" href="/solcellspaneltvatt"><img src="images/val-solceller.jpg" alt="" width="120" height="120" loading="lazy" /><span class="tj-text"><h3>Solcellstvätt</h3><small>Rena paneler med renvatten</small></span><i class="tj-pil" aria-hidden="true"></i></a>
     </div>
   </div>
@@ -2774,26 +2774,6 @@ html body #pris-offert:has(#priskoll) #snabb-offert .sf-pris{display:none!import
 <script src="js/meny-scroll.js" defer></script>
 
 <link rel="stylesheet" href="css/bortlyft-stil.css?v=12" />
-<!-- Fast bottenrad på mobil: Räkna ut pris + telefon, Bortlyft-stil (Tommy 2026-12-05) -->
-<style>
-.fp-botten{display:none}
-@media(max-width:768px){
-  html body .fp-botten{display:flex!important;align-items:center;gap:8px;position:fixed!important;top:auto!important;left:12px!important;right:12px!important;width:auto!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;z-index:880;margin:0!important;padding:7px;border-radius:999px;background:#F7F7F7;border:1px solid #E2E2E2;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);font-family:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
-  .fp-botten a{display:flex;align-items:center;justify-content:center;height:54px;border-radius:999px;text-decoration:none;-webkit-tap-highlight-color:transparent}
-  .fp-botten-pris{flex:1;background:#D1101F;color:#fff!important;font-size:18px;font-weight:700}
-  .fp-botten-pris:active{background:#A80D19}
-  .fp-botten-tel{flex:0 0 54px;width:54px;background:#111;color:#fff!important}
-  .fp-botten-tel svg{width:24px;height:24px}
-  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-  html body .fc-knapp{bottom:calc(92px + env(safe-area-inset-bottom))!important}
-  html body .fc-puff{bottom:calc(160px + env(safe-area-inset-bottom))!important}
-  html body.fp-panel-open .fp-botten{display:none}
-}
-</style>
-<div class="fp-botten" role="navigation" aria-label="Snabbval">
-  <a class="fp-botten-pris" href="/boka">Räkna ut pris</a>
-  <a class="fp-botten-tel" href="tel:+46793463964" aria-label="Ring 079-346 39 64"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
-</div>
 <!-- snabba flikar: hämtar sidan i förväg när man pekar/trycker på en länk (Tommy 2026-12-15) --><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/.netlify/*"}}]},"eagerness":"moderate"}]}</script>
 </body>
 </html>

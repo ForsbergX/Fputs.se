@@ -168,7 +168,7 @@
       var vidStart = function () { return spar.scrollLeft < 8; };
       var vidSlut = function () { return spar.scrollLeft + spar.clientWidth >= spar.scrollWidth - 8; };
       var visaRaknare = function () {
-        var s = steg(), perVy = Math.max(1, Math.round((spar.clientWidth + 16) / s));
+        var s = steg(); if (!(s > 0)) return; var perVy = Math.max(1, Math.round((spar.clientWidth + 16) / s));
         var forst = vidSlut() ? korten.length - perVy : Math.round(spar.scrollLeft / s);
         var sist = Math.min(korten.length, forst + perVy);
         raknare.textContent = (perVy > 1 ? (forst + 1) + '–' + sist : (forst + 1)) + ' / ' + korten.length;
